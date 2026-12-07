@@ -22,12 +22,35 @@ CAREER_ENTRY_PATHS = (
     "/company/careers",
 )
 
+CAREER_SUBDOMAINS = (
+    "jobs",
+    "careers",
+)
+
 JOB_LINK_HINT_RE = re.compile(
     r"(/jobs?/|/careers?/|/positions?/|/openings?/|/roles?/|/apply/|"
     r"greenhouse\.io|lever\.co|ashbyhq\.com|workable\.com|smartrecruiters\.com|"
     r"breezy\.hr|recruitee\.com|myworkdayjobs\.com|rippling\.com|wellfound\.com|linkedin\.com/jobs)",
     re.IGNORECASE,
 )
+
+TECH_CATEGORY_PATH_RE = re.compile(
+    r"/(?:jobs?|careers?)/(?:development|engineering|software|tech|technology|data-analytics|data|ai|devops|infrastructure|security|product-engineering)/?$",
+    re.IGNORECASE,
+)
+
+TECH_LINK_PRIORITY_RE = re.compile(
+    r"\b(engineer|developer|devops|sre|backend|frontend|full[\s-]?stack|python|java|golang|rust|node|react|typescript|"
+    r"mobile|ios|android|cloud|kubernetes|security|data|machine[\s-]?learning|ai|llm|qa|automation|architect|platform|firmware|tech[\s-]?lead)\b",
+    re.IGNORECASE,
+)
+
+NON_TECH_LINK_SKIP_RE = re.compile(
+    r"/(?:writing|marketing|sales|virtual-assistance|hr|finance|legal|operations|support|customer-success)/?$",
+    re.IGNORECASE,
+)
+
+NON_EN_LOCALE_RE = re.compile(r"^/(?:sw|fr|es|de|pt|it|nl|ja|ko|zh|ru|ar|vi|id|th)(?:/|$)", re.IGNORECASE)
 
 SKIP_LINK_EXT_RE = re.compile(r"\.(pdf|png|jpg|jpeg|svg|webp|gif|css|js|ico|zip|mp4)$", re.IGNORECASE)
 
@@ -89,9 +112,41 @@ class WebDiscoveryClient:
     ) -> list[DiscoveredPage]:
         discovered: list[DiscoveredPage] = []
         candidate_job_links: list[tuple[str, str]] = []
+        category_links: list[str] = []
 
-        for path in CAREER_ENTRY_PATHS:
-            url = f"https://{canonical_domain}{path}"
+        entry_urls = [f"https://{canonical_domain}{path}" for path in CAREER_ENTRY_PATHS]
+        entry_urls.extend(f"https://{sub}.{canonical_domain}" for sub in CAREER_SUBDOMAINS)
+
+        def _extract_links(base_url: str, soup: BeautifulSoup) -> tuple[list[tuple[str, str]], list[str]]:
+            jobs_found: list[tuple[str, str]] = []
+            cats_found: list[str] = []
+            for anchor in soup.find_all("a", href=True):
+                href = str(anchor["href"]).strip()
+                if not href or href.startswith(("#", "mailto:", "tel:", "javascript:")):
+                    continue
+                abs_url = urljoin(base_url, href)
+                path_part = urlparse(abs_url).path
+                if SKIP_LINK_EXT_RE.search(path_part):
+                    continue
+                if NON_TECH_LINK_SKIP_RE.search(path_part) or NON_EN_LOCALE_RE.search(path_part):
+                    continue
+                try:
+                    abs_url = validate_url_syntax(abs_url)
+                except SsrfBlockedError:
+                    continue
+                if not JOB_LINK_HINT_RE.search(abs_url):
+                    continue
+                link_canon = canonicalize_url(abs_url)
+                if link_canon in seen_urls:
+                    continue
+                if TECH_CATEGORY_PATH_RE.search(path_part):
+                    cats_found.append(abs_url)
+                    continue
+                link_text = " ".join(anchor.get_text(" ", strip=True).split())[:200]
+                jobs_found.append((abs_url, link_text))
+            return jobs_found, cats_found
+
+        for url in entry_urls:
             try:
                 final_url, html = await self.fetcher.get_text(url)
             except Exception as exc:
@@ -106,6 +161,11 @@ class WebDiscoveryClient:
             soup = BeautifulSoup(html, "lxml")
             page_title = (soup.title.string.strip() if soup.title and soup.title.string else final_url)[:255]
             clean_text = html_to_clean_text(html, max_chars=8_000)
+            jobs_found, cats_found = _extract_links(final_url, soup)
+            if len(clean_text) < 80 and not jobs_found and not cats_found:
+                # Ignore empty SPA shells (e.g. root index.html returning 200 for unknown routes)
+                continue
+
             if clean_text:
                 discovered.append(
                     DiscoveredPage(
@@ -115,30 +175,38 @@ class WebDiscoveryClient:
                         text=clean_text,
                     )
                 )
+            candidate_job_links.extend(jobs_found)
+            category_links.extend(cats_found)
 
-            # Extract candidate job links from the careers page
-            for anchor in soup.find_all("a", href=True):
-                href = str(anchor["href"]).strip()
-                if not href or href.startswith(("#", "mailto:", "tel:", "javascript:")):
-                    continue
-                abs_url = urljoin(final_url, href)
-                if SKIP_LINK_EXT_RE.search(urlparse(abs_url).path):
-                    continue
-                try:
-                    abs_url = validate_url_syntax(abs_url)
-                except SsrfBlockedError:
-                    continue
-                if not JOB_LINK_HINT_RE.search(abs_url):
-                    continue
-                link_canon = canonicalize_url(abs_url)
-                if link_canon in seen_urls:
-                    continue
-                link_text = " ".join(anchor.get_text(" ", strip=True).split())[:200]
-                candidate_job_links.append((abs_url, link_text))
-
-            # Stop scanning fallback entry paths once we found a real careers index page
-            if discovered:
+            # Stop scanning fallback entry URLs once we found a real careers index with links or content
+            if jobs_found or cats_found:
                 break
+
+        # Expand up to 2 tech category index pages (e.g. /en/jobs/development, /en/jobs/data-analytics)
+        seen_cats: set[str] = set()
+        for cat_url in category_links:
+            if len(seen_cats) >= 2:
+                break
+            cat_canon = canonicalize_url(cat_url)
+            if cat_canon in seen_urls or cat_canon in seen_cats:
+                continue
+            seen_cats.add(cat_canon)
+            seen_urls.add(cat_canon)
+            try:
+                final_url, html = await self.fetcher.get_text(cat_url)
+            except Exception as exc:
+                logger.debug("Skipping category page %s: %s", cat_url, exc)
+                continue
+            soup = BeautifulSoup(html, "lxml")
+            jobs_found, _ = _extract_links(final_url, soup)
+            candidate_job_links.extend(jobs_found)
+
+        # Prioritize tech-looking links first so max_career_job_pages budget goes to engineering/tech JDs
+        candidate_job_links.sort(
+            key=lambda pair: (
+                0 if TECH_LINK_PRIORITY_RE.search(f"{pair[1]} {urlparse(pair[0]).path}") else 1,
+            )
+        )
 
         # Fetch up to max_career_job_pages individual job detail pages
         fetched_count = 0

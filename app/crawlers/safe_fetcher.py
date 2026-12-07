@@ -1,5 +1,5 @@
 import logging
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse, urlunparse
 
 import httpx
 from bs4 import BeautifulSoup
@@ -15,7 +15,7 @@ DEFAULT_HEADERS = {
     "Accept-Language": "en-US,en;q=0.9",
 }
 
-MAX_REDIRECTS = 3
+MAX_REDIRECTS = 5
 
 
 class SafeHttpFetcher:
@@ -84,7 +84,18 @@ class SafeHttpFetcher:
                                 request=resp.request,
                                 response=resp,
                             )
-                        current_url = urljoin(current_url, location)
+                        next_url = urljoin(current_url, location)
+                        # Some reverse proxies emit http:// on same-host 301s before upgrading back to https://
+                        cur_parsed = urlparse(current_url)
+                        nxt_parsed = urlparse(next_url)
+                        if (
+                            cur_parsed.scheme == "https"
+                            and nxt_parsed.scheme == "http"
+                            and (nxt_parsed.hostname or "").lower() == (cur_parsed.hostname or "").lower()
+                            and nxt_parsed.port in {None, 80}
+                        ):
+                            next_url = urlunparse(nxt_parsed._replace(scheme="https", netloc=nxt_parsed.hostname or ""))
+                        current_url = next_url
                         continue
 
                     resp.raise_for_status()

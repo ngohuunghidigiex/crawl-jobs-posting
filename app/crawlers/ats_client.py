@@ -18,6 +18,7 @@ ATS_URL_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("ASHBY", re.compile(r"jobs\.ashbyhq\.com/([a-zA-Z0-9_.-]+)", re.IGNORECASE)),
     ("WORKABLE", re.compile(r"apply\.workable\.com/([a-zA-Z0-9_.-]+)", re.IGNORECASE)),
     ("SMARTRECRUITERS", re.compile(r"jobs\.smartrecruiters\.com/([a-zA-Z0-9_.-]+)", re.IGNORECASE)),
+    ("BREEZY", re.compile(r"https?://([a-zA-Z0-9_-]+)\.breezy\.hr\b", re.IGNORECASE)),
 ]
 
 CAREER_PATHS = ("/careers", "/jobs", "/")
@@ -31,18 +32,33 @@ class DirectAtsClient:
     - Ashby (`api.ashbyhq.com/posting-api/job-board/{slug}`)
     - Workable (`apply.workable.com/api/v1/widget/accounts/{slug}`)
     - SmartRecruiters (`api.smartrecruiters.com/v1/companies/{slug}/postings`)
+    - Breezy HR (`{slug}.breezy.hr/json`)
     """
 
     def __init__(self, fetcher: SafeHttpFetcher) -> None:
         self.fetcher = fetcher
 
-    async def detect_ats(self, canonical_domain: str | None) -> AtsDetectionResult | None:
-        """Probe company's /careers, /jobs, and homepage HTML to detect embedded/linked ATS boards."""
+    async def detect_ats(
+        self, canonical_domain: str | None, website: str | None = None
+    ) -> AtsDetectionResult | None:
+        """Probe company website URL, /careers, /jobs, jobs.* subdomains, and homepage HTML to detect public ATS boards."""
+        # Direct match when company.website itself points to a hosted ATS board (e.g. https://acme.breezy.hr)
+        direct = detect_ats_from_text(website)
+        if direct is not None:
+            return direct
+
         if not canonical_domain:
             return None
 
-        for path in CAREER_PATHS:
-            url = f"https://{canonical_domain}{path}"
+        probe_urls = [f"https://{canonical_domain}{path}" for path in CAREER_PATHS]
+        probe_urls.extend(
+            [
+                f"https://jobs.{canonical_domain}",
+                f"https://careers.{canonical_domain}",
+            ]
+        )
+
+        for url in probe_urls:
             try:
                 final_url, html = await self.fetcher.get_text(url)
             except Exception as exc:
@@ -85,6 +101,8 @@ class DirectAtsClient:
             return await self._fetch_workable(slug, canonical_domain)
         if provider_upper == "SMARTRECRUITERS":
             return await self._fetch_smartrecruiters(slug, canonical_domain)
+        if provider_upper == "BREEZY":
+            return await self._fetch_breezy(slug, canonical_domain)
         return []
 
     async def _fetch_greenhouse(self, slug: str, domain: str | None) -> list[RawJobCandidate]:
@@ -320,6 +338,78 @@ class DirectAtsClient:
                     company_match_confidence="HIGH",
                     match_evidence=f"Direct SmartRecruiters board '{slug}'" + (f" ({domain})" if domain else ""),
                     source_prefix="sr",
+                )
+            )
+        return results
+
+    async def _fetch_breezy(self, slug: str, domain: str | None) -> list[RawJobCandidate]:
+        url = f"https://{slug}.breezy.hr/json"
+        _, data = await self.fetcher.get_json(url)
+        if not isinstance(data, list):
+            return []
+        results: list[RawJobCandidate] = []
+        detail_fetches = 0
+        for item in data:
+            if not isinstance(item, dict):
+                continue
+            title = str(item.get("name") or "").strip()
+            job_url = str(item.get("url") or "").strip()
+            if not title or not job_url:
+                continue
+            loc_obj = item.get("location") if isinstance(item.get("location"), dict) else {}
+            location = str(loc_obj.get("name") or "").strip() or None
+            is_remote = loc_obj.get("is_remote")
+            dept = str(item.get("department") or "").strip() or None
+            emp_type = (
+                str(item["type"].get("name") or "").strip()
+                if isinstance(item.get("type"), dict)
+                else None
+            )
+
+            if is_remote is True:
+                workplace: str | None = "Remote"
+            elif is_remote is False and not re.search(
+                r"\b(remote|hybrid|distributed|work\s+from\s+home)\b",
+                f"{title} {location or ''}",
+                re.IGNORECASE,
+            ):
+                workplace = "On-site"
+            else:
+                workplace = None
+
+            work_type = normalize_work_type(workplace, location=location, title=title)
+            jd_text = ""
+            # Only fetch full Breezy HTML job pages for Remote/Hybrid/Unknown candidates (capped at 15)
+            if work_type in {"Remote", "Hybrid", "Unknown"} and detail_fetches < 15:
+                try:
+                    _, html = await self.fetcher.get_text(job_url)
+                    jd_text = html_to_clean_text(html)
+                    detail_fetches += 1
+                    work_type = normalize_work_type(workplace, location=location, title=title, jd_text=jd_text)
+                except Exception:
+                    pass
+
+            if not jd_text:
+                summary_parts = [p for p in (title, location, emp_type, dept) if p]
+                jd_text = " | ".join(summary_parts)
+
+            posted = _parse_iso_date(item.get("published_date"))
+            native_id = f"bz:{slug}:{item.get('id') or item.get('friendly_id') or job_url}"
+            results.append(
+                RawJobCandidate(
+                    job_title=title[:255],
+                    job_url=job_url[:1000],
+                    jd_source="Breezy",
+                    crawl_method="ATS_API",
+                    job_description=jd_text or title,
+                    location=location[:255] if location else None,
+                    work_type=work_type,
+                    posted_date=posted,
+                    external_native_id=native_id,
+                    jd_completeness="FULL" if len(jd_text) >= 120 else "SNIPPET",
+                    company_match_confidence="HIGH",
+                    match_evidence=f"Direct Breezy board '{slug}'" + (f" ({domain})" if domain else ""),
+                    source_prefix="bz",
                 )
             )
         return results

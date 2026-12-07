@@ -31,6 +31,10 @@ def test_detect_ats_patterns():
     assert detect_ats_from_text("https://jobs.ashbyhq.com/linear").provider == "ASHBY"
     assert detect_ats_from_text("https://apply.workable.com/nimbus/").provider == "WORKABLE"
     assert detect_ats_from_text("https://jobs.smartrecruiters.com/AcmeCorp").provider == "SMARTRECRUITERS"
+    breezy = detect_ats_from_text("https://adaptic-llc.breezy.hr")
+    assert breezy is not None
+    assert breezy.provider == "BREEZY"
+    assert breezy.slug == "adaptic-llc"
 
 
 async def test_greenhouse_and_lever_fetch(test_settings):
@@ -85,3 +89,64 @@ async def test_greenhouse_and_lever_fetch(test_settings):
     assert lv_jobs[0].jd_source == "Lever"
     assert lv_jobs[0].work_type == "Hybrid"
     assert lv_jobs[0].external_native_id == "lv:acme:abc-1"
+
+
+async def test_breezy_fetch_and_same_host_https_redirect(test_settings):
+    def handler(request: httpx.Request) -> httpx.Response:
+        url = str(request.url)
+        if url == "https://acme-labs.breezy.hr/json":
+            return httpx.Response(
+                200,
+                json=[
+                    {
+                        "id": "bz-1",
+                        "name": "Senior Backend Engineer",
+                        "url": "https://acme-labs.breezy.hr/p/bz-1-senior-backend-engineer",
+                        "published_date": "2026-12-01T10:00:00Z",
+                        "location": {"name": "Remote", "is_remote": True},
+                        "department": "Engineering",
+                    },
+                    {
+                        "id": "bz-2",
+                        "name": "Systems Engineer",
+                        "url": "https://acme-labs.breezy.hr/p/bz-2-systems-engineer",
+                        "published_date": "2026-12-01T10:00:00Z",
+                        "location": {"name": "Annapolis Junction, MD", "is_remote": False},
+                        "department": "Engineering",
+                    },
+                ],
+            )
+        if url == "https://acme-labs.breezy.hr/p/bz-1-senior-backend-engineer":
+            return httpx.Response(
+                200,
+                text="<html><body><main><h1>Senior Backend Engineer</h1><p>"
+                + ("Build Python and PostgreSQL distributed APIs remotely. " * 10)
+                + "</p></main></body></html>",
+            )
+        if url == "https://www.example.com/careers":
+            return httpx.Response(301, headers={"location": "http://www.example.com/about"})
+        if url == "https://www.example.com/about":
+            return httpx.Response(200, text="<html><body><main>About Careers</main></body></html>")
+        if url == "https://www.example.com/evil-redirect":
+            return httpx.Response(302, headers={"location": "http://other-host.com/steal"})
+        return httpx.Response(404)
+
+    transport = httpx.MockTransport(handler)
+    fetcher = SafeHttpFetcher(test_settings, transport=transport, validate_dns=False)
+    client = DirectAtsClient(fetcher)
+
+    bz_jobs = await client.fetch_jobs("BREEZY", "acme-labs", None)
+    assert len(bz_jobs) == 2
+    assert bz_jobs[0].jd_source == "Breezy"
+    assert bz_jobs[0].work_type == "Remote"
+    assert bz_jobs[0].jd_completeness == "FULL"
+    assert bz_jobs[1].work_type == "Onsite"
+
+    # Same-host https->http 301 safely upgrades back to https
+    final_url, body = await fetcher.get_text("https://www.example.com/careers")
+    assert final_url == "https://www.example.com/about"
+    assert "About Careers" in body
+
+    # Cross-host http:// redirect remains blocked
+    with pytest.raises(SsrfBlockedError):
+        await fetcher.get_text("https://www.example.com/evil-redirect")

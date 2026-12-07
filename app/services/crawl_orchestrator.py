@@ -379,10 +379,10 @@ async def _resolve_or_detect_ats(
         if now - checked < timedelta(days=ATS_RECHECK_DAYS):
             return None, None
 
-    if not company.canonical_domain:
+    if not company.canonical_domain and not company.website:
         return None, None
 
-    detected = await ats.detect_ats(company.canonical_domain)
+    detected = await ats.detect_ats(company.canonical_domain, website=company.website)
     company.ats_checked_at = now
     if detected is not None:
         company.ats_provider = detected.provider
