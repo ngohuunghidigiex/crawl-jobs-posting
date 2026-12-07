@@ -45,6 +45,7 @@ class Settings(BaseSettings):
     fetch_connect_timeout_seconds: float = Field(default=5.0, gt=0)
     fetch_read_timeout_seconds: float = Field(default=10.0, gt=0)
     fetch_max_bytes: int = Field(default=1_048_576, ge=16_384, le=10_485_760)
+    fetch_max_json_bytes: int = Field(default=10_485_760, ge=65_536, le=31_457_280)
 
     @property
     def allowed_work_type_set(self) -> set[str]:

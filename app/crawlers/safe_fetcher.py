@@ -33,16 +33,23 @@ class SafeHttpFetcher:
 
     async def get_text(self, url: str, accept: str | None = None) -> tuple[str, str]:
         """Fetch URL safely and return (final_url, body_text)."""
-        final_url, content = await self._get_bytes(url, accept=accept)
+        final_url, content = await self._get_bytes(
+            url, accept=accept, max_bytes=self.settings.fetch_max_bytes
+        )
         return final_url, content.decode("utf-8", errors="replace")
 
     async def get_json(self, url: str) -> tuple[str, object]:
-        final_url, content = await self._get_bytes(url, accept="application/json")
+        final_url, content = await self._get_bytes(
+            url, accept="application/json", max_bytes=self.settings.fetch_max_json_bytes
+        )
         import json
 
         return final_url, json.loads(content.decode("utf-8", errors="replace"))
 
-    async def _get_bytes(self, url: str, accept: str | None = None) -> tuple[str, bytes]:
+    async def _get_bytes(
+        self, url: str, accept: str | None = None, max_bytes: int | None = None
+    ) -> tuple[str, bytes]:
+        byte_limit = max_bytes or self.settings.fetch_max_bytes
         timeout = httpx.Timeout(
             connect=self.settings.fetch_connect_timeout_seconds,
             read=self.settings.fetch_read_timeout_seconds,
@@ -85,8 +92,8 @@ class SafeHttpFetcher:
                     total = 0
                     async for chunk in resp.aiter_bytes():
                         total += len(chunk)
-                        if total > self.settings.fetch_max_bytes:
-                            chunks.append(chunk[: self.settings.fetch_max_bytes - (total - len(chunk))])
+                        if total > byte_limit:
+                            chunks.append(chunk[: byte_limit - (total - len(chunk))])
                             break
                         chunks.append(chunk)
                     return current_url, b"".join(chunks)
