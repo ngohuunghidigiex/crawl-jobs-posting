@@ -57,6 +57,24 @@ def test_filter_enforces_tech_and_remote_hybrid(test_settings):
     assert res_sales.accepted is False
     assert res_sales.reason == "NON_TECH_ROLE"
 
+    for non_tech_title in (
+        "Senior Contracts Manager",
+        "Procurement Lead",
+        "Director of Technology Partnerships",
+    ):
+        cand = RawJobCandidate(
+            job_title=non_tech_title,
+            job_url="https://boards.greenhouse.io/acme/jobs/99",
+            jd_source="Greenhouse",
+            crawl_method="ATS_API",
+            job_description="Work closely with software engineering, cloud infrastructure, and AI developer teams.",
+            location="Remote",
+            work_type="Remote",
+            jd_completeness="FULL",
+            company_match_confidence="HIGH",
+        )
+        assert evaluate_job_candidate(cand, test_settings, today=today).reason == "NON_TECH_ROLE"
+
     stale = RawJobCandidate(
         job_title="Staff ML Engineer",
         job_url="https://boards.greenhouse.io/acme/jobs/4",

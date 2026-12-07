@@ -22,11 +22,18 @@ class Settings(BaseSettings):
     database_url: str = "postgresql+asyncpg://crawler:crawler@localhost:5433/talentx_crawler"
     redis_url: str = "redis://localhost:6380/0"
 
-    # OpenAI Responses API
+    # AI Provider (supports OpenAI Responses API AND VCodex / OpenAI-compatible /v1/chat/completions)
     openai_api_key: str = ""
-    openai_base_url: str = "https://api.openai.com/v1"
-    openai_model: str = "gpt-4.1-mini"
+    openai_base_url: str = "https://api.vcodex.ai/v1"
+    openai_model: str = "vcodex/auto"
+    # auto | responses_web_search | chat_completions
+    ai_api_mode: str = "auto"
     openai_timeout_seconds: int = Field(default=90, ge=10, le=300)
+
+    # Optional sanctioned web search APIs (for multi-platform LinkedIn/Indeed/Wellfound search with VCodex)
+    tavily_api_key: str = ""
+    serper_api_key: str = ""
+    max_career_job_pages: int = Field(default=8, ge=1, le=25)
 
     # Crawler behavior & guardrails
     allowed_work_types: str = "Remote,Hybrid"
@@ -51,6 +58,25 @@ class Settings(BaseSettings):
     def allowed_work_type_set(self) -> set[str]:
         parsed = {w.strip().capitalize() for w in self.allowed_work_types.split(",") if w.strip()}
         return parsed or {"Remote", "Hybrid"}
+
+    @property
+    def resolved_ai_mode(self) -> str:
+        mode = self.ai_api_mode.strip().lower()
+        if mode in {"responses_web_search", "chat_completions"}:
+            return mode
+        if "api.openai.com" in self.openai_base_url.lower():
+            return "responses_web_search"
+        return "chat_completions"
+
+    @property
+    def active_search_provider(self) -> str:
+        if self.resolved_ai_mode == "responses_web_search":
+            return "openai_web_search"
+        if self.tavily_api_key.strip():
+            return "tavily+careers"
+        if self.serper_api_key.strip():
+            return "serper+careers"
+        return "careers_crawler_only"
 
 
 @lru_cache(maxsize=1)

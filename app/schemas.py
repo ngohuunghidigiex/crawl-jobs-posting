@@ -154,6 +154,8 @@ class HealthResponse(BaseModel):
     database: str
     redis: str
     openai_configured: bool
+    ai_mode: str
+    search_provider: str
     allowed_work_types: list[str]
     daily_ai_search_cap: int
     daily_ai_search_used: int

@@ -32,7 +32,9 @@ NON_TECH_NEGATIVE_RE = re.compile(
     r"business development|account manager|customer success|customer support|support specialist|"
     r"recruiter|talent acquisition|human resources|hr manager|people operations|people partner|"
     r"accountant|accounting|finance|financial analyst|controller|bookkeeper|payroll|tax|"
-    r"legal|counsel|attorney|paralegal|compliance officer|"
+    r"legal|counsel|attorney|paralegal|compliance officer|contracts manager|contract manager|"
+    r"procurement|partnerships|partner manager|community lead|community manager|events manager|"
+    r"revenue operations|revops|deal desk|investor relations|communications|public relations|"
     r"marketing|growth marketing|content writer|copywriter|social media|brand manager|seo specialist|pr manager|"
     r"office manager|executive assistant|administrative assistant|receptionist|facilities|"
     r"driver|warehouse|nurse|physician|chef|barista|cashier|retail|store manager|supply chain|logistics"
@@ -71,12 +73,6 @@ def is_tech_role(title: str, jd_text: str | None = None) -> bool:
 
     if has_tech_title:
         return True
-
-    # Fallback check on JD snippet if title is vague (e.g. "Founding Member")
-    if jd_text and not has_non_tech_title:
-        snippet = jd_text[:1500]
-        if len(TECH_POSITIVE_RE.findall(snippet)) >= 3:
-            return True
 
     return False
 

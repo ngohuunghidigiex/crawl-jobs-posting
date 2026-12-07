@@ -40,6 +40,8 @@ async def health_check(
         database=db_status,
         redis=redis_status,
         openai_configured=bool(settings.openai_api_key.strip()),
+        ai_mode=settings.resolved_ai_mode,
+        search_provider=settings.active_search_provider,
         allowed_work_types=sorted(settings.allowed_work_type_set),
         daily_ai_search_cap=settings.daily_ai_search_cap,
         daily_ai_search_used=used_today,

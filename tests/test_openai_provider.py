@@ -113,3 +113,97 @@ async def test_openai_web_search_enriches_open_career_page_and_blocks_bad_url(te
     assert jobs[0].jd_completeness == "FULL"
     assert jobs[0].company_match_confidence == "HIGH"
     assert "RAG systems" in jobs[0].job_description
+
+
+async def test_vcodex_chat_completions_mode_crawls_careers_and_extracts(test_settings):
+    vcodex_settings = test_settings.model_copy(
+        update={
+            "openai_base_url": "https://api.vcodex.ai/v1",
+            "openai_model": "vcodex/auto",
+            "ai_api_mode": "auto",
+        }
+    )
+    assert vcodex_settings.resolved_ai_mode == "chat_completions"
+
+    def site_handler(request: httpx.Request) -> httpx.Response:
+        url = str(request.url)
+        if url == "https://acme.ai/careers":
+            return httpx.Response(
+                200,
+                text='<html><head><title>Careers at Acme AI</title></head><body>'
+                '<a href="/careers/backend-eng">Senior Backend Engineer (Remote)</a></body></html>',
+            )
+        if url == "https://acme.ai/careers/backend-eng":
+            return httpx.Response(
+                200,
+                text="<html><body><main><h1>Senior Backend Engineer</h1>"
+                "<p>100% Remote role building Python FastAPI, PostgreSQL, Redis, and AWS distributed pipelines.</p>" * 4
+                + "</main></body></html>",
+            )
+        return httpx.Response(404)
+
+    def vcodex_handler(request: httpx.Request) -> httpx.Response:
+        assert str(request.url) == "https://api.vcodex.ai/v1/chat/completions"
+        payload = json.loads(request.content.decode())
+        assert payload["model"] == "vcodex/auto"
+        return httpx.Response(
+            201,
+            json={
+                "choices": [
+                    {
+                        "message": {
+                            "content": json.dumps(
+                                {
+                                    "jobs": [
+                                        {
+                                            "job_title": "Senior Backend Engineer",
+                                            "job_url": "https://acme.ai/careers/backend-eng",
+                                            "location": "Remote",
+                                            "work_type": "Remote",
+                                            "jd_source": "Company Careers",
+                                            "posted_date": "2026-12-07",
+                                            "job_description": "100% Remote role building Python FastAPI, PostgreSQL, Redis, and AWS distributed pipelines." * 4,
+                                            "jd_completeness": "FULL",
+                                            "company_match_confidence": "HIGH",
+                                            "match_evidence": "Hosted on official acme.ai/careers",
+                                        },
+                                        {
+                                            "job_title": "Hallucinated External Job",
+                                            "job_url": "https://unrelated-fake-site.com/job/999",
+                                            "location": "Remote",
+                                            "work_type": "Remote",
+                                            "jd_source": "Web",
+                                            "posted_date": None,
+                                            "job_description": "Not present in crawled sources.",
+                                            "jd_completeness": "SNIPPET",
+                                            "company_match_confidence": "HIGH",
+                                            "match_evidence": "fabricated",
+                                        },
+                                    ]
+                                }
+                            )
+                        }
+                    }
+                ]
+            },
+        )
+
+    fetcher = SafeHttpFetcher(vcodex_settings, transport=httpx.MockTransport(site_handler), validate_dns=False)
+    provider = OpenAiWebSearchProvider(
+        vcodex_settings,
+        fetcher=fetcher,
+        transport=httpx.MockTransport(vcodex_handler),
+    )
+
+    jobs = await provider.discover_jobs(
+        company_name="Acme AI",
+        canonical_domain="acme.ai",
+        website="https://acme.ai",
+        linkedin_url="https://www.linkedin.com/company/acme-ai",
+        linkedin_slug="acme-ai",
+    )
+    assert len(jobs) == 1
+    assert jobs[0].job_title == "Senior Backend Engineer"
+    assert jobs[0].job_url == "https://acme.ai/careers/backend-eng"
+    assert jobs[0].company_match_confidence == "HIGH"
+    assert jobs[0].jd_completeness == "FULL"
