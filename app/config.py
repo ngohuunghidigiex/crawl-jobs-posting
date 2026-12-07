@@ -25,7 +25,7 @@ class Settings(BaseSettings):
     # AI Provider (supports OpenAI Responses API AND VCodex / OpenAI-compatible /v1/chat/completions)
     openai_api_key: str = ""
     openai_base_url: str = "https://api.vcodex.ai/v1"
-    openai_model: str = "vcodex/auto"
+    openai_model: str = "qwen/deepseek-v4.1-flash"
     # auto | responses_web_search | chat_completions
     ai_api_mode: str = "auto"
     openai_timeout_seconds: int = Field(default=90, ge=10, le=300)
