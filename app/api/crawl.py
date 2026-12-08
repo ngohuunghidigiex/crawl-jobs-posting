@@ -3,7 +3,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import Settings, get_settings
-from app.db import get_db_session
+from app.db import get_db_session, get_session_factory
 from app.models import CrawlBatch
 from app.schemas import CrawlBatchResponse, CrawlTriggerRequest
 from app.security import verify_api_key
@@ -42,7 +42,9 @@ async def trigger_crawl_endpoint(
 
     if batch.companies_total > 0:
         if payload.run_inline:
-            await execute_crawl_batch(session, batch.id, settings=settings)
+            bind = session.get_bind()
+            sf = get_session_factory() if bind is not None and bind.dialect.name != "sqlite" else None
+            await execute_crawl_batch(session, batch.id, settings=settings, session_factory=sf)
         else:
             try:
                 await enqueue_crawl_batch(batch.id, settings=settings)

@@ -1,10 +1,12 @@
+import asyncio
 import logging
-from datetime import UTC, date, timedelta
+from dataclasses import dataclass, field
+from datetime import UTC, datetime, timedelta, tzinfo
 from typing import Protocol
 
 from redis.asyncio import Redis
-from sqlalchemy import or_, select
-from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy import or_, select, update
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.config import Settings, get_settings
 from app.crawlers.ats_client import DirectAtsClient
@@ -33,14 +35,14 @@ class AiBudgetTracker(Protocol):
 
 
 class RedisAiBudgetTracker:
-    """Atomic daily counter in Redis protecting OpenAI web_search spend."""
+    """Atomic daily counter in Redis protecting AI search/extraction spend (resets at local midnight)."""
 
-    def __init__(self, redis_url: str) -> None:
+    def __init__(self, redis_url: str, tz: tzinfo | None = None) -> None:
         self.redis_url = redis_url
+        self.tz = tz or UTC
 
-    @staticmethod
-    def _today_key() -> str:
-        return f"txcrawler:ai_search_calls:{date.today().isoformat()}"
+    def _today_key(self) -> str:
+        return f"txcrawler:ai_search_calls:{datetime.now(self.tz).date().isoformat()}"
 
     async def get_used_today(self) -> int:
         client = Redis.from_url(self.redis_url, decode_responses=True)
@@ -165,16 +167,45 @@ async def create_crawl_batch(
     return batch
 
 
+@dataclass(slots=True)
+class _CompanySnapshot:
+    id: str
+    company_name: str
+    canonical_domain: str | None
+    website: str | None
+    linkedin_url: str | None
+    linkedin_slug: str | None
+    ats_provider: str | None
+    ats_slug: str | None
+    ats_checked_at: datetime | None
+
+
+@dataclass(slots=True)
+class _CompanyCrawlOutcome:
+    used_ats: bool = False
+    used_ai_search: bool = False
+    source_succeeded: bool = False
+    skipped_budget: bool = False
+    discovered_count: int = 0
+    filtered_out: int = 0
+    accepted: list[tuple[RawJobCandidate, FilterDecision]] = field(default_factory=list)
+    ats_updated: bool = False
+    ats_provider: str | None = None
+    ats_slug: str | None = None
+    ats_checked_at: datetime | None = None
+
+
 async def execute_crawl_batch(
     session: AsyncSession,
     batch_id: str,
     settings: Settings | None = None,
     *,
+    session_factory: async_sessionmaker[AsyncSession] | None = None,
     ats_client: DirectAtsClient | None = None,
     openai_provider: OpenAiWebSearchProvider | None = None,
     budget_tracker: AiBudgetTracker | None = None,
 ) -> CrawlBatch | None:
-    """Execute all QUEUED CrawlTasks inside a CrawlBatch, committing progress per company."""
+    """Execute all QUEUED CrawlTasks inside a CrawlBatch (concurrently when session_factory is provided)."""
     cfg = settings or get_settings()
     batch = await session.get(CrawlBatch, batch_id)
     if batch is None:
@@ -186,7 +217,7 @@ async def execute_crawl_batch(
     fetcher = SafeHttpFetcher(cfg)
     ats = ats_client or DirectAtsClient(fetcher)
     ai = openai_provider or OpenAiWebSearchProvider(cfg, fetcher=fetcher)
-    budget = budget_tracker or RedisAiBudgetTracker(cfg.redis_url)
+    budget = budget_tracker or RedisAiBudgetTracker(cfg.redis_url, tz=cfg.schedule_tzinfo())
 
     batch.status = "RUNNING"
     batch.started_at = utc_now()
@@ -204,8 +235,36 @@ async def execute_crawl_batch(
         .all()
     )
 
-    for task in tasks:
-        await _execute_single_task(session, batch, task, cfg, ats, ai, budget)
+    concurrency = max(1, cfg.crawl_concurrency)
+    if concurrency > 1 and session_factory is not None and len(tasks) > 1:
+        task_ids = [t.id for t in tasks]
+        batch_mode = batch.mode
+        semaphore = asyncio.Semaphore(concurrency)
+        logger.info(
+            "Executing CrawlBatch %s (%d companies) with concurrency=%d",
+            batch.id,
+            len(task_ids),
+            concurrency,
+        )
+
+        async def _bounded_run(tid: str) -> None:
+            async with semaphore:
+                await _execute_task_isolated(
+                    session_factory,
+                    batch.id,
+                    batch_mode,
+                    tid,
+                    cfg,
+                    ats,
+                    ai,
+                    budget,
+                )
+
+        await asyncio.gather(*(_bounded_run(tid) for tid in task_ids))
+        await session.refresh(batch)
+    else:
+        for task in tasks:
+            await _execute_single_task(session, batch, task, cfg, ats, ai, budget)
 
     batch.finished_at = utc_now()
     if batch.companies_total == 0:
@@ -219,6 +278,258 @@ async def execute_crawl_batch(
     batch.updated_at = utc_now()
     await session.commit()
     return batch
+
+
+async def _run_company_network_crawl(
+    snap: _CompanySnapshot,
+    batch_mode: str,
+    settings: Settings,
+    ats: DirectAtsClient,
+    ai: OpenAiWebSearchProvider,
+    budget: AiBudgetTracker,
+) -> _CompanyCrawlOutcome:
+    """Execute pure network/AI discovery and filtering without holding any DB session open."""
+    outcome = _CompanyCrawlOutcome()
+    discovered: list[RawJobCandidate] = []
+
+    # ---- Layer 1: Direct ATS ($0) ----
+    ats_provider, ats_slug, ats_updated, ats_checked_at = await _resolve_or_detect_ats_snapshot(
+        snap, ats
+    )
+    if ats_updated:
+        outcome.ats_updated = True
+        outcome.ats_provider = ats_provider or "NONE"
+        outcome.ats_slug = ats_slug
+        outcome.ats_checked_at = ats_checked_at
+
+    if ats_provider and ats_slug and ats_provider != "NONE":
+        try:
+            ats_jobs = await ats.fetch_jobs(ats_provider, ats_slug, snap.canonical_domain)
+            discovered.extend(ats_jobs)
+            outcome.used_ats = True
+            outcome.source_succeeded = True
+        except Exception as exc:
+            logger.warning(
+                "Direct ATS fetch failed for %s (%s/%s): %s",
+                snap.company_name,
+                ats_provider,
+                ats_slug,
+                exc,
+            )
+
+    # ---- Layer 2: AI Web Discovery / Search ----
+    should_run_ai = batch_mode == "ALL_PLATFORMS" or not discovered
+    if should_run_ai and ai.is_configured:
+        if await budget.try_consume(settings.daily_ai_search_cap):
+            ai_jobs = await ai.discover_jobs(
+                company_name=snap.company_name,
+                canonical_domain=snap.canonical_domain,
+                website=snap.website,
+                linkedin_url=snap.linkedin_url,
+                linkedin_slug=snap.linkedin_slug,
+                max_jobs=settings.max_jobs_per_company,
+            )
+            discovered.extend(ai_jobs)
+            outcome.used_ai_search = True
+            outcome.source_succeeded = True
+        elif not discovered:
+            outcome.skipped_budget = True
+            return outcome
+
+    # ---- Layer 3: Filter (Tech + Remote/Hybrid + Freshness + Confidence) ----
+    accepted: list[tuple[RawJobCandidate, FilterDecision]] = []
+    filtered_out = 0
+    for cand in discovered:
+        decision = evaluate_job_candidate(cand, settings)
+        if decision.accepted:
+            accepted.append((cand, decision))
+        else:
+            filtered_out += 1
+
+    # Prefer ATS FULL jobs before AI snippets so dedup & max_jobs_per_company keep the best records
+    accepted.sort(
+        key=lambda pair: (
+            0 if pair[0].crawl_method == "ATS_API" else 1,
+            0 if pair[0].jd_completeness == "FULL" else 1,
+            0 if pair[1].work_type == "Remote" else 1,
+            -len(pair[0].job_description),
+        )
+    )
+
+    outcome.discovered_count = len(discovered)
+    outcome.filtered_out = filtered_out
+    outcome.accepted = accepted
+    return outcome
+
+
+async def _execute_task_isolated(
+    session_factory: async_sessionmaker[AsyncSession],
+    batch_id: str,
+    batch_mode: str,
+    task_id: str,
+    settings: Settings,
+    ats: DirectAtsClient,
+    ai: OpenAiWebSearchProvider,
+    budget: AiBudgetTracker,
+) -> None:
+    """Run one CrawlTask with isolated short DB sessions and atomic CrawlBatch counter increments."""
+    # Phase A: short read session — mark RUNNING and snapshot company attributes
+    async with session_factory() as read_session:
+        task = await read_session.get(CrawlTask, task_id)
+        if task is None:
+            return
+        company = await read_session.get(CrawlerCompany, task.crawler_company_id)
+        now = utc_now()
+        if company is None:
+            task.status = "FAILED"
+            task.error_message = "CrawlerCompany record no longer exists"
+            task.finished_at = now
+            await read_session.execute(
+                update(CrawlBatch)
+                .where(CrawlBatch.id == batch_id)
+                .values(
+                    companies_done=CrawlBatch.companies_done + 1,
+                    companies_failed=CrawlBatch.companies_failed + 1,
+                    updated_at=now,
+                )
+            )
+            await read_session.commit()
+            return
+
+        task.status = "RUNNING"
+        task.started_at = now
+        snap = _CompanySnapshot(
+            id=company.id,
+            company_name=company.company_name,
+            canonical_domain=company.canonical_domain,
+            website=company.website,
+            linkedin_url=company.linkedin_url,
+            linkedin_slug=company.linkedin_slug,
+            ats_provider=company.ats_provider,
+            ats_slug=company.ats_slug,
+            ats_checked_at=company.ats_checked_at,
+        )
+        await read_session.commit()
+
+    # Phase B: pure network / AI crawling (no DB connection held open)
+    try:
+        outcome = await _run_company_network_crawl(snap, batch_mode, settings, ats, ai, budget)
+    except Exception as exc:
+        logger.exception("Crawl task failed for company %s: %s", snap.company_name, exc)
+        await _persist_task_failure(session_factory, batch_id, task_id, snap.id, str(exc))
+        return
+
+    # Phase C: short write session — persist jobs, task result, and atomic batch increments
+    try:
+        async with session_factory() as write_session:
+            task = await write_session.get(CrawlTask, task_id)
+            company = await write_session.get(CrawlerCompany, snap.id)
+            if task is None or company is None:
+                return
+
+            now = utc_now()
+            if outcome.ats_updated:
+                company.ats_provider = outcome.ats_provider
+                company.ats_slug = outcome.ats_slug
+                company.ats_checked_at = outcome.ats_checked_at
+
+            if outcome.skipped_budget:
+                err_msg = f"Daily AI search cap ({settings.daily_ai_search_cap}) reached"
+                task.status = "SKIPPED_BUDGET"
+                task.error_message = err_msg
+                task.finished_at = now
+                company.last_crawl_status = "SKIPPED_BUDGET"
+                company.last_crawl_error = err_msg
+                company.updated_at = now
+                await write_session.execute(
+                    update(CrawlBatch)
+                    .where(CrawlBatch.id == batch_id)
+                    .values(
+                        companies_done=CrawlBatch.companies_done + 1,
+                        companies_failed=CrawlBatch.companies_failed + 1,
+                        updated_at=now,
+                    )
+                )
+                await write_session.commit()
+                return
+
+            stats = await upsert_company_jobs(
+                write_session,
+                company,
+                outcome.accepted,
+                settings,
+                close_missing=outcome.used_ats and outcome.source_succeeded,
+            )
+
+            task.status = "COMPLETED"
+            task.used_ats = outcome.used_ats
+            task.used_ai_search = outcome.used_ai_search
+            task.jobs_discovered = outcome.discovered_count
+            task.jobs_imported = stats.imported
+            task.jobs_updated = stats.updated
+            task.jobs_skipped_dup = stats.skipped_dup
+            task.jobs_filtered_out = outcome.filtered_out
+            task.jobs_closed = stats.closed
+            task.finished_at = now
+
+            company.last_crawled_at = now
+            company.last_crawl_status = "COMPLETED"
+            company.last_crawl_error = None
+            company.updated_at = now
+
+            await write_session.execute(
+                update(CrawlBatch)
+                .where(CrawlBatch.id == batch_id)
+                .values(
+                    companies_done=CrawlBatch.companies_done + 1,
+                    ats_hits=CrawlBatch.ats_hits + (1 if outcome.used_ats else 0),
+                    ai_search_calls=CrawlBatch.ai_search_calls + (1 if outcome.used_ai_search else 0),
+                    jobs_discovered=CrawlBatch.jobs_discovered + outcome.discovered_count,
+                    jobs_imported=CrawlBatch.jobs_imported + stats.imported,
+                    jobs_updated=CrawlBatch.jobs_updated + stats.updated,
+                    jobs_skipped_dup=CrawlBatch.jobs_skipped_dup + stats.skipped_dup,
+                    jobs_filtered_out=CrawlBatch.jobs_filtered_out + outcome.filtered_out,
+                    jobs_closed=CrawlBatch.jobs_closed + stats.closed,
+                    updated_at=now,
+                )
+            )
+            await write_session.commit()
+    except Exception as exc:
+        logger.exception("Failed persisting crawl result for %s: %s", snap.company_name, exc)
+        await _persist_task_failure(session_factory, batch_id, task_id, snap.id, str(exc))
+
+
+async def _persist_task_failure(
+    session_factory: async_sessionmaker[AsyncSession],
+    batch_id: str,
+    task_id: str,
+    company_id: str,
+    error_text: str,
+) -> None:
+    async with session_factory() as fail_session:
+        now = utc_now()
+        err = error_text[:2000]
+        task = await fail_session.get(CrawlTask, task_id)
+        if task is not None:
+            task.status = "FAILED"
+            task.error_message = err
+            task.finished_at = now
+        company = await fail_session.get(CrawlerCompany, company_id)
+        if company is not None:
+            company.last_crawled_at = now
+            company.last_crawl_status = "FAILED"
+            company.last_crawl_error = err
+            company.updated_at = now
+        await fail_session.execute(
+            update(CrawlBatch)
+            .where(CrawlBatch.id == batch_id)
+            .values(
+                companies_done=CrawlBatch.companies_done + 1,
+                companies_failed=CrawlBatch.companies_failed + 1,
+                updated_at=now,
+            )
+        )
+        await fail_session.commit()
 
 
 async def _execute_single_task(
@@ -244,92 +555,54 @@ async def _execute_single_task(
     task.started_at = utc_now()
     await session.commit()
 
+    snap = _CompanySnapshot(
+        id=company.id,
+        company_name=company.company_name,
+        canonical_domain=company.canonical_domain,
+        website=company.website,
+        linkedin_url=company.linkedin_url,
+        linkedin_slug=company.linkedin_slug,
+        ats_provider=company.ats_provider,
+        ats_slug=company.ats_slug,
+        ats_checked_at=company.ats_checked_at,
+    )
+
     try:
-        discovered: list[RawJobCandidate] = []
-        source_succeeded = False
+        outcome = await _run_company_network_crawl(snap, batch.mode, settings, ats, ai, budget)
 
-        # ---- Layer 1: Direct ATS ($0) ----
-        ats_provider, ats_slug = await _resolve_or_detect_ats(company, ats)
-        if ats_provider and ats_slug and ats_provider != "NONE":
-            try:
-                ats_jobs = await ats.fetch_jobs(ats_provider, ats_slug, company.canonical_domain)
-                discovered.extend(ats_jobs)
-                task.used_ats = True
-                batch.ats_hits += 1
-                source_succeeded = True
-            except Exception as exc:
-                logger.warning(
-                    "Direct ATS fetch failed for %s (%s/%s): %s",
-                    company.company_name,
-                    ats_provider,
-                    ats_slug,
-                    exc,
-                )
+        if outcome.ats_updated:
+            company.ats_provider = outcome.ats_provider
+            company.ats_slug = outcome.ats_slug
+            company.ats_checked_at = outcome.ats_checked_at
 
-        # ---- Layer 2: OpenAI Web Search (multi-platform) ----
-        should_run_ai = batch.mode == "ALL_PLATFORMS" or not discovered
-        if should_run_ai and ai.is_configured:
-            if await budget.try_consume(settings.daily_ai_search_cap):
-                ai_jobs = await ai.discover_jobs(
-                    company_name=company.company_name,
-                    canonical_domain=company.canonical_domain,
-                    website=company.website,
-                    linkedin_url=company.linkedin_url,
-                    linkedin_slug=company.linkedin_slug,
-                    max_jobs=settings.max_jobs_per_company,
-                )
-                discovered.extend(ai_jobs)
-                task.used_ai_search = True
-                batch.ai_search_calls += 1
-                source_succeeded = True
-            elif not discovered:
-                task.status = "SKIPPED_BUDGET"
-                task.error_message = f"Daily OpenAI web_search cap ({settings.daily_ai_search_cap}) reached"
-                task.finished_at = utc_now()
-                company.last_crawl_status = "SKIPPED_BUDGET"
-                company.last_crawl_error = task.error_message
-                batch.companies_done += 1
-                batch.companies_failed += 1
-                await session.commit()
-                return
+        if outcome.skipped_budget:
+            task.status = "SKIPPED_BUDGET"
+            task.error_message = f"Daily AI search cap ({settings.daily_ai_search_cap}) reached"
+            task.finished_at = utc_now()
+            company.last_crawl_status = "SKIPPED_BUDGET"
+            company.last_crawl_error = task.error_message
+            batch.companies_done += 1
+            batch.companies_failed += 1
+            await session.commit()
+            return
 
-        # ---- Layer 3: Filter (Tech + Remote/Hybrid + Freshness + Confidence) ----
-        accepted: list[tuple[RawJobCandidate, FilterDecision]] = []
-        filtered_out = 0
-        for cand in discovered:
-            decision = evaluate_job_candidate(cand, settings)
-            if decision.accepted:
-                accepted.append((cand, decision))
-            else:
-                filtered_out += 1
-
-        # Prefer ATS FULL jobs before AI snippets so dedup & max_jobs_per_company keep the best records
-        accepted.sort(
-            key=lambda pair: (
-                0 if pair[0].crawl_method == "ATS_API" else 1,
-                0 if pair[0].jd_completeness == "FULL" else 1,
-                0 if pair[1].work_type == "Remote" else 1,
-                -len(pair[0].job_description),
-            )
-        )
-
-        # ---- Layer 4: 3-Tier Cross-Platform Dedup + Persist ----
-        # Only auto-close missing jobs on authoritative full ATS board runs (not partial web search results).
         stats = await upsert_company_jobs(
             session,
             company,
-            accepted,
+            outcome.accepted,
             settings,
-            close_missing=task.used_ats and source_succeeded,
+            close_missing=outcome.used_ats and outcome.source_succeeded,
         )
 
         now = utc_now()
         task.status = "COMPLETED"
-        task.jobs_discovered = len(discovered)
+        task.used_ats = outcome.used_ats
+        task.used_ai_search = outcome.used_ai_search
+        task.jobs_discovered = outcome.discovered_count
         task.jobs_imported = stats.imported
         task.jobs_updated = stats.updated
         task.jobs_skipped_dup = stats.skipped_dup
-        task.jobs_filtered_out = filtered_out
+        task.jobs_filtered_out = outcome.filtered_out
         task.jobs_closed = stats.closed
         task.finished_at = now
 
@@ -339,6 +612,10 @@ async def _execute_single_task(
         company.updated_at = now
 
         batch.companies_done += 1
+        if outcome.used_ats:
+            batch.ats_hits += 1
+        if outcome.used_ai_search:
+            batch.ai_search_calls += 1
         batch.jobs_discovered += task.jobs_discovered
         batch.jobs_imported += task.jobs_imported
         batch.jobs_updated += task.jobs_updated
@@ -364,34 +641,29 @@ async def _execute_single_task(
         await session.commit()
 
 
-async def _resolve_or_detect_ats(
-    company: CrawlerCompany, ats: DirectAtsClient
-) -> tuple[str | None, str | None]:
+async def _resolve_or_detect_ats_snapshot(
+    snap: _CompanySnapshot, ats: DirectAtsClient
+) -> tuple[str | None, str | None, bool, datetime | None]:
     now = utc_now()
-    if company.ats_provider and company.ats_provider != "NONE" and company.ats_slug:
-        return company.ats_provider, company.ats_slug
+    if snap.ats_provider and snap.ats_provider != "NONE" and snap.ats_slug:
+        return snap.ats_provider, snap.ats_slug, False, None
 
     # Skip re-probing NONE within ATS_RECHECK_DAYS
-    if company.ats_provider == "NONE" and company.ats_checked_at is not None:
-        checked = company.ats_checked_at
+    if snap.ats_provider == "NONE" and snap.ats_checked_at is not None:
+        checked = snap.ats_checked_at
         if checked.tzinfo is None:
             checked = checked.replace(tzinfo=UTC)
         if now - checked < timedelta(days=ATS_RECHECK_DAYS):
-            return None, None
+            return None, None, False, None
 
-    if not company.canonical_domain and not company.website:
-        return None, None
+    if not snap.canonical_domain and not snap.website:
+        return None, None, False, None
 
-    detected = await ats.detect_ats(company.canonical_domain, website=company.website)
-    company.ats_checked_at = now
+    detected = await ats.detect_ats(snap.canonical_domain, website=snap.website)
     if detected is not None:
-        company.ats_provider = detected.provider
-        company.ats_slug = detected.slug
-        return detected.provider, detected.slug
+        return detected.provider, detected.slug, True, now
 
-    company.ats_provider = "NONE"
-    company.ats_slug = None
-    return None, None
+    return None, None, True, now
 
 
 async def get_batch_response(

@@ -26,8 +26,10 @@ def test_settings() -> Settings:
         only_tech_roles=True,
         max_jobs_per_company=15,
         max_job_age_days=45,
+        crawl_concurrency=5,
         daily_ai_search_cap=10,
         stale_miss_threshold=2,
+        scheduled_crawl_enabled=False,
     )
 
 

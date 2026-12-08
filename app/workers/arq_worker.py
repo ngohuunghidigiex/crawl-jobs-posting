@@ -1,8 +1,10 @@
 import logging
+import uuid
 from typing import Any
 
 from arq import create_pool, cron
 from arq.connections import RedisSettings
+from redis.asyncio import Redis
 
 from app.config import Settings, get_settings
 from app.db import close_engine, get_session_factory
@@ -11,13 +13,26 @@ from app.services.crawl_orchestrator import create_crawl_batch, execute_crawl_ba
 
 logger = logging.getLogger(__name__)
 
+SCHEDULED_LOCK_KEY = "txcrawler:scheduled_crawl_lock"
+SCHEDULED_LOCK_TTL_SECONDS = 1700
+
+_RELEASE_LOCK_LUA = """
+if redis.call("get", KEYS[1]) == ARGV[1] then
+    return redis.call("del", KEYS[1])
+else
+    return 0
+end
+"""
+
 
 async def run_crawl_batch_job(ctx: dict[str, Any], batch_id: str) -> dict[str, Any]:
-    """ARQ background task executing a CrawlBatch end-to-end."""
+    """ARQ background task executing a CrawlBatch end-to-end with configured concurrency."""
     settings = get_settings()
     factory = get_session_factory()
     async with factory() as session:
-        batch = await execute_crawl_batch(session, batch_id, settings=settings)
+        batch = await execute_crawl_batch(
+            session, batch_id, settings=settings, session_factory=factory
+        )
         if batch is None:
             return {"batch_id": batch_id, "status": "NOT_FOUND"}
         return {
@@ -29,31 +44,91 @@ async def run_crawl_batch_job(ctx: dict[str, Any], batch_id: str) -> dict[str, A
         }
 
 
-async def scheduled_stale_crawl_job(ctx: dict[str, Any]) -> dict[str, Any]:
-    """Hourly ARQ cron that picks stale companies when SCHEDULED_CRAWL_ENABLED=true."""
-    settings = get_settings()
+async def _acquire_schedule_lock(redis_url: str, token: str) -> bool:
+    client = Redis.from_url(redis_url, decode_responses=True)
+    try:
+        acquired = await client.set(
+            SCHEDULED_LOCK_KEY, token, nx=True, ex=SCHEDULED_LOCK_TTL_SECONDS
+        )
+        return bool(acquired)
+    except Exception as exc:
+        logger.warning("Redis schedule lock unavailable, proceeding without lock: %s", exc)
+        return True
+    finally:
+        await client.aclose()
+
+
+async def _release_schedule_lock(redis_url: str, token: str) -> None:
+    client = Redis.from_url(redis_url, decode_responses=True)
+    try:
+        await client.eval(_RELEASE_LOCK_LUA, 1, SCHEDULED_LOCK_KEY, token)
+    except Exception:
+        pass
+    finally:
+        await client.aclose()
+
+
+async def scheduled_stale_crawl_job(
+    ctx: dict[str, Any],
+    *,
+    settings_override: Settings | None = None,
+) -> dict[str, Any]:
+    """
+    30-minute ARQ cron that crawls stale companies during the configured nightly window
+    (default 01:00-06:00 Asia/Ho_Chi_Minh, 50 companies/tick, 5-way concurrent).
+    """
+    settings = settings_override or get_settings()
     if not settings.scheduled_crawl_enabled:
         return {"skipped": True, "reason": "SCHEDULED_CRAWL_ENABLED=false"}
 
-    factory = get_session_factory()
-    async with factory() as session:
-        req = CrawlTriggerRequest(all_stale=True, mode="ATS_FIRST")
-        batch = await create_crawl_batch(
-            session,
-            req,
-            settings,
-            trigger_type="SCHEDULED",
-            max_companies=settings.scheduled_crawl_batch_size,
-        )
-        if batch.companies_total == 0:
-            return {"skipped": True, "reason": "no_stale_companies", "batch_id": batch.id}
-        await execute_crawl_batch(session, batch.id, settings=settings)
+    if not settings.is_within_schedule_window():
         return {
-            "batch_id": batch.id,
-            "status": batch.status,
-            "companies_done": batch.companies_done,
-            "jobs_imported": batch.jobs_imported,
+            "skipped": True,
+            "reason": "outside_schedule_window",
+            "window": settings.schedule_window_label,
         }
+
+    lock_token = str(uuid.uuid4())
+    if not await _acquire_schedule_lock(settings.redis_url, lock_token):
+        logger.info("Skipping scheduled crawl tick: previous nightly batch still running")
+        return {"skipped": True, "reason": "previous_scheduled_batch_running"}
+
+    try:
+        factory = get_session_factory()
+        async with factory() as session:
+            req = CrawlTriggerRequest(
+                all_stale=True,
+                mode=settings.resolved_schedule_mode,  # type: ignore[arg-type]
+            )
+            batch = await create_crawl_batch(
+                session,
+                req,
+                settings,
+                trigger_type="SCHEDULED",
+                max_companies=settings.scheduled_crawl_batch_size,
+            )
+            if batch.companies_total == 0:
+                return {"skipped": True, "reason": "no_stale_companies", "batch_id": batch.id}
+
+            logger.info(
+                "Starting nightly scheduled batch %s (%d stale companies, mode=%s, concurrency=%d)",
+                batch.id,
+                batch.companies_total,
+                settings.resolved_schedule_mode,
+                settings.crawl_concurrency,
+            )
+            await execute_crawl_batch(
+                session, batch.id, settings=settings, session_factory=factory
+            )
+            return {
+                "batch_id": batch.id,
+                "status": batch.status,
+                "companies_done": batch.companies_done,
+                "jobs_imported": batch.jobs_imported,
+                "jobs_updated": batch.jobs_updated,
+            }
+    finally:
+        await _release_schedule_lock(settings.redis_url, lock_token)
 
 
 async def enqueue_crawl_batch(batch_id: str, settings: Settings | None = None) -> None:
@@ -67,8 +142,16 @@ async def enqueue_crawl_batch(batch_id: str, settings: Settings | None = None) -
 
 
 async def startup(ctx: dict[str, Any]) -> None:
-    logging.basicConfig(level=get_settings().log_level)
-    logger.info("ARQ crawler worker started")
+    settings = get_settings()
+    logging.basicConfig(level=settings.log_level)
+    logger.info(
+        "ARQ crawler worker started (concurrency=%d, nightly_enabled=%s, window=%s, batch_size=%d, daily_cap=%d)",
+        settings.crawl_concurrency,
+        settings.scheduled_crawl_enabled,
+        settings.schedule_window_label,
+        settings.scheduled_crawl_batch_size,
+        settings.daily_ai_search_cap,
+    )
 
 
 async def shutdown(ctx: dict[str, Any]) -> None:
@@ -78,9 +161,10 @@ async def shutdown(ctx: dict[str, Any]) -> None:
 
 class WorkerSettings:
     functions = [run_crawl_batch_job]
-    cron_jobs = [cron(scheduled_stale_crawl_job, minute=0)]
+    # Check every 30 min; instant no-op outside SCHEDULED_CRAWL_START_HOUR..END_HOUR (GMT+7)
+    cron_jobs = [cron(scheduled_stale_crawl_job, minute={0, 30})]
     on_startup = startup
     on_shutdown = shutdown
     redis_settings = RedisSettings.from_dsn(get_settings().redis_url)
     max_jobs = 4
-    job_timeout = 1800  # 30 minutes per batch
+    job_timeout = 3600  # 60 minutes per batch

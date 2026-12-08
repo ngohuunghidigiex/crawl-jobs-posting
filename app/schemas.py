@@ -157,5 +157,11 @@ class HealthResponse(BaseModel):
     ai_mode: str
     search_provider: str
     allowed_work_types: list[str]
+    crawl_concurrency: int
     daily_ai_search_cap: int
     daily_ai_search_used: int
+    scheduled_crawl_enabled: bool
+    scheduled_crawl_mode: str
+    scheduled_crawl_window: str
+    scheduled_crawl_batch_size: int
+    within_schedule_window: bool

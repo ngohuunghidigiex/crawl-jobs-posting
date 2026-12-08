@@ -23,11 +23,16 @@ def get_engine() -> AsyncEngine:
     global _engine
     if _engine is None:
         settings = get_settings()
-        _engine = create_async_engine(
-            settings.database_url,
-            pool_pre_ping=True,
-            future=True,
-        )
+        engine_kwargs: dict[str, object] = {
+            "pool_pre_ping": True,
+            "future": True,
+        }
+        if not settings.database_url.startswith("sqlite"):
+            # Size pool comfortably for concurrent crawl workers + API traffic
+            pool_size = max(10, settings.crawl_concurrency * 2 + 2)
+            engine_kwargs["pool_size"] = pool_size
+            engine_kwargs["max_overflow"] = pool_size
+        _engine = create_async_engine(settings.database_url, **engine_kwargs)
     return _engine
 
 

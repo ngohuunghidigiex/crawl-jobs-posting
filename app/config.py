@@ -1,4 +1,6 @@
+from datetime import UTC, datetime, timedelta, timezone, tzinfo
 from functools import lru_cache
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -35,17 +37,24 @@ class Settings(BaseSettings):
     serper_api_key: str = ""
     max_career_job_pages: int = Field(default=8, ge=1, le=25)
 
-    # Crawler behavior & guardrails
+    # Crawler behavior, concurrency & cost guardrails
     allowed_work_types: str = "Remote,Hybrid"
     include_unknown_work_type: bool = False
     only_tech_roles: bool = True
     max_jobs_per_company: int = Field(default=15, ge=1, le=100)
     max_job_age_days: int = Field(default=45, ge=1, le=365)
-    daily_ai_search_cap: int = Field(default=50, ge=0, le=10000)
+    crawl_concurrency: int = Field(default=5, ge=1, le=20)
+    daily_ai_search_cap: int = Field(default=400, ge=0, le=10000)
     company_crawl_cooldown_hours: int = Field(default=24, ge=1, le=720)
     stale_miss_threshold: int = Field(default=2, ge=1, le=10)
-    scheduled_crawl_enabled: bool = False
-    scheduled_crawl_batch_size: int = Field(default=20, ge=1, le=200)
+
+    # Nightly automation (GMT+7 default: 01:00-06:00 Asia/Ho_Chi_Minh)
+    scheduled_crawl_enabled: bool = True
+    scheduled_crawl_mode: str = "ATS_FIRST"  # ATS_FIRST | ALL_PLATFORMS
+    scheduled_crawl_batch_size: int = Field(default=50, ge=1, le=500)
+    scheduled_crawl_timezone: str = "Asia/Ho_Chi_Minh"
+    scheduled_crawl_start_hour: int = Field(default=1, ge=0, le=23)
+    scheduled_crawl_end_hour: int = Field(default=6, ge=0, le=23)
     ai_web_search_enabled: bool = True
 
     # Safe HTTP fetcher
@@ -77,6 +86,43 @@ class Settings(BaseSettings):
         if self.serper_api_key.strip():
             return "serper+careers"
         return "careers_crawler_only"
+
+    @property
+    def resolved_schedule_mode(self) -> str:
+        mode = self.scheduled_crawl_mode.strip().upper()
+        return mode if mode in {"ATS_FIRST", "ALL_PLATFORMS"} else "ATS_FIRST"
+
+    def schedule_tzinfo(self) -> tzinfo:
+        tz_name = (self.scheduled_crawl_timezone or "Asia/Ho_Chi_Minh").strip()
+        try:
+            return ZoneInfo(tz_name)
+        except ZoneInfoNotFoundError:
+            if tz_name in {"Asia/Ho_Chi_Minh", "Asia/Saigon", "ICT", "GMT+7", "UTC+7"}:
+                return timezone(timedelta(hours=7))
+            return UTC
+
+    def is_within_schedule_window(self, now: datetime | None = None) -> bool:
+        """Check whether current local time in scheduled_crawl_timezone falls within [start_hour, end_hour)."""
+        start = self.scheduled_crawl_start_hour
+        end = self.scheduled_crawl_end_hour
+        if start == end:
+            # Equal start/end means 24/7 window
+            return True
+        ref = now or datetime.now(UTC)
+        if ref.tzinfo is None:
+            ref = ref.replace(tzinfo=UTC)
+        local_hour = ref.astimezone(self.schedule_tzinfo()).hour
+        if start < end:
+            return start <= local_hour < end
+        # Wrap-around overnight window (e.g. 23:00 -> 05:00)
+        return local_hour >= start or local_hour < end
+
+    @property
+    def schedule_window_label(self) -> str:
+        tz_name = (self.scheduled_crawl_timezone or "Asia/Ho_Chi_Minh").strip()
+        if self.scheduled_crawl_start_hour == self.scheduled_crawl_end_hour:
+            return f"00:00-24:00 {tz_name}"
+        return f"{self.scheduled_crawl_start_hour:02d}:00-{self.scheduled_crawl_end_hour:02d}:00 {tz_name}"
 
 
 @lru_cache(maxsize=1)

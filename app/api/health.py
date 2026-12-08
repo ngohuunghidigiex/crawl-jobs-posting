@@ -30,7 +30,9 @@ async def health_check(
             await redis.ping()
         finally:
             await redis.aclose()
-        used_today = await RedisAiBudgetTracker(settings.redis_url).get_used_today()
+        used_today = await RedisAiBudgetTracker(
+            settings.redis_url, tz=settings.schedule_tzinfo()
+        ).get_used_today()
     except Exception as exc:
         redis_status = f"unavailable: {exc.__class__.__name__}"
 
@@ -43,6 +45,12 @@ async def health_check(
         ai_mode=settings.resolved_ai_mode,
         search_provider=settings.active_search_provider,
         allowed_work_types=sorted(settings.allowed_work_type_set),
+        crawl_concurrency=settings.crawl_concurrency,
         daily_ai_search_cap=settings.daily_ai_search_cap,
         daily_ai_search_used=used_today,
+        scheduled_crawl_enabled=settings.scheduled_crawl_enabled,
+        scheduled_crawl_mode=settings.resolved_schedule_mode,
+        scheduled_crawl_window=settings.schedule_window_label,
+        scheduled_crawl_batch_size=settings.scheduled_crawl_batch_size,
+        within_schedule_window=settings.is_within_schedule_window(),
     )
