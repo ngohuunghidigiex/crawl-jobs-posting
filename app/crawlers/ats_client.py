@@ -19,6 +19,8 @@ ATS_URL_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("WORKABLE", re.compile(r"apply\.workable\.com/([a-zA-Z0-9_.-]+)", re.IGNORECASE)),
     ("SMARTRECRUITERS", re.compile(r"jobs\.smartrecruiters\.com/([a-zA-Z0-9_.-]+)", re.IGNORECASE)),
     ("BREEZY", re.compile(r"https?://([a-zA-Z0-9_-]+)\.breezy\.hr\b", re.IGNORECASE)),
+    ("RECRUITEE", re.compile(r"https?://([a-zA-Z0-9_-]+)\.recruitee\.com\b", re.IGNORECASE)),
+    ("PINPOINT", re.compile(r"https?://([a-zA-Z0-9_-]+)\.pinpointhq\.com\b", re.IGNORECASE)),
 ]
 
 CAREER_PATHS = ("/careers", "/jobs", "/")
@@ -26,13 +28,15 @@ CAREER_PATHS = ("/careers", "/jobs", "/")
 
 class DirectAtsClient:
     """
-    Layer 1 ($0 cost) direct JSON API connectors for public ATS boards:
+    Layer 1 ($0 cost) direct JSON API connectors for 8 public ATS boards:
     - Greenhouse (`boards-api.greenhouse.io/v1/boards/{slug}/jobs?content=true`)
     - Lever (`api.lever.co/v0/postings/{slug}?mode=json`)
     - Ashby (`api.ashbyhq.com/posting-api/job-board/{slug}`)
     - Workable (`apply.workable.com/api/v1/widget/accounts/{slug}`)
     - SmartRecruiters (`api.smartrecruiters.com/v1/companies/{slug}/postings`)
     - Breezy HR (`{slug}.breezy.hr/json`)
+    - Recruitee (`{slug}.recruitee.com/api/offers/`)
+    - Pinpoint (`{slug}.pinpointhq.com/postings.json`)
     """
 
     def __init__(self, fetcher: SafeHttpFetcher) -> None:
@@ -103,6 +107,10 @@ class DirectAtsClient:
             return await self._fetch_smartrecruiters(slug, canonical_domain)
         if provider_upper == "BREEZY":
             return await self._fetch_breezy(slug, canonical_domain)
+        if provider_upper == "RECRUITEE":
+            return await self._fetch_recruitee(slug, canonical_domain)
+        if provider_upper == "PINPOINT":
+            return await self._fetch_pinpoint(slug, canonical_domain)
         return []
 
     async def _fetch_greenhouse(self, slug: str, domain: str | None) -> list[RawJobCandidate]:
@@ -410,6 +418,109 @@ class DirectAtsClient:
                     company_match_confidence="HIGH",
                     match_evidence=f"Direct Breezy board '{slug}'" + (f" ({domain})" if domain else ""),
                     source_prefix="bz",
+                )
+            )
+        return results
+
+    async def _fetch_recruitee(self, slug: str, domain: str | None) -> list[RawJobCandidate]:
+        url = f"https://{slug}.recruitee.com/api/offers/"
+        _, data = await self.fetcher.get_json(url)
+        if not isinstance(data, dict):
+            return []
+        offers = data.get("offers") or []
+        results: list[RawJobCandidate] = []
+        for item in offers:
+            if not isinstance(item, dict):
+                continue
+            status = str(item.get("status") or "published").lower()
+            if status not in {"published", "open", ""}:
+                continue
+            title = str(item.get("title") or "").strip()
+            job_url = str(item.get("careers_url") or "").strip()
+            if not title or not job_url:
+                continue
+            location = str(item.get("location") or "").strip() or None
+            if item.get("remote"):
+                workplace: str | None = "Remote"
+            elif item.get("hybrid"):
+                workplace = "Hybrid"
+            elif item.get("on_site"):
+                workplace = "Onsite"
+            else:
+                workplace = None
+
+            parts = [
+                html_to_clean_text(str(item.get("description") or "")),
+                html_to_clean_text(str(item.get("requirements") or "")),
+            ]
+            jd_text = "\n\n".join(p for p in parts if p).strip()
+            posted = _parse_iso_date(item.get("published_at") or item.get("created_at"))
+            work_type = normalize_work_type(workplace, location=location, title=title, jd_text=jd_text)
+            native_id = f"rc:{slug}:{item.get('id') or item.get('slug') or job_url}"
+            results.append(
+                RawJobCandidate(
+                    job_title=title[:255],
+                    job_url=job_url[:1000],
+                    jd_source="Recruitee",
+                    crawl_method="ATS_API",
+                    job_description=jd_text or title,
+                    location=location[:255] if location else None,
+                    work_type=work_type,
+                    posted_date=posted,
+                    external_native_id=native_id,
+                    jd_completeness="FULL" if len(jd_text) >= 120 else "SNIPPET",
+                    company_match_confidence="HIGH",
+                    match_evidence=f"Direct Recruitee board '{slug}'" + (f" ({domain})" if domain else ""),
+                    source_prefix="rc",
+                )
+            )
+        return results
+
+    async def _fetch_pinpoint(self, slug: str, domain: str | None) -> list[RawJobCandidate]:
+        url = f"https://{slug}.pinpointhq.com/postings.json"
+        _, data = await self.fetcher.get_json(url)
+        if not isinstance(data, dict):
+            return []
+        postings = data.get("data") or []
+        results: list[RawJobCandidate] = []
+        for item in postings:
+            if not isinstance(item, dict):
+                continue
+            title = str(item.get("title") or "").strip()
+            job_url = str(item.get("url") or "").strip()
+            if not title or not job_url:
+                continue
+            loc_obj = item.get("location")
+            location = (
+                str(loc_obj.get("name") or "").strip() or None
+                if isinstance(loc_obj, dict)
+                else (str(loc_obj).strip() or None if loc_obj else None)
+            )
+            workplace = str(item.get("workplace_type") or item.get("workplace_type_text") or "").strip() or None
+            parts = [
+                html_to_clean_text(str(item.get("description") or "")),
+                html_to_clean_text(str(item.get("key_responsibilities") or "")),
+                html_to_clean_text(str(item.get("skills_knowledge_expertise") or "")),
+            ]
+            jd_text = "\n\n".join(p for p in parts if p).strip()
+            posted = _parse_iso_date(item.get("created_at") or item.get("updated_at"))
+            work_type = normalize_work_type(workplace, location=location, title=title, jd_text=jd_text)
+            native_id = f"pp:{slug}:{item.get('id') or job_url}"
+            results.append(
+                RawJobCandidate(
+                    job_title=title[:255],
+                    job_url=job_url[:1000],
+                    jd_source="Pinpoint",
+                    crawl_method="ATS_API",
+                    job_description=jd_text or title,
+                    location=location[:255] if location else None,
+                    work_type=work_type,
+                    posted_date=posted,
+                    external_native_id=native_id,
+                    jd_completeness="FULL" if len(jd_text) >= 120 else "SNIPPET",
+                    company_match_confidence="HIGH",
+                    match_evidence=f"Direct Pinpoint board '{slug}'" + (f" ({domain})" if domain else ""),
+                    source_prefix="pp",
                 )
             )
         return results

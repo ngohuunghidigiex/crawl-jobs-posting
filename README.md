@@ -1,41 +1,57 @@
-# TalentX Job Crawler (`talentx-job-crawler`)
+# TalentX Job Crawler (`crawl-jobs-posting`)
 
-Standalone background job-posting crawler service for **TalentX**. It keeps long-running crawling, Direct ATS discovery, and OpenAI Web Search isolated in its own repository and PostgreSQL database, then exposes a clean **CSV-equivalent REST API** (plus direct `.csv` export) for TalentX to pull deduplicated job postings.
+Standalone background job-posting crawler service for **TalentX**. Keeps long-running crawling, 8 Direct ATS JSON connectors, and AI career-page / multi-platform extraction isolated in its own repository and PostgreSQL database, exposing a **CSV-equivalent REST API** (plus drop-in `.csv` export) for TalentX to pull deduplicated Remote/Hybrid Tech job postings.
 
 ## Key Capabilities
 
-1. **Strict Company Deduplication (`POST /api/v1/companies/sync`)**
-   - Takes `(company_id, company_name, website, linkedin_url, apollo_account_id?, apollo_organization_id?)`.
-   - Canonicalizes `canonical_domain` (excluding generic/social hosts) and `linkedin_slug` so duplicate leads pointing to the same company are crawled **once** while retaining exact `company_id` mappings.
+1. **Strict Company Deduplication (`POST /api/v1/companies/sync`, `DELETE /api/v1/companies/{company_id}`)**
+   - Accepts `(company_id, company_name, website, linkedin_url, apollo_account_id?, apollo_organization_id?)`.
+   - Canonicalizes `canonical_domain` (excluding generic/social/ATS hosts) and `linkedin_slug` so duplicate TalentX leads pointing to the same company are crawled **once** while preserving exact `company_id` mappings.
 2. **2-Layer Hybrid Crawling**
-   - **Layer 1 — Direct ATS JSON APIs (\$0)**: auto-detects and pulls full JDs directly from **Greenhouse**, **Lever**, **Ashby**, **Workable**, and **SmartRecruiters**.
-   - **Layer 2 — OpenAI Responses API (`web_search`)**: multi-platform fallback (company careers pages, LinkedIn, Indeed, Wellfound, Glassdoor, Workday) with strict JSON schema, entity confidence verification (`HIGH`/`MEDIUM`/`LOW`), and SSRF-safe full-JD enrichment.
-3. **Tech ICP + Remote/Hybrid Filter & 3-Tier Cross-Platform Job Dedup**
-   - Default filter: **Tech/AI/Data/QA/DevOps/Product** roles + **Remote / Hybrid** (`ALLOWED_WORK_TYPES=Remote,Hybrid`).
-   - 3-tier dedup (`native_id / canonical_url` → `normalized_title` within 30d → JD text Jaccard similarity `>= 0.80`) preserving stable `job_id`s (`cw-...`) and prioritizing `ATS FULL > Web FULL > Snippet`.
-   - Auto-closes stale jobs missing across consecutive crawls.
-4. **CSV-Equivalent Pull API (`GET /api/v1/jobs` & `GET /api/v1/jobs/export.csv`)**
-   - Incremental cursor pagination (`updated_since` + `cursor`) returning all 11 fields matching TalentX's `PublicJobCsvImportService`.
-   - `GET /api/v1/jobs/export.csv` exports a drop-in `.csv` file directly uploadable into TalentX Admin's **Import Jobs CSV** drawer today.
+   - **Layer 1 — 8 Direct Public ATS JSON APIs (`$0` AI cost)**: auto-detects and pulls structured JDs directly from **Greenhouse**, **Lever**, **Ashby**, **Workable**, **SmartRecruiters**, **Breezy HR**, **Recruitee**, and **Pinpoint** (via homepage, `/careers`, `/jobs`, `jobs.<domain>`, `careers.<domain>`, or direct ATS URLs).
+   - **Layer 2 — Dual-Mode AI Discovery & Extraction (`VCodex` or `OpenAI`)**:
+     - **VCodex / OpenAI-compatible (`/v1/chat/completions`, default `qwen/deepseek-v4.1-flash`)**: SSRF-guarded `WebDiscoveryClient` crawls official `/careers`, `/jobs`, `jobs.*`, `careers.*`, tech category pages, and detail JDs (plus optional `TAVILY_API_KEY` or `SERPER_API_KEY` multi-platform search for LinkedIn/Indeed/Wellfound), enforces hard URL allowlist verification against hallucinations, retries transient `429/5xx` with exponential backoff, and only consumes `DAILY_AI_SEARCH_CAP` when an LLM call actually fires.
+     - **OpenAI Responses API (`/v1/responses` + `web_search`)**: automatically activates when `OPENAI_BASE_URL` points to `api.openai.com`.
+3. **5-Way Concurrency & GMT+7 Nightly Automation (350–500+ leads/night)**
+   - Crawls up to `CRAWL_CONCURRENCY=5` companies concurrently per batch with isolated short DB transactions, atomic batch counters, HTTP connection pooling, and hard `PER_COMPANY_TIMEOUT_SECONDS=120`.
+   - Built-in ARQ worker cron checks every 30 minutes (`minute={0,30}`) inside `01:00–06:00 Asia/Ho_Chi_Minh` (`SCHEDULED_CRAWL_BATCH_SIZE=50`, Redis single-flight lock, `DAILY_AI_SEARCH_CAP=400` resetting at local midnight, and automatic startup recovery of any interrupted `RUNNING` batches).
+4. **Tech ICP + Remote/Hybrid Filter & 3-Tier Cross-Platform Job Dedup**
+   - Filters for Tech/Engineering/AI/Data/QA/DevOps/Product roles and `Remote`/`Hybrid` (`ALLOWED_WORK_TYPES=Remote,Hybrid`).
+   - 3-tier dedup (`native_id / canonical_url` → `normalized_title` within 30d → JD Jaccard similarity `>= 0.80`) preserving stable `job_id`s (`cw-...`) and prioritizing `ATS FULL > Web FULL > Snippet`.
+   - Auto-closes stale jobs missing across consecutive authoritative ATS runs.
+5. **CSV-Equivalent Pull API (`GET /api/v1/jobs` & `GET /api/v1/jobs/export.csv`)**
+   - Incremental cursor pagination (`updated_since` + `cursor`) returning all 11 TalentX CSV fields plus `first_seen_at`, `posted_date`, `job_status`, and `company_match_confidence`.
+   - `GET /api/v1/jobs/export.csv` outputs a drop-in `.csv` directly compatible with TalentX Admin's **Import Jobs CSV** drawer.
 
 ---
 
 ## Quick Start (Docker Compose)
 
-1. Fill in `OPENAI_API_KEY` (and set a strong `CRAWLER_API_KEY`) inside `.env`:
-   ```dotenv
-   OPENAI_API_KEY=sk-...
-   CRAWLER_API_KEY=your-shared-secret
+1. Copy `.env.example` to `.env` and fill in your credentials (always set strong `CRAWLER_API_KEY` and `POSTGRES_PASSWORD` on a VPS!):
+   ```bash
+   cp .env.example .env
    ```
-2. Start PostgreSQL 16, Redis 7, FastAPI API (`:8090`), and the ARQ background worker:
+   Key variables in `.env`:
+   ```dotenv
+   CRAWLER_API_KEY=your-strong-shared-secret
+   POSTGRES_PASSWORD=your-strong-db-password
+   OPENAI_API_KEY=your-vcodex-or-openai-key
+   OPENAI_BASE_URL=https://api.vcodex.ai/v1
+   OPENAI_MODEL=qwen/deepseek-v4.1-flash
+   ```
+2. Start PostgreSQL 16, Redis 7, FastAPI API (`127.0.0.1:8090`), and the ARQ background worker:
    ```bash
    docker compose up -d --build
    ```
-3. Verify health:
+3. Verify health & active schedule config:
    ```bash
-   curl http://localhost:8090/health
+   curl http://127.0.0.1:8090/health
    ```
-   Interactive OpenAPI docs: http://localhost:8090/docs
+   Interactive OpenAPI docs: `http://127.0.0.1:8090/docs`
+
+> **Production VPS Security Checklist:**
+> - PostgreSQL (`5433`), Redis (`6380`), and `crawler-api` (`8090`) bind to `127.0.0.1` by default — put `crawler-api` behind TLS reverse proxy (Nginx/Caddy/ALB) or a private VPC security group restricted to TalentX BE's IP.
+> - Rotate `CRAWLER_API_KEY` and `POSTGRES_PASSWORD` from the dev defaults before going live.
 
 ---
 
@@ -43,17 +59,17 @@ Standalone background job-posting crawler service for **TalentX**. It keeps long
 
 ### 1. Sync companies from TalentX
 ```bash
-curl -X POST http://localhost:8090/api/v1/companies/sync \
-  -H "X-API-Key: tx-crawler-dev-local-key-change-in-prod" \
+curl -X POST http://127.0.0.1:8090/api/v1/companies/sync \
+  -H "X-API-Key: <CRAWLER_API_KEY>" \
   -H "Content-Type: application/json" \
   -d '{
     "companies": [
       {
         "company_id": "016e31d3-be28-4b43-b2f6-47a033da383e",
         "apollo_account_id": "6b0fdd80819ed6000cd5c7a0",
-        "company_name": "Stripe",
-        "website": "https://stripe.com",
-        "linkedin_url": "https://www.linkedin.com/company/stripe"
+        "company_name": "PostHog",
+        "website": "https://posthog.com",
+        "linkedin_url": "https://www.linkedin.com/company/posthog"
       }
     ]
   }'
@@ -61,8 +77,8 @@ curl -X POST http://localhost:8090/api/v1/companies/sync \
 
 ### 2. Trigger background crawl
 ```bash
-curl -X POST http://localhost:8090/api/v1/crawl/trigger \
-  -H "X-API-Key: tx-crawler-dev-local-key-change-in-prod" \
+curl -X POST http://127.0.0.1:8090/api/v1/crawl/trigger \
+  -H "X-API-Key: <CRAWLER_API_KEY>" \
   -H "Content-Type: application/json" \
   -d '{
     "company_ids": ["016e31d3-be28-4b43-b2f6-47a033da383e"],
@@ -73,20 +89,26 @@ curl -X POST http://localhost:8090/api/v1/crawl/trigger \
 
 ### 3. Check batch progress
 ```bash
-curl http://localhost:8090/api/v1/crawl/batches/<BATCH_ID> \
-  -H "X-API-Key: tx-crawler-dev-local-key-change-in-prod"
+curl http://127.0.0.1:8090/api/v1/crawl/batches/<BATCH_ID> \
+  -H "X-API-Key: <CRAWLER_API_KEY>"
 ```
 
 ### 4. Pull jobs (JSON or CSV)
 ```bash
-# JSON (incremental cursor pull for TalentX BE)
-curl "http://localhost:8090/api/v1/jobs?status=OPEN&min_confidence=HIGH" \
-  -H "X-API-Key: tx-crawler-dev-local-key-change-in-prod"
+# JSON (incremental cursor pull for TalentX BE, includes first_seen_at)
+curl "http://127.0.0.1:8090/api/v1/jobs?status=OPEN&min_confidence=HIGH" \
+  -H "X-API-Key: <CRAWLER_API_KEY>"
 
 # Direct CSV download compatible with TalentX Import Jobs CSV
-curl "http://localhost:8090/api/v1/jobs/export.csv?status=OPEN" \
-  -H "X-API-Key: tx-crawler-dev-local-key-change-in-prod" \
+curl "http://127.0.0.1:8090/api/v1/jobs/export.csv?status=OPEN" \
+  -H "X-API-Key: <CRAWLER_API_KEY>" \
   -o crawled-jobs.csv
+```
+
+### 5. Delete a company mapping (cleanup)
+```bash
+curl -X DELETE http://127.0.0.1:8090/api/v1/companies/<COMPANY_ID> \
+  -H "X-API-Key: <CRAWLER_API_KEY>"
 ```
 
 ---

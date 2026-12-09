@@ -6,7 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import Settings
 from app.crawlers.types import RawJobCandidate
-from app.models import CrawledJob, CrawlerCompany, utc_now
+from app.models import CrawledJob, CrawlerCompany, new_uuid, utc_now
 from app.normalization import (
     build_stable_job_id,
     canonicalize_url,
@@ -108,6 +108,7 @@ async def upsert_company_jobs(
             continue
 
         new_row = CrawledJob(
+            id=new_uuid(),
             job_id=job_id,
             crawler_company_id=company.id,
             job_title=candidate.job_title[:255],

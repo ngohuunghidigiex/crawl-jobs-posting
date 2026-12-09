@@ -1,6 +1,8 @@
+import asyncio
 import json
 import logging
 import re
+from collections.abc import Awaitable, Callable
 from datetime import date
 from typing import Any
 from urllib.parse import urlparse
@@ -15,6 +17,12 @@ from app.normalization import normalize_work_type
 from app.security import SsrfBlockedError, validate_url_syntax
 
 logger = logging.getLogger(__name__)
+
+RETRYABLE_HTTP_STATUSES = {429, 500, 502, 503, 504, 520, 522, 524}
+
+
+class AiBudgetExhaustedError(RuntimeError):
+    """Raised when the daily AI call cap is reached right before an actual LLM call."""
 
 # Domains that block anonymous server-side fetches with login walls or anti-bot pages
 SKIP_ENRICH_HOSTS = {
@@ -156,6 +164,7 @@ class OpenAiWebSearchProvider:
         linkedin_url: str | None,
         linkedin_slug: str | None,
         max_jobs: int | None = None,
+        consume_budget: Callable[[], Awaitable[bool]] | None = None,
     ) -> list[RawJobCandidate]:
         if not self.is_configured:
             logger.info("AI job discovery skipped: OPENAI_API_KEY not configured or disabled")
@@ -163,6 +172,8 @@ class OpenAiWebSearchProvider:
 
         cap = max_jobs or self.settings.max_jobs_per_company
         if self.settings.resolved_ai_mode == "responses_web_search":
+            if consume_budget is not None and not await consume_budget():
+                raise AiBudgetExhaustedError("Daily AI search cap reached")
             raw_items = await self._call_responses_web_search(
                 company_name=company_name,
                 canonical_domain=canonical_domain,
@@ -181,6 +192,8 @@ class OpenAiWebSearchProvider:
             if not pages:
                 logger.info("No crawlable career pages or search snippets found for %s", company_name)
                 return []
+            if consume_budget is not None and not await consume_budget():
+                raise AiBudgetExhaustedError("Daily AI search cap reached")
             raw_items = await self._call_chat_completions_extractor(
                 company_name=company_name,
                 canonical_domain=canonical_domain,
@@ -197,6 +210,56 @@ class OpenAiWebSearchProvider:
             canonical_domain=canonical_domain,
             allowed_urls=allowed_urls,
         )
+
+    async def _post_json_with_retry(
+        self,
+        endpoint: str,
+        *,
+        headers: dict[str, str],
+        payload: dict[str, Any],
+    ) -> dict[str, Any]:
+        """POST to LLM endpoint with bounded exponential backoff on transient 429/5xx/network errors."""
+        max_retries = max(0, self.settings.llm_max_retries)
+        last_exc: Exception | None = None
+        async with httpx.AsyncClient(
+            timeout=httpx.Timeout(self.settings.openai_timeout_seconds),
+            transport=self.transport,
+        ) as client:
+            for attempt in range(max_retries + 1):
+                try:
+                    resp = await client.post(endpoint, headers=headers, json=payload)
+                    if resp.status_code in RETRYABLE_HTTP_STATUSES and attempt < max_retries:
+                        retry_after = _parse_retry_after_seconds(resp.headers.get("retry-after"))
+                        delay = retry_after if retry_after is not None else min(1.0 * (2**attempt), 8.0)
+                        logger.warning(
+                            "Transient LLM HTTP %d on %s (attempt %d/%d), retrying in %.1fs",
+                            resp.status_code,
+                            endpoint,
+                            attempt + 1,
+                            max_retries + 1,
+                            delay,
+                        )
+                        await asyncio.sleep(delay)
+                        continue
+                    resp.raise_for_status()
+                    return resp.json()
+                except (httpx.TimeoutException, httpx.ConnectError, httpx.RemoteProtocolError) as exc:
+                    last_exc = exc
+                    if attempt < max_retries:
+                        delay = min(1.0 * (2**attempt), 8.0)
+                        logger.warning(
+                            "Transient LLM network error (%s) on %s (attempt %d/%d), retrying in %.1fs",
+                            exc.__class__.__name__,
+                            endpoint,
+                            attempt + 1,
+                            max_retries + 1,
+                            delay,
+                        )
+                        await asyncio.sleep(delay)
+                        continue
+                    raise
+        assert last_exc is not None
+        raise last_exc
 
     async def _call_responses_web_search(
         self,
@@ -241,13 +304,8 @@ class OpenAiWebSearchProvider:
             "Authorization": f"Bearer {self.settings.openai_api_key.strip()}",
             "Content-Type": "application/json",
         }
-        async with httpx.AsyncClient(
-            timeout=httpx.Timeout(self.settings.openai_timeout_seconds),
-            transport=self.transport,
-        ) as client:
-            resp = await client.post(endpoint, headers=headers, json=payload)
-            resp.raise_for_status()
-            return parse_responses_jobs_payload(resp.json())
+        body = await self._post_json_with_retry(endpoint, headers=headers, payload=payload)
+        return parse_responses_jobs_payload(body)
 
     async def _call_chat_completions_extractor(
         self,
@@ -303,13 +361,8 @@ class OpenAiWebSearchProvider:
             "Authorization": f"Bearer {self.settings.openai_api_key.strip()}",
             "Content-Type": "application/json",
         }
-        async with httpx.AsyncClient(
-            timeout=httpx.Timeout(self.settings.openai_timeout_seconds),
-            transport=self.transport,
-        ) as client:
-            resp = await client.post(endpoint, headers=headers, json=payload)
-            resp.raise_for_status()
-            return parse_chat_completions_jobs_payload(resp.json())
+        body = await self._post_json_with_retry(endpoint, headers=headers, payload=payload)
+        return parse_chat_completions_jobs_payload(body)
 
     async def _normalize_candidates(
         self,
@@ -461,6 +514,12 @@ def _infer_source_label(url: str, canonical_domain: str | None) -> str:
         return "Workable"
     if "smartrecruiters.com" in host:
         return "SmartRecruiters"
+    if "breezy.hr" in host:
+        return "Breezy"
+    if "recruitee.com" in host:
+        return "Recruitee"
+    if "pinpointhq.com" in host:
+        return "Pinpoint"
     if "linkedin.com" in host:
         return "LinkedIn"
     if "indeed.com" in host:
@@ -488,6 +547,12 @@ def _source_prefix(label: str) -> str:
         return "wk"
     if "smartrecruiters" in low:
         return "sr"
+    if "breezy" in low:
+        return "bz"
+    if "recruitee" in low:
+        return "rc"
+    if "pinpoint" in low:
+        return "pp"
     if "linkedin" in low:
         return "li"
     if "indeed" in low:
@@ -495,6 +560,16 @@ def _source_prefix(label: str) -> str:
     if "career" in low:
         return "cr"
     return "ai"
+
+
+def _parse_retry_after_seconds(raw: str | None) -> float | None:
+    if not raw:
+        return None
+    try:
+        secs = float(raw.strip())
+        return max(0.2, min(secs, 15.0))
+    except ValueError:
+        return None
 
 
 def _parse_date(val: Any) -> date | None:

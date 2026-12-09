@@ -8,6 +8,7 @@ from app.normalization import (
     normalize_company_name,
 )
 from app.schemas import (
+    CompanyDeleteResponse,
     CompanyDetailItem,
     CompanySyncItem,
     CompanySyncResponse,
@@ -288,3 +289,52 @@ async def list_companies(
         )
         for c in companies
     ]
+
+
+async def delete_company_mapping(
+    session: AsyncSession, company_id: str
+) -> CompanyDeleteResponse | None:
+    """
+    Delete a TalentX company mapping. If it was the last mapping for its canonical CrawlerCompany,
+    delete the CrawlerCompany (cascading its jobs and tasks). Otherwise promote another mapping
+    to primary if needed so remaining leads keep receiving crawled jobs.
+    """
+    cid = company_id.strip()
+    mapping = await session.get(CrawlerCompanyMapping, cid)
+    if mapping is None:
+        return None
+
+    crawler_company_id = mapping.crawler_company_id
+    was_primary = mapping.is_primary
+    await session.delete(mapping)
+    await session.flush()
+
+    remaining = list(
+        (
+            await session.execute(
+                select(CrawlerCompanyMapping)
+                .where(CrawlerCompanyMapping.crawler_company_id == crawler_company_id)
+                .order_by(CrawlerCompanyMapping.created_at.asc())
+            )
+        )
+        .scalars()
+        .all()
+    )
+
+    company_deleted = False
+    if not remaining:
+        company = await session.get(CrawlerCompany, crawler_company_id)
+        if company is not None:
+            await session.delete(company)
+            company_deleted = True
+    elif was_primary and not any(m.is_primary for m in remaining):
+        remaining[0].is_primary = True
+        remaining[0].updated_at = utc_now()
+
+    await session.commit()
+    return CompanyDeleteResponse(
+        company_id=cid,
+        crawler_company_id=crawler_company_id,
+        company_deleted=company_deleted,
+        remaining_mappings=len(remaining),
+    )

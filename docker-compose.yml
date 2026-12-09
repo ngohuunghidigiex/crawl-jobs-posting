@@ -3,15 +3,15 @@ services:
     image: postgres:16-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_USER: crawler
-      POSTGRES_PASSWORD: crawler
-      POSTGRES_DB: talentx_crawler
+      POSTGRES_USER: ${POSTGRES_USER:-crawler}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-crawler}
+      POSTGRES_DB: ${POSTGRES_DB:-talentx_crawler}
     ports:
-      - "5433:5432"
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
     volumes:
       - crawler_pg_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U crawler -d talentx_crawler"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-crawler} -d ${POSTGRES_DB:-talentx_crawler}"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -20,7 +20,7 @@ services:
     image: redis:7-alpine
     restart: unless-stopped
     ports:
-      - "6380:6379"
+      - "127.0.0.1:${REDIS_PORT:-6380}:6379"
     volumes:
       - crawler_redis_data:/data
     healthcheck:
@@ -36,10 +36,10 @@ services:
       - .env
     environment:
       TZ: Asia/Ho_Chi_Minh
-      DATABASE_URL: postgresql+asyncpg://crawler:crawler@postgres:5432/talentx_crawler
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-crawler}:${POSTGRES_PASSWORD:-crawler}@postgres:5432/${POSTGRES_DB:-talentx_crawler}
       REDIS_URL: redis://redis:6379/0
     ports:
-      - "${APP_PORT:-8090}:8090"
+      - "${APP_BIND_HOST:-127.0.0.1}:${APP_PORT:-8090}:8090"
     depends_on:
       postgres:
         condition: service_healthy
@@ -55,7 +55,7 @@ services:
       - .env
     environment:
       TZ: Asia/Ho_Chi_Minh
-      DATABASE_URL: postgresql+asyncpg://crawler:crawler@postgres:5432/talentx_crawler
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-crawler}:${POSTGRES_PASSWORD:-crawler}@postgres:5432/${POSTGRES_DB:-talentx_crawler}
       REDIS_URL: redis://redis:6379/0
     depends_on:
       postgres:

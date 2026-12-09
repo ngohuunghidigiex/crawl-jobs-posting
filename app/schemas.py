@@ -50,6 +50,13 @@ class CompanyDetailItem(BaseModel):
     open_jobs_count: int
 
 
+class CompanyDeleteResponse(BaseModel):
+    company_id: str
+    crawler_company_id: str
+    company_deleted: bool
+    remaining_mappings: int
+
+
 # ---- Crawl Trigger & Batches ----
 
 class CrawlTriggerRequest(BaseModel):
@@ -139,6 +146,7 @@ class CrawledJobItem(BaseModel):
     company_match_confidence: str
     match_evidence: str | None = None
     is_tech_role: bool
+    first_seen_at: datetime
     updated_at: datetime
 
 

@@ -31,6 +31,7 @@ class Settings(BaseSettings):
     # auto | responses_web_search | chat_completions
     ai_api_mode: str = "auto"
     openai_timeout_seconds: int = Field(default=90, ge=10, le=300)
+    llm_max_retries: int = Field(default=2, ge=0, le=5)
 
     # Optional sanctioned web search APIs (for multi-platform LinkedIn/Indeed/Wellfound search with VCodex)
     tavily_api_key: str = ""
@@ -44,6 +45,7 @@ class Settings(BaseSettings):
     max_jobs_per_company: int = Field(default=15, ge=1, le=100)
     max_job_age_days: int = Field(default=45, ge=1, le=365)
     crawl_concurrency: int = Field(default=5, ge=1, le=20)
+    per_company_timeout_seconds: int = Field(default=120, ge=15, le=600)
     daily_ai_search_cap: int = Field(default=400, ge=0, le=10000)
     company_crawl_cooldown_hours: int = Field(default=24, ge=1, le=720)
     stale_miss_threshold: int = Field(default=2, ge=1, le=10)

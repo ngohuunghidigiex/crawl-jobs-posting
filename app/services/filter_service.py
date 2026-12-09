@@ -19,7 +19,7 @@ TECH_POSITIVE_RE = re.compile(
     r"qa|quality assurance|sdet|test automation|automation engineer|"
     r"security|cybersecurity|appsec|infosec|devsecops|blockchain|web3|solidity|"
     r"embedded|firmware|robotics|cto|vp of engineering|head of engineering|"
-    r"tech lead|technical lead|engineering manager|staff|principal|"
+    r"tech lead|technical lead|engineering manager|"
     r"product manager|product designer|ui/ux|ux designer|ui designer|solutions architect|scrum master"
     r")\b",
     re.IGNORECASE,
@@ -31,6 +31,7 @@ NON_TECH_NEGATIVE_RE = re.compile(
     r"account executive|sales representative|sales manager|sales development|sdr|bdr|"
     r"business development|account manager|customer success|customer support|support specialist|"
     r"recruiter|talent acquisition|human resources|hr manager|people operations|people partner|"
+    r"chief of staff|principal consultant|management consultant|"
     r"accountant|accounting|finance|financial analyst|controller|bookkeeper|payroll|tax|"
     r"legal|counsel|attorney|paralegal|compliance officer|contracts manager|contract manager|"
     r"procurement|partnerships|partner manager|community lead|community manager|events manager|"

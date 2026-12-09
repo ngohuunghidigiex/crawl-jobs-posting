@@ -1,10 +1,15 @@
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db import get_db_session
-from app.schemas import CompanyDetailItem, CompanySyncRequest, CompanySyncResponse
+from app.schemas import (
+    CompanyDeleteResponse,
+    CompanyDetailItem,
+    CompanySyncRequest,
+    CompanySyncResponse,
+)
 from app.security import verify_api_key
-from app.services.company_service import list_companies, sync_companies
+from app.services.company_service import delete_company_mapping, list_companies, sync_companies
 
 router = APIRouter(
     prefix="/api/v1/companies",
@@ -30,3 +35,18 @@ async def list_companies_endpoint(
 ) -> list[CompanyDetailItem]:
     """List deduplicated companies with cached ATS detection and open job counts."""
     return await list_companies(session, limit=limit, offset=offset)
+
+
+@router.delete("/{company_id}", response_model=CompanyDeleteResponse)
+async def delete_company_endpoint(
+    company_id: str,
+    session: AsyncSession = Depends(get_db_session),
+) -> CompanyDeleteResponse:
+    """Remove a TalentX company mapping (and cascade-delete its crawled jobs if no mappings remain)."""
+    res = await delete_company_mapping(session, company_id)
+    if res is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Company mapping not found",
+        )
+    return res

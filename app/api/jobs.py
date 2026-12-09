@@ -162,6 +162,9 @@ async def _query_jobs(
         updated_ts = job.updated_at
         if updated_ts.tzinfo is None:
             updated_ts = updated_ts.replace(tzinfo=UTC)
+        first_seen_ts = job.first_seen_at
+        if first_seen_ts.tzinfo is None:
+            first_seen_ts = first_seen_ts.replace(tzinfo=UTC)
         items.append(
             CrawledJobItem(
                 job_id=job.job_id,
@@ -183,6 +186,7 @@ async def _query_jobs(
                 company_match_confidence=job.company_match_confidence,
                 match_evidence=job.match_evidence,
                 is_tech_role=job.is_tech_role,
+                first_seen_at=first_seen_ts,
                 updated_at=updated_ts,
             )
         )

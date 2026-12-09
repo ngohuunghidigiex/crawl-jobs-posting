@@ -27,6 +27,8 @@ GENERIC_DOMAINS = {
     "workable.com",
     "smartrecruiters.com",
     "breezy.hr",
+    "recruitee.com",
+    "pinpointhq.com",
     "indeed.com",
     "glassdoor.com",
 }

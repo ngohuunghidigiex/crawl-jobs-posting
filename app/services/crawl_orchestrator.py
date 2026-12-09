@@ -10,7 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.config import Settings, get_settings
 from app.crawlers.ats_client import DirectAtsClient
-from app.crawlers.openai_web_search import OpenAiWebSearchProvider
+from app.crawlers.openai_web_search import AiBudgetExhaustedError, OpenAiWebSearchProvider
 from app.crawlers.safe_fetcher import SafeHttpFetcher
 from app.crawlers.types import RawJobCandidate
 from app.models import (
@@ -214,7 +214,10 @@ async def execute_crawl_batch(
     if batch.status in {"COMPLETED", "PARTIAL", "FAILED"}:
         return batch
 
+    owns_fetcher = ats_client is None and openai_provider is None
     fetcher = SafeHttpFetcher(cfg)
+    if owns_fetcher:
+        await fetcher.__aenter__()
     ats = ats_client or DirectAtsClient(fetcher)
     ai = openai_provider or OpenAiWebSearchProvider(cfg, fetcher=fetcher)
     budget = budget_tracker or RedisAiBudgetTracker(cfg.redis_url, tz=cfg.schedule_tzinfo())
@@ -223,48 +226,52 @@ async def execute_crawl_batch(
     batch.started_at = utc_now()
     await session.commit()
 
-    tasks = list(
-        (
-            await session.execute(
-                select(CrawlTask)
-                .where(CrawlTask.batch_id == batch.id, CrawlTask.status == "QUEUED")
-                .order_by(CrawlTask.created_at.asc())
-            )
-        )
-        .scalars()
-        .all()
-    )
-
-    concurrency = max(1, cfg.crawl_concurrency)
-    if concurrency > 1 and session_factory is not None and len(tasks) > 1:
-        task_ids = [t.id for t in tasks]
-        batch_mode = batch.mode
-        semaphore = asyncio.Semaphore(concurrency)
-        logger.info(
-            "Executing CrawlBatch %s (%d companies) with concurrency=%d",
-            batch.id,
-            len(task_ids),
-            concurrency,
-        )
-
-        async def _bounded_run(tid: str) -> None:
-            async with semaphore:
-                await _execute_task_isolated(
-                    session_factory,
-                    batch.id,
-                    batch_mode,
-                    tid,
-                    cfg,
-                    ats,
-                    ai,
-                    budget,
+    try:
+        tasks = list(
+            (
+                await session.execute(
+                    select(CrawlTask)
+                    .where(CrawlTask.batch_id == batch.id, CrawlTask.status == "QUEUED")
+                    .order_by(CrawlTask.created_at.asc())
                 )
+            )
+            .scalars()
+            .all()
+        )
 
-        await asyncio.gather(*(_bounded_run(tid) for tid in task_ids))
-        await session.refresh(batch)
-    else:
-        for task in tasks:
-            await _execute_single_task(session, batch, task, cfg, ats, ai, budget)
+        concurrency = max(1, cfg.crawl_concurrency)
+        if concurrency > 1 and session_factory is not None and len(tasks) > 1:
+            task_ids = [t.id for t in tasks]
+            batch_mode = batch.mode
+            semaphore = asyncio.Semaphore(concurrency)
+            logger.info(
+                "Executing CrawlBatch %s (%d companies) with concurrency=%d",
+                batch.id,
+                len(task_ids),
+                concurrency,
+            )
+
+            async def _bounded_run(tid: str) -> None:
+                async with semaphore:
+                    await _execute_task_isolated(
+                        session_factory,
+                        batch.id,
+                        batch_mode,
+                        tid,
+                        cfg,
+                        ats,
+                        ai,
+                        budget,
+                    )
+
+            await asyncio.gather(*(_bounded_run(tid) for tid in task_ids))
+            await session.refresh(batch)
+        else:
+            for task in tasks:
+                await _execute_single_task(session, batch, task, cfg, ats, ai, budget)
+    finally:
+        if owns_fetcher:
+            await fetcher.aclose()
 
     batch.finished_at = utc_now()
     if batch.companies_total == 0:
@@ -317,10 +324,19 @@ async def _run_company_network_crawl(
                 exc,
             )
 
-    # ---- Layer 2: AI Web Discovery / Search ----
+    # ---- Layer 2: AI Web Discovery / Search (budget consumed ONLY when an LLM request is actually sent) ----
     should_run_ai = batch_mode == "ALL_PLATFORMS" or not discovered
     if should_run_ai and ai.is_configured:
-        if await budget.try_consume(settings.daily_ai_search_cap):
+        llm_budget_consumed = False
+
+        async def _consume_llm_budget() -> bool:
+            nonlocal llm_budget_consumed
+            ok = await budget.try_consume(settings.daily_ai_search_cap)
+            if ok:
+                llm_budget_consumed = True
+            return ok
+
+        try:
             ai_jobs = await ai.discover_jobs(
                 company_name=snap.company_name,
                 canonical_domain=snap.canonical_domain,
@@ -328,13 +344,16 @@ async def _run_company_network_crawl(
                 linkedin_url=snap.linkedin_url,
                 linkedin_slug=snap.linkedin_slug,
                 max_jobs=settings.max_jobs_per_company,
+                consume_budget=_consume_llm_budget,
             )
             discovered.extend(ai_jobs)
-            outcome.used_ai_search = True
+            if llm_budget_consumed:
+                outcome.used_ai_search = True
             outcome.source_succeeded = True
-        elif not discovered:
-            outcome.skipped_budget = True
-            return outcome
+        except AiBudgetExhaustedError:
+            if not discovered:
+                outcome.skipped_budget = True
+                return outcome
 
     # ---- Layer 3: Filter (Tech + Remote/Hybrid + Freshness + Confidence) ----
     accepted: list[tuple[RawJobCandidate, FilterDecision]] = []
@@ -411,9 +430,17 @@ async def _execute_task_isolated(
         )
         await read_session.commit()
 
-    # Phase B: pure network / AI crawling (no DB connection held open)
+    # Phase B: pure network / AI crawling (bounded by per_company_timeout_seconds, no DB lock held)
     try:
-        outcome = await _run_company_network_crawl(snap, batch_mode, settings, ats, ai, budget)
+        outcome = await asyncio.wait_for(
+            _run_company_network_crawl(snap, batch_mode, settings, ats, ai, budget),
+            timeout=settings.per_company_timeout_seconds,
+        )
+    except TimeoutError:
+        msg = f"Company crawl timed out after {settings.per_company_timeout_seconds}s"
+        logger.warning("%s for %s", msg, snap.company_name)
+        await _persist_task_failure(session_factory, batch_id, task_id, snap.id, msg)
+        return
     except Exception as exc:
         logger.exception("Crawl task failed for company %s: %s", snap.company_name, exc)
         await _persist_task_failure(session_factory, batch_id, task_id, snap.id, str(exc))
@@ -568,7 +595,10 @@ async def _execute_single_task(
     )
 
     try:
-        outcome = await _run_company_network_crawl(snap, batch.mode, settings, ats, ai, budget)
+        outcome = await asyncio.wait_for(
+            _run_company_network_crawl(snap, batch.mode, settings, ats, ai, budget),
+            timeout=settings.per_company_timeout_seconds,
+        )
 
         if outcome.ats_updated:
             company.ats_provider = outcome.ats_provider
@@ -753,3 +783,56 @@ async def get_batch_response(
         created_at=batch.created_at,
         tasks=task_responses,
     )
+
+
+async def recover_stale_running_batches(
+    session: AsyncSession, *, max_age_minutes: int = 60
+) -> int:
+    """
+    Recover any CrawlBatches stuck in RUNNING beyond max_age_minutes (e.g. after a worker crash
+    or container restart) by marking remaining RUNNING/QUEUED tasks FAILED and finalizing the batch.
+    """
+    now = utc_now()
+    cutoff = now - timedelta(minutes=max(1, max_age_minutes))
+    stale_batches = list(
+        (
+            await session.execute(
+                select(CrawlBatch).where(
+                    CrawlBatch.status == "RUNNING",
+                    CrawlBatch.updated_at < cutoff,
+                )
+            )
+        )
+        .scalars()
+        .all()
+    )
+    if not stale_batches:
+        return 0
+
+    for batch in stale_batches:
+        stuck_tasks = list(
+            (
+                await session.execute(
+                    select(CrawlTask).where(
+                        CrawlTask.batch_id == batch.id,
+                        CrawlTask.status.in_(["QUEUED", "RUNNING"]),
+                    )
+                )
+            )
+            .scalars()
+            .all()
+        )
+        for task in stuck_tasks:
+            task.status = "FAILED"
+            task.error_message = "Recovered after worker restart/timeout"
+            task.finished_at = now
+            batch.companies_done += 1
+            batch.companies_failed += 1
+
+        batch.status = "FAILED" if batch.companies_failed >= max(1, batch.companies_total) else "PARTIAL"
+        batch.error_message = "Recovered after worker restart/timeout"
+        batch.finished_at = now
+        batch.updated_at = now
+
+    await session.commit()
+    return len(stale_batches)

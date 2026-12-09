@@ -9,7 +9,11 @@ from redis.asyncio import Redis
 from app.config import Settings, get_settings
 from app.db import close_engine, get_session_factory
 from app.schemas import CrawlTriggerRequest
-from app.services.crawl_orchestrator import create_crawl_batch, execute_crawl_batch
+from app.services.crawl_orchestrator import (
+    create_crawl_batch,
+    execute_crawl_batch,
+    recover_stale_running_batches,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -144,6 +148,14 @@ async def enqueue_crawl_batch(batch_id: str, settings: Settings | None = None) -
 async def startup(ctx: dict[str, Any]) -> None:
     settings = get_settings()
     logging.basicConfig(level=settings.log_level)
+    try:
+        factory = get_session_factory()
+        async with factory() as session:
+            recovered = await recover_stale_running_batches(session, max_age_minutes=60)
+            if recovered:
+                logger.warning("Recovered %d stale RUNNING crawl batch(es) on startup", recovered)
+    except Exception as exc:
+        logger.warning("Startup stale-batch recovery skipped: %s", exc)
     logger.info(
         "ARQ crawler worker started (concurrency=%d, nightly_enabled=%s, window=%s, batch_size=%d, daily_cap=%d)",
         settings.crawl_concurrency,
