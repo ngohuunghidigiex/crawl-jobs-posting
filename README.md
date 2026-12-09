@@ -113,6 +113,26 @@ curl -X DELETE http://127.0.0.1:8090/api/v1/companies/<COMPANY_ID> \
 
 ---
 
+## Production Deployment (Private VPC Only)
+
+> **Never expose this service through a public ALB or Cloudflare.** Keep it strictly inside the private VPC reachable only by TalentX BE.
+
+1. **Network & Binding**:
+   - Set `APP_BIND_HOST=<ec2-private-ip>` in `.env` (default `127.0.0.1` is for single-host local dev; BE containers on separate EC2 hosts cannot reach `127.0.0.1`).
+   - Attach a Security Group allowing inbound TCP `8090` **only** from TalentX BE Security Group(s).
+   - Point TalentX BE `JOB_CRAWLER_BASE_URL` to the private IP / internal DNS (e.g. `http://job-crawler.internal:8090`).
+2. **Secrets & Tagging**:
+   - Store `CRAWLER_API_KEY` / `JOB_CRAWLER_API_KEY`, `POSTGRES_PASSWORD`, and `OPENAI_API_KEY` in AWS Secrets Manager (`talentx/{env}/env`).
+   - Tag all AWS resources with `Project=talentx` (matching `talentx-infra` conventions).
+3. **Monitoring & Backups**:
+   - Configure daily `pg_dump` backups for `talentx_crawler` Postgres volume.
+   - Add a Grafana / uptime alert polling `GET /health` every 60s (alert when HTTP != 200 or `status != "ok"`).
+4. **LLM Provider & Marketing Approval**:
+   - `AUTO_FEATURE_REMOTE_TECH` defaults to `false` (Marketing controls `featured` manually unless explicitly opted in).
+   - Set `OPENAI_BASE_URL=https://api.openai.com/v1` + approved OpenAI model (or approved VCodex endpoint) per product sign-off.
+
+---
+
 ## Local Development & Tests
 
 ```bash
