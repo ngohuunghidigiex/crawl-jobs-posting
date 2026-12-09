@@ -124,8 +124,10 @@ class CrawledJob(Base):
     missed_crawl_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     first_seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
     last_seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+    # Intentionally NO onupdate=utc_now: bookkeeping updates (last_seen_at, jd_checked, missed_crawl_count)
+    # must not bump updated_at; only substantive exported field or status changes set updated_at explicitly.
     updated_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), default=utc_now, onupdate=utc_now, nullable=False
+        DateTime(timezone=True), default=utc_now, nullable=False
     )
 
     crawler_company: Mapped[CrawlerCompany] = relationship(back_populates="jobs")

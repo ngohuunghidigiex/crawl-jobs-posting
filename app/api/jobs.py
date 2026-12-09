@@ -106,13 +106,11 @@ async def _query_jobs(
 
     conditions = [*mapping_conditions]
 
-    if job_status != "ALL":
-        conditions.append(CrawledJob.job_status == job_status)
-
+    quality_conditions = []
     if only_tech:
-        conditions.append(CrawledJob.is_tech_role.is_(True))
+        quality_conditions.append(CrawledJob.is_tech_role.is_(True))
 
-    conditions.append(
+    quality_conditions.append(
         CrawledJob.company_match_confidence.in_(CONFIDENCE_ALLOWED[min_confidence])
     )
 
@@ -120,11 +118,21 @@ async def _query_jobs(
         allowed_wt = set(settings.allowed_work_type_set)
         if settings.include_unknown_work_type:
             allowed_wt.add("Unknown")
-        conditions.append(CrawledJob.work_type.in_(sorted(allowed_wt)))
+        quality_conditions.append(CrawledJob.work_type.in_(sorted(allowed_wt)))
     elif work_types.strip().upper() != "ALL":
         parsed_wt = [w.strip().capitalize() for w in work_types.split(",") if w.strip()]
         if parsed_wt:
-            conditions.append(CrawledJob.work_type.in_(parsed_wt))
+            quality_conditions.append(CrawledJob.work_type.in_(parsed_wt))
+
+    if job_status == "ALL":
+        # Always emit CLOSED jobs even if their work_type/confidence/tech flags drifted outside the
+        # active OPEN filters, so downstream TalentX never leaves previously exported jobs stuck OPEN.
+        conditions.append(or_(CrawledJob.job_status == "CLOSED", and_(*quality_conditions)))
+    elif job_status == "OPEN":
+        conditions.append(CrawledJob.job_status == "OPEN")
+        conditions.extend(quality_conditions)
+    else:
+        conditions.append(CrawledJob.job_status == "CLOSED")
 
     if updated_since is not None:
         since_dt = updated_since

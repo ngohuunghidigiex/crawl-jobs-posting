@@ -148,7 +148,8 @@ def evaluate_job_candidate(
             )
 
     featured = (
-        work_type == "Remote"
+        settings.auto_feature_remote_tech
+        and work_type == "Remote"
         and tech
         and candidate.jd_completeness == "FULL"
         and conf == "HIGH"

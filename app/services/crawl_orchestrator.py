@@ -185,6 +185,7 @@ class _CompanyCrawlOutcome:
     used_ats: bool = False
     used_ai_search: bool = False
     source_succeeded: bool = False
+    can_close_missing: bool = False
     skipped_budget: bool = False
     discovered_count: int = 0
     filtered_out: int = 0
@@ -315,6 +316,7 @@ async def _run_company_network_crawl(
             discovered.extend(ats_jobs)
             outcome.used_ats = True
             outcome.source_succeeded = True
+            outcome.can_close_missing = True
         except Exception as exc:
             logger.warning(
                 "Direct ATS fetch failed for %s (%s/%s): %s",
@@ -350,6 +352,10 @@ async def _run_company_network_crawl(
             if llm_budget_consumed:
                 outcome.used_ai_search = True
             outcome.source_succeeded = True
+            # Guard Layer 2 auto-close: only count missing jobs when Layer 2 returned a non-empty
+            # parsed listing (prevents a transient fetch/LLM outage from closing all open jobs).
+            if len(ai_jobs) > 0:
+                outcome.can_close_missing = True
         except AiBudgetExhaustedError:
             if not discovered:
                 outcome.skipped_budget = True
@@ -485,7 +491,7 @@ async def _execute_task_isolated(
                 company,
                 outcome.accepted,
                 settings,
-                close_missing=outcome.used_ats and outcome.source_succeeded,
+                close_missing=outcome.can_close_missing,
             )
 
             task.status = "COMPLETED"
@@ -621,7 +627,7 @@ async def _execute_single_task(
             company,
             outcome.accepted,
             settings,
-            close_missing=outcome.used_ats and outcome.source_succeeded,
+            close_missing=outcome.can_close_missing,
         )
 
         now = utc_now()

@@ -49,6 +49,8 @@ class Settings(BaseSettings):
     daily_ai_search_cap: int = Field(default=400, ge=0, le=10000)
     company_crawl_cooldown_hours: int = Field(default=24, ge=1, le=720)
     stale_miss_threshold: int = Field(default=2, ge=1, le=10)
+    stale_job_max_unseen_days: int = Field(default=14, ge=1, le=180)
+    auto_feature_remote_tech: bool = False
 
     # Nightly automation (GMT+7 default: 01:00-06:00 Asia/Ho_Chi_Minh)
     scheduled_crawl_enabled: bool = True

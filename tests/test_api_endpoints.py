@@ -184,7 +184,7 @@ async def test_end_to_end_crawl_pull_and_csv_export(api_client, db_session, test
     work_types = {item["work_type"] for item in all_items}
     assert work_types == {"Remote", "Hybrid"}
     remote_item = next(i for i in all_items if i["work_type"] == "Remote")
-    assert remote_item["featured"] is True
+    assert remote_item["featured"] is False
 
     # 5. Export CSV compatible 1-to-1 with TalentX PublicJobCsvImportService
     csv_resp = await api_client.get("/api/v1/jobs/export.csv", headers=HEADERS)
@@ -206,4 +206,4 @@ async def test_end_to_end_crawl_pull_and_csv_export(api_client, db_session, test
         "Job Description",
     ]
     assert rows[0]["Company ID"] == "6b0fdd80819ed6000cd5c7a0"
-    assert {r["Featured (Yes/No)"] for r in rows} == {"Yes", "No"}
+    assert {r["Featured (Yes/No)"] for r in rows} == {"No"}

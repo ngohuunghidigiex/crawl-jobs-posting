@@ -25,7 +25,11 @@ def test_filter_enforces_tech_and_remote_hybrid(test_settings):
     res_good = evaluate_job_candidate(good_remote, test_settings, today=today)
     assert res_good.accepted is True
     assert res_good.work_type == "Remote"
-    assert res_good.featured is True
+    # Marketing controls featured manually unless auto_feature_remote_tech=True
+    assert res_good.featured is False
+
+    featured_settings = test_settings.model_copy(update={"auto_feature_remote_tech": True})
+    assert evaluate_job_candidate(good_remote, featured_settings, today=today).featured is True
 
     onsite_tech = RawJobCandidate(
         job_title="Senior Backend Engineer",
@@ -135,7 +139,7 @@ async def test_cross_platform_dedup_upgrades_snippet_to_ats_and_auto_closes(db_s
         company_match_confidence="HIGH",
         source_prefix="gh",
     )
-    dec2 = evaluate_job_candidate(gh_cand, test_settings)
+    dec2 = evaluate_job_candidate(gh_cand, test_settings.model_copy(update={"auto_feature_remote_tech": True}))
     stats2 = await upsert_company_jobs(db_session, comp, [(gh_cand, dec2)], test_settings, close_missing=True)
     assert stats2.imported == 0
     assert stats2.updated == 1

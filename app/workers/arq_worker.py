@@ -1,5 +1,6 @@
 import logging
 import uuid
+from datetime import UTC, datetime
 from typing import Any
 
 from arq import create_pool, cron
@@ -14,11 +15,14 @@ from app.services.crawl_orchestrator import (
     execute_crawl_batch,
     recover_stale_running_batches,
 )
+from app.services.job_dedup_service import close_stale_unseen_jobs
 
 logger = logging.getLogger(__name__)
 
 SCHEDULED_LOCK_KEY = "txcrawler:scheduled_crawl_lock"
 SCHEDULED_LOCK_TTL_SECONDS = 1700
+STALE_CLOSE_LOCK_KEY = "txcrawler:stale_close_lock"
+STALE_CLOSE_LOCK_TTL_SECONDS = 3000
 
 _RELEASE_LOCK_LUA = """
 if redis.call("get", KEYS[1]) == ARGV[1] then
@@ -135,6 +139,62 @@ async def scheduled_stale_crawl_job(
         await _release_schedule_lock(settings.redis_url, lock_token)
 
 
+async def close_stale_unseen_jobs_task(
+    ctx: dict[str, Any],
+    *,
+    settings_override: Settings | None = None,
+    now_override: datetime | None = None,
+    force_run: bool = False,
+) -> dict[str, Any]:
+    """
+    Runs at the end of the nightly schedule window (hour == scheduled_crawl_end_hour in local TZ)
+    and closes OPEN jobs whose `last_seen_at` is older than `stale_job_max_unseen_days` (default 14).
+    """
+    settings = settings_override or get_settings()
+    ref = now_override or datetime.now(UTC)
+    if ref.tzinfo is None:
+        ref = ref.replace(tzinfo=UTC)
+
+    local_hour = ref.astimezone(settings.schedule_tzinfo()).hour
+    if not force_run and local_hour != settings.scheduled_crawl_end_hour:
+        return {"skipped": True, "reason": "not_end_of_window", "local_hour": local_hour}
+
+    lock_token = str(uuid.uuid4())
+    client = Redis.from_url(settings.redis_url, decode_responses=True)
+    acquired = True
+    try:
+        acquired = bool(
+            await client.set(STALE_CLOSE_LOCK_KEY, lock_token, nx=True, ex=STALE_CLOSE_LOCK_TTL_SECONDS)
+        )
+    except Exception as exc:
+        logger.warning("Redis stale-close lock unavailable: %s", exc)
+    finally:
+        await client.aclose()
+
+    if not acquired:
+        return {"skipped": True, "reason": "stale_close_lock_busy"}
+
+    try:
+        factory = get_session_factory()
+        async with factory() as session:
+            closed = await close_stale_unseen_jobs(session, settings, now=ref)
+            if closed:
+                logger.info(
+                    "Closed %d stale OPEN job(s) unseen for > %d days",
+                    closed,
+                    settings.stale_job_max_unseen_days,
+                )
+            return {"closed": closed, "max_unseen_days": settings.stale_job_max_unseen_days}
+    finally:
+        rel = Redis.from_url(settings.redis_url, decode_responses=True)
+        try:
+            await rel.eval(_RELEASE_LOCK_LUA, 1, STALE_CLOSE_LOCK_KEY, lock_token)
+        except Exception:
+            pass
+        finally:
+            await rel.aclose()
+
+
 async def enqueue_crawl_batch(batch_id: str, settings: Settings | None = None) -> None:
     """Enqueue a CrawlBatch onto Redis for the ARQ worker to process asynchronously."""
     cfg = settings or get_settings()
@@ -172,9 +232,13 @@ async def shutdown(ctx: dict[str, Any]) -> None:
 
 
 class WorkerSettings:
-    functions = [run_crawl_batch_job]
-    # Check every 30 min; instant no-op outside SCHEDULED_CRAWL_START_HOUR..END_HOUR (GMT+7)
-    cron_jobs = [cron(scheduled_stale_crawl_job, minute={0, 30})]
+    functions = [run_crawl_batch_job, close_stale_unseen_jobs_task]
+    # Check every 30 min; instant no-op outside SCHEDULED_CRAWL_START_HOUR..END_HOUR (GMT+7).
+    # Stale unseen closer checks at :05 each hour and runs once at SCHEDULED_CRAWL_END_HOUR (default 06:05 GMT+7).
+    cron_jobs = [
+        cron(scheduled_stale_crawl_job, minute={0, 30}),
+        cron(close_stale_unseen_jobs_task, minute={5}),
+    ]
     on_startup = startup
     on_shutdown = shutdown
     redis_settings = RedisSettings.from_dsn(get_settings().redis_url)
