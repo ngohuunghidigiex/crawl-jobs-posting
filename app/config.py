@@ -36,7 +36,24 @@ class Settings(BaseSettings):
     # Optional sanctioned web search APIs (for multi-platform LinkedIn/Indeed/Wellfound search with VCodex)
     tavily_api_key: str = ""
     serper_api_key: str = ""
+    exa_api_key: str = ""
+    searxng_base_url: str = ""
+    multi_search_providers: bool = True
     max_career_job_pages: int = Field(default=8, ge=1, le=25)
+
+    # Layer 2B: Headless Chromium SPA renderer via `vercel-labs/agent-browser` CLI
+    agent_browser_enabled: bool = True
+    agent_browser_bin: str = "agent-browser"
+    agent_browser_executable_path: str = ""
+    agent_browser_args: str = "--no-sandbox,--disable-dev-shm-usage"
+    agent_browser_timeout_seconds: float = Field(default=25.0, ge=5.0, le=90.0)
+    agent_browser_concurrency: int = Field(default=2, ge=1, le=6)
+    agent_browser_max_pages_per_company: int = Field(default=4, ge=1, le=15)
+
+    # Layer 2C: Optional Jina Reader (`r.jina.ai`) markdown fallback for JS/anti-bot career pages
+    jina_reader_enabled: bool = True
+    jina_reader_timeout_seconds: float = Field(default=15.0, ge=3.0, le=60.0)
+    jina_api_key: str = ""
 
     # Crawler behavior, concurrency & cost guardrails
     allowed_work_types: str = "Remote,Hybrid"
@@ -82,13 +99,26 @@ class Settings(BaseSettings):
         return "chat_completions"
 
     @property
+    def configured_search_providers(self) -> list[str]:
+        providers: list[str] = []
+        if self.tavily_api_key.strip():
+            providers.append("tavily")
+        if self.serper_api_key.strip():
+            providers.append("serper")
+        if self.exa_api_key.strip():
+            providers.append("exa")
+        if self.searxng_base_url.strip():
+            providers.append("searxng")
+        return providers
+
+    @property
     def active_search_provider(self) -> str:
         if self.resolved_ai_mode == "responses_web_search":
             return "openai_web_search"
-        if self.tavily_api_key.strip():
-            return "tavily+careers"
-        if self.serper_api_key.strip():
-            return "serper+careers"
+        providers = self.configured_search_providers
+        if providers:
+            active = providers if self.multi_search_providers else [providers[0]]
+            return "+".join([*active, "careers"])
         return "careers_crawler_only"
 
     @property

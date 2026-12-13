@@ -12,8 +12,8 @@ import httpx
 from app.config import Settings, get_settings
 from app.crawlers.safe_fetcher import SafeHttpFetcher, html_to_clean_text
 from app.crawlers.types import RawJobCandidate
-from app.crawlers.web_discovery import DiscoveredPage, WebDiscoveryClient
-from app.normalization import normalize_work_type
+from app.crawlers.web_discovery import DiscoveredPage, WebDiscoveryClient, detect_ats_from_urls
+from app.normalization import canonicalize_url, normalize_work_type
 from app.security import SsrfBlockedError, validate_url_syntax
 
 logger = logging.getLogger(__name__)
@@ -150,6 +150,7 @@ class OpenAiWebSearchProvider:
         self.web_discovery = web_discovery or WebDiscoveryClient(
             self.settings, fetcher=self.fetcher, transport=transport
         )
+        self.last_detected_ats: tuple[str, str] | None = None
 
     @property
     def is_configured(self) -> bool:
@@ -171,6 +172,7 @@ class OpenAiWebSearchProvider:
             return []
 
         cap = max_jobs or self.settings.max_jobs_per_company
+        self.last_detected_ats = None
         if self.settings.resolved_ai_mode == "responses_web_search":
             if consume_budget is not None and not await consume_budget():
                 raise AiBudgetExhaustedError("Daily AI search cap reached")
@@ -189,6 +191,9 @@ class OpenAiWebSearchProvider:
                 canonical_domain=canonical_domain,
                 linkedin_slug=linkedin_slug,
             )
+            self.last_detected_ats = self.web_discovery.last_detected_ats or detect_ats_from_urls(
+                [p.url for p in pages]
+            )
             if not pages:
                 logger.info("No crawlable career pages or search snippets found for %s", company_name)
                 return []
@@ -205,8 +210,11 @@ class OpenAiWebSearchProvider:
             )
             allowed_urls = {p.url for p in pages}
 
+        # Keep headroom above `cap` before Layer 3 Tech + Remote/Hybrid filtering;
+        # job_dedup_service enforces max_jobs_per_company strictly on accepted inserts.
+        normalize_limit = max(cap * 2, cap) if len(raw_items) > cap else cap
         return await self._normalize_candidates(
-            raw_items[:cap],
+            raw_items[:normalize_limit],
             canonical_domain=canonical_domain,
             allowed_urls=allowed_urls,
         )
@@ -318,14 +326,79 @@ class OpenAiWebSearchProvider:
         pages: list[DiscoveredPage],
         cap: int,
     ) -> list[dict[str, Any]]:
+        chunks = _partition_pages_for_extraction(pages)
+        if len(chunks) == 1:
+            return await self._extract_chunk_via_chat_completions(
+                company_name=company_name,
+                canonical_domain=canonical_domain,
+                website=website,
+                linkedin_url=linkedin_url,
+                linkedin_slug=linkedin_slug,
+                pages=chunks[0],
+                cap=cap,
+            )
+
+        logger.info(
+            "Running chunked parallel AI extraction for %s (%d pages across %d chunks)",
+            company_name,
+            len(pages),
+            len(chunks),
+        )
+        results = await asyncio.gather(
+            *(
+                self._extract_chunk_via_chat_completions(
+                    company_name=company_name,
+                    canonical_domain=canonical_domain,
+                    website=website,
+                    linkedin_url=linkedin_url,
+                    linkedin_slug=linkedin_slug,
+                    pages=chunk,
+                    cap=cap,
+                )
+                for chunk in chunks
+            ),
+            return_exceptions=True,
+        )
+
+        merged: list[dict[str, Any]] = []
+        first_error: Exception | None = None
+        succeeded = 0
+        for res in results:
+            if isinstance(res, Exception):
+                if first_error is None:
+                    first_error = res
+                logger.warning("Chunk AI extraction failed for %s: %s", company_name, res)
+            else:
+                succeeded += 1
+                merged.extend(res)
+
+        if succeeded == 0 and first_error is not None:
+            raise first_error
+
+        return _dedup_and_rank_raw_items(merged)
+
+    async def _extract_chunk_via_chat_completions(
+        self,
+        *,
+        company_name: str,
+        canonical_domain: str | None,
+        website: str | None,
+        linkedin_url: str | None,
+        linkedin_slug: str | None,
+        pages: list[DiscoveredPage],
+        cap: int,
+    ) -> list[dict[str, Any]]:
         allowed_wt = ", ".join(sorted(self.settings.allowed_work_type_set))
+        is_search_chunk = all(p.source_kind == "SEARCH_SNIPPET" for p in pages)
+        per_page_limit = 2_800 if is_search_chunk else 4_800
+        chunk_char_budget = 28_000
         source_blocks: list[str] = []
         total_chars = 0
         for idx, page in enumerate(pages, start=1):
-            remaining = 28_000 - total_chars
+            remaining = chunk_char_budget - total_chars
             if remaining <= 400:
                 break
-            excerpt = page.text[: min(6_000, remaining)]
+            excerpt = page.text[: min(per_page_limit, remaining)]
             block = (
                 f"--- SOURCE {idx} ({page.source_kind}) ---\n"
                 f"URL: {page.url}\n"
@@ -371,32 +444,34 @@ class OpenAiWebSearchProvider:
         canonical_domain: str | None,
         allowed_urls: set[str] | None,
     ) -> list[RawJobCandidate]:
-        candidates: list[RawJobCandidate] = []
-        for item in raw_items:
+        enrich_sem = asyncio.Semaphore(5)
+
+        async def _normalize_one(item: dict[str, Any]) -> RawJobCandidate | None:
             title = str(item.get("job_title") or "").strip()
             job_url = str(item.get("job_url") or "").strip()
             if not title or not job_url:
-                continue
+                return None
             try:
                 job_url = validate_url_syntax(job_url)
             except SsrfBlockedError:
                 logger.debug("Skipping invalid/non-https job URL from AI: %s", job_url)
-                continue
+                return None
 
             # Anti-hallucination URL check for chat_completions mode: URL must be from crawled sources or official domain
             if allowed_urls is not None and job_url not in allowed_urls:
                 if not (canonical_domain and _url_matches_domain(job_url, canonical_domain)):
                     logger.debug("Skipping unverified URL not in fetched sources: %s", job_url)
-                    continue
+                    return None
 
             jd_text = str(item.get("job_description") or "").strip()
             completeness = str(item.get("jd_completeness") or "SNIPPET").upper()
             if completeness not in {"FULL", "SNIPPET"}:
                 completeness = "FULL" if len(jd_text) >= 400 else "SNIPPET"
 
-            # Best-effort direct fetch to upgrade snippet JDs into full verified text on open pages
+            # Best-effort direct fetch (Static -> agent-browser -> Jina) to upgrade snippet JDs concurrently
             if completeness == "SNIPPET" or len(jd_text) < 350:
-                enriched = await self._try_enrich_jd_from_url(job_url)
+                async with enrich_sem:
+                    enriched = await self._try_enrich_jd_from_url(job_url)
                 if enriched and len(enriched) > len(jd_text) + 120:
                     jd_text = enriched
                     completeness = "FULL"
@@ -420,24 +495,24 @@ class OpenAiWebSearchProvider:
             posted = _parse_date(item.get("posted_date"))
             evidence = str(item.get("match_evidence") or "").strip() or None
 
-            candidates.append(
-                RawJobCandidate(
-                    job_title=title[:255],
-                    job_url=job_url[:1000],
-                    jd_source=source_label[:100],
-                    crawl_method="AI_WEB_SEARCH",
-                    job_description=jd_text or title,
-                    location=location[:255] if location else None,
-                    work_type=work_type,
-                    posted_date=posted,
-                    external_native_id=None,
-                    jd_completeness=completeness,
-                    company_match_confidence=confidence,
-                    match_evidence=evidence,
-                    source_prefix=_source_prefix(source_label),
-                )
+            return RawJobCandidate(
+                job_title=title[:255],
+                job_url=job_url[:1000],
+                jd_source=source_label[:100],
+                crawl_method="AI_WEB_SEARCH",
+                job_description=jd_text or title,
+                location=location[:255] if location else None,
+                work_type=work_type,
+                posted_date=posted,
+                external_native_id=None,
+                jd_completeness=completeness,
+                company_match_confidence=confidence,
+                match_evidence=evidence,
+                source_prefix=_source_prefix(source_label),
             )
-        return candidates
+
+        normalized = await asyncio.gather(*(_normalize_one(item) for item in raw_items))
+        return [c for c in normalized if c is not None]
 
     async def _try_enrich_jd_from_url(self, job_url: str) -> str | None:
         host = (urlparse(job_url).hostname or "").lower()
@@ -447,10 +522,77 @@ class OpenAiWebSearchProvider:
         try:
             _, html = await self.fetcher.get_text(job_url)
             text = html_to_clean_text(html, max_chars=12_000)
-            return text if len(text) >= 200 else None
+            if len(text) >= 200:
+                return text
         except Exception as exc:
-            logger.debug("Optional JD enrich skipped for %s: %s", job_url, exc)
+            logger.debug("Static JD enrich failed for %s: %s", job_url, exc)
+
+        # Fallback: Layer 2B (agent-browser headless Chromium) -> Layer 2C (Jina Reader)
+        try:
+            return await self.web_discovery.fetch_rendered_text(job_url)
+        except Exception as exc:
+            logger.debug("Rendered JD enrich skipped for %s: %s", job_url, exc)
             return None
+
+
+def _partition_pages_for_extraction(
+    pages: list[DiscoveredPage],
+    *,
+    max_search_per_chunk: int = 10,
+    max_search_chunks: int = 2,
+) -> list[list[DiscoveredPage]]:
+    """
+    Split discovered pages into focused chunks (Careers/SPA vs Web Search snippets) so long
+    career pages never truncate Tavily/Serper/Exa/SearXNG snippets out of the LLM prompt.
+    """
+    if not pages:
+        return []
+
+    career_pages = [p for p in pages if p.source_kind != "SEARCH_SNIPPET"]
+    search_pages = [p for p in pages if p.source_kind == "SEARCH_SNIPPET"]
+
+    total_chars = sum(len(p.text) for p in pages)
+    if len(pages) <= 10 and total_chars <= 18_000 and not (career_pages and len(search_pages) >= 5):
+        return [pages]
+
+    chunks: list[list[DiscoveredPage]] = []
+    if career_pages:
+        chunks.append(career_pages)
+    if search_pages:
+        for i in range(0, len(search_pages), max_search_per_chunk):
+            if len(chunks) >= (1 if career_pages else 0) + max_search_chunks:
+                break
+            chunks.append(search_pages[i : i + max_search_per_chunk])
+    return chunks or [pages]
+
+
+def _dedup_and_rank_raw_items(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Deduplicate raw LLM job dicts by canonical URL, preferring FULL JDs and Remote/Hybrid."""
+    by_url: dict[str, dict[str, Any]] = {}
+    order: list[str] = []
+
+    def _score(item: dict[str, Any]) -> tuple[int, int, int]:
+        wt = str(item.get("work_type") or "").strip().lower()
+        wt_rank = 2 if wt == "remote" else (1 if wt == "hybrid" else 0)
+        comp_rank = 1 if str(item.get("jd_completeness") or "").upper() == "FULL" else 0
+        jd_len = len(str(item.get("job_description") or ""))
+        return (wt_rank, comp_rank, jd_len)
+
+    for item in items:
+        raw_url = str(item.get("job_url") or "").strip()
+        if not raw_url:
+            continue
+        key = canonicalize_url(raw_url)
+        existing = by_url.get(key)
+        if existing is None:
+            by_url[key] = item
+            order.append(key)
+        elif _score(item) > _score(existing):
+            by_url[key] = item
+
+    deduped = [by_url[k] for k in order]
+    deduped.sort(key=_score, reverse=True)
+    return deduped
 
 
 def parse_responses_jobs_payload(body: dict[str, Any]) -> list[dict[str, Any]]:

@@ -164,6 +164,9 @@ class HealthResponse(BaseModel):
     openai_configured: bool
     ai_mode: str
     search_provider: str
+    agent_browser_available: bool = False
+    jina_reader_enabled: bool = True
+    discovery_layers: list[str] = Field(default_factory=list)
     allowed_work_types: list[str]
     crawl_concurrency: int
     daily_ai_search_cap: int

@@ -356,6 +356,38 @@ async def _run_company_network_crawl(
             # parsed listing (prevents a transient fetch/LLM outage from closing all open jobs).
             if len(ai_jobs) > 0:
                 outcome.can_close_missing = True
+
+            # Bonus synergy: if Layer 1 static ATS detection missed an ATS board hidden behind a
+            # JS/SPA career page or search result, pull the authoritative ATS JSON API immediately!
+            detected_from_l2 = getattr(ai, "last_detected_ats", None)
+            if not outcome.used_ats and detected_from_l2:
+                l2_provider, l2_slug = detected_from_l2
+                try:
+                    l2_ats_jobs = await ats.fetch_jobs(l2_provider, l2_slug, snap.canonical_domain)
+                    if l2_ats_jobs:
+                        discovered.extend(l2_ats_jobs)
+                        outcome.used_ats = True
+                        outcome.source_succeeded = True
+                        outcome.can_close_missing = True
+                        outcome.ats_updated = True
+                        outcome.ats_provider = l2_provider
+                        outcome.ats_slug = l2_slug
+                        outcome.ats_checked_at = utc_now()
+                        logger.info(
+                            "Layer 2 unlocked hidden %s/%s ATS board for %s (%d jobs)",
+                            l2_provider,
+                            l2_slug,
+                            snap.company_name,
+                            len(l2_ats_jobs),
+                        )
+                except Exception as exc:
+                    logger.debug(
+                        "Layer 2 secondary ATS fetch failed for %s (%s/%s): %s",
+                        snap.company_name,
+                        l2_provider,
+                        l2_slug,
+                        exc,
+                    )
         except AiBudgetExhaustedError:
             if not discovered:
                 outcome.skipped_budget = True

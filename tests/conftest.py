@@ -30,6 +30,12 @@ def test_settings() -> Settings:
         daily_ai_search_cap=10,
         stale_miss_threshold=2,
         scheduled_crawl_enabled=False,
+        tavily_api_key="",
+        serper_api_key="",
+        exa_api_key="",
+        searxng_base_url="",
+        agent_browser_enabled=False,
+        jina_reader_enabled=False,
     )
 
 
