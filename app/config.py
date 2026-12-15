@@ -41,6 +41,12 @@ class Settings(BaseSettings):
     multi_search_providers: bool = True
     max_career_job_pages: int = Field(default=8, ge=1, le=25)
 
+    # Layer 2D-5: VCodex native `/v1/responses` with `web_search` + `web_extractor` (`X-VCodex-Cache: no-store`)
+    vcodex_web_search_enabled: bool = True
+    vcodex_web_search_model: str = "qwen/qwen3.8-flash"
+    vcodex_web_search_timeout_seconds: float = Field(default=75.0, ge=15.0, le=180.0)
+    vcodex_web_search_max_urls: int = Field(default=4, ge=1, le=8)
+
     # Layer 2B: Headless Chromium SPA renderer via `vercel-labs/agent-browser` CLI
     agent_browser_enabled: bool = True
     agent_browser_bin: str = "agent-browser"
@@ -99,6 +105,16 @@ class Settings(BaseSettings):
         return "chat_completions"
 
     @property
+    def is_vcodex_web_search_active(self) -> bool:
+        return bool(
+            self.vcodex_web_search_enabled
+            and self.ai_web_search_enabled
+            and self.openai_api_key.strip()
+            and "vcodex.ai" in self.openai_base_url.lower()
+            and self.resolved_ai_mode == "chat_completions"
+        )
+
+    @property
     def configured_search_providers(self) -> list[str]:
         providers: list[str] = []
         if self.tavily_api_key.strip():
@@ -109,6 +125,8 @@ class Settings(BaseSettings):
             providers.append("exa")
         if self.searxng_base_url.strip():
             providers.append("searxng")
+        if self.is_vcodex_web_search_active:
+            providers.append("vcodex_native")
         return providers
 
     @property

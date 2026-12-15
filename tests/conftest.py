@@ -36,6 +36,7 @@ def test_settings() -> Settings:
         searxng_base_url="",
         agent_browser_enabled=False,
         jina_reader_enabled=False,
+        vcodex_web_search_enabled=False,
     )
 
 

@@ -483,6 +483,8 @@ class WebDiscoveryClient:
             coros.append(self._search_exa(company_name, canonical_domain, linkedin_slug))
         if self.settings.searxng_base_url.strip():
             coros.append(self._search_searxng(company_name, canonical_domain, linkedin_slug))
+        if self.settings.is_vcodex_web_search_active:
+            coros.append(self._search_vcodex_native(company_name, canonical_domain, linkedin_slug))
 
         if not coros:
             return []
@@ -722,4 +724,127 @@ class WebDiscoveryClient:
                         text=content,
                     )
                 )
+        return pages
+
+    async def _search_vcodex_native(
+        self,
+        company_name: str,
+        canonical_domain: str | None,
+        linkedin_slug: str | None,
+        seen_urls: set[str] | None = None,
+    ) -> list[DiscoveredPage]:
+        """
+        Layer 2D-5: VCodex native `/v1/responses` using BOTH `web_search` and `web_extractor`
+        tools with `X-VCodex-Cache: no-store` on a Qwen model (default `qwen/qwen3.8-flash`).
+        Passing both tools enables VCodex's global search+extractor backend; verified URLs from
+        `search_info.search_results` and `url_citation` annotations are returned as DiscoveredPages.
+        """
+        local_seen = seen_urls if seen_urls is not None else set()
+        max_urls = self.settings.vcodex_web_search_max_urls
+        allowed_wt = " or ".join(sorted(self.settings.allowed_work_type_set))
+        target_hint = (
+            f"{canonical_domain}/careers (or official ATS/job boards for {company_name})"
+            if canonical_domain
+            else f"{company_name} (LinkedIn: {linkedin_slug})"
+            if linkedin_slug
+            else company_name
+        )
+        prompt = (
+            f"Search the web and return up to {max_urls} currently open {allowed_wt} "
+            f"engineering, AI, data, QA, or DevOps job URLs on {target_hint}."
+        )
+        endpoint = f"{self.settings.openai_base_url.rstrip('/')}/responses"
+        headers = {
+            "Authorization": f"Bearer {self.settings.openai_api_key.strip()}",
+            "Content-Type": "application/json",
+            "X-VCodex-Cache": "no-store",
+        }
+        payload = {
+            "model": self.settings.vcodex_web_search_model.strip() or "qwen/qwen3.8-flash",
+            "tools": [{"type": "web_search"}, {"type": "web_extractor"}],
+            "input": prompt,
+        }
+        data: object = None
+        try:
+            async with httpx.AsyncClient(
+                timeout=httpx.Timeout(self.settings.vcodex_web_search_timeout_seconds),
+                transport=self.transport,
+            ) as client:
+                for attempt in range(2):
+                    resp = await client.post(endpoint, headers=headers, json=payload)
+                    if resp.status_code in {429, 500, 502, 503, 504} and attempt == 0:
+                        logger.warning(
+                            "VCodex native web_search transient HTTP %d for %s, retrying once",
+                            resp.status_code,
+                            company_name,
+                        )
+                        await asyncio.sleep(1.5)
+                        continue
+                    resp.raise_for_status()
+                    data = resp.json()
+                    break
+        except Exception as exc:
+            logger.warning("VCodex native web_search failed for %s: %s", company_name, exc)
+            return []
+
+        if not isinstance(data, dict):
+            return []
+
+        search_info = data.get("search_info") if isinstance(data.get("search_info"), dict) else {}
+        if str(search_info.get("status") or "").lower() == "unavailable":
+            logger.debug("VCodex native web_search returned status=unavailable for %s", company_name)
+            return []
+
+        # Collect verified URLs from search_info.search_results and output url_citation annotations
+        url_titles: list[tuple[str, str]] = []
+        for item in search_info.get("search_results") or []:
+            if isinstance(item, dict) and item.get("url"):
+                url_titles.append((str(item["url"]).strip(), str(item.get("title") or "").strip()))
+
+        for out_item in data.get("output") or []:
+            if not isinstance(out_item, dict):
+                continue
+            for content_item in out_item.get("content") or []:
+                if not isinstance(content_item, dict):
+                    continue
+                for ann in content_item.get("annotations") or []:
+                    if isinstance(ann, dict) and ann.get("url"):
+                        url_titles.append(
+                            (str(ann["url"]).strip(), str(ann.get("title") or "").strip())
+                        )
+
+        summary_text = str(data.get("output_text") or "").strip()[:3000]
+        pages: list[DiscoveredPage] = []
+        for raw_url, raw_title in url_titles:
+            try:
+                safe_url = validate_url_syntax(raw_url)
+            except SsrfBlockedError:
+                continue
+            canon = canonicalize_url(safe_url)
+            if canon in local_seen:
+                continue
+            local_seen.add(canon)
+
+            title = (raw_title or safe_url)[:255]
+            page_text = ""
+            # Best-effort fast static fetch to turn verified search URL into rich JD text
+            if not _is_blocked_render_host(safe_url):
+                try:
+                    _, html = await self.fetcher.get_text(safe_url)
+                    fetched = html_to_clean_text(html, max_chars=5_000)
+                    if len(fetched) >= 150:
+                        page_text = fetched
+                except Exception:
+                    pass
+            if not page_text:
+                page_text = f"{title}\nURL: {safe_url}\n{summary_text}".strip()[:3000]
+
+            pages.append(
+                DiscoveredPage(
+                    url=safe_url,
+                    source_kind="SEARCH_SNIPPET",
+                    title=title,
+                    text=page_text,
+                )
+            )
         return pages

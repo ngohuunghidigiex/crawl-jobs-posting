@@ -339,3 +339,91 @@ async def test_chunked_parallel_extraction_preserves_careers_and_search_jobs_wit
     urls = {c.job_url for c in cands}
     assert "https://acme.ai/careers/page-0" in urls
     assert "https://acme.ai/careers/role-13" in urls
+
+
+async def test_vcodex_native_web_search_sends_both_tools_and_no_store_header(test_settings):
+    cfg = test_settings.model_copy(
+        update={
+            "openai_base_url": "https://api.vcodex.ai/v1",
+            "openai_api_key": "sk-vcodex-test",
+            "vcodex_web_search_enabled": True,
+            "vcodex_web_search_model": "qwen/qwen3.8-flash",
+            "vcodex_web_search_max_urls": 4,
+            "multi_search_providers": True,
+        }
+    )
+    assert cfg.is_vcodex_web_search_active is True
+    assert "vcodex_native" in cfg.configured_search_providers
+    assert cfg.active_search_provider == "vcodex_native+careers"
+
+    def vcodex_responses_handler(request: httpx.Request) -> httpx.Response:
+        assert str(request.url) == "https://api.vcodex.ai/v1/responses"
+        assert request.headers.get("X-VCodex-Cache") == "no-store"
+        body = json.loads(request.content.decode())
+        assert body["model"] == "qwen/qwen3.8-flash"
+        assert body["tools"] == [{"type": "web_search"}, {"type": "web_extractor"}]
+        return httpx.Response(
+            200,
+            json={
+                "status": "completed",
+                "output_text": "Verified 2 open engineering listings at Stripe.",
+                "search_info": {
+                    "status": "verified",
+                    "search_results": [
+                        {
+                            "index": 1,
+                            "url": "https://stripe.com/careers/listing/ai-engineer/8144196",
+                            "title": "AI Engineer",
+                        },
+                        {
+                            "index": 2,
+                            "url": "http://127.0.0.1/blocked-ssrf",
+                            "title": "Should be blocked",
+                        },
+                    ],
+                },
+                "output": [
+                    {
+                        "type": "message",
+                        "content": [
+                            {
+                                "type": "output_text",
+                                "text": "Verified 2 open engineering listings.",
+                                "annotations": [
+                                    {
+                                        "type": "url_citation",
+                                        "url": "https://stripe.com/careers/listing/integration-engineer/8203973",
+                                        "title": "Integration Engineer",
+                                    }
+                                ],
+                            }
+                        ],
+                    }
+                ],
+            },
+        )
+
+    def site_handler(request: httpx.Request) -> httpx.Response:
+        if "8144196" in str(request.url):
+            return httpx.Response(
+                200,
+                text="<html><body><main><h1>AI Engineer</h1><p>Remote engineering role at Stripe building AI infrastructure.</p>"
+                * 6
+                + "</main></body></html>",
+            )
+        return httpx.Response(404)
+
+    fetcher = SafeHttpFetcher(cfg, transport=httpx.MockTransport(site_handler), validate_dns=False)
+    wd = WebDiscoveryClient(cfg, fetcher=fetcher, transport=httpx.MockTransport(vcodex_responses_handler))
+
+    pages = await wd.collect_company_sources(
+        company_name="Stripe",
+        canonical_domain="stripe.com",
+        linkedin_slug="stripe",
+    )
+    urls = [p.url for p in pages]
+    assert "https://stripe.com/careers/listing/ai-engineer/8144196" in urls
+    assert "https://stripe.com/careers/listing/integration-engineer/8203973" in urls
+    assert "http://127.0.0.1/blocked-ssrf" not in urls
+    ai_page = next(p for p in pages if "8144196" in p.url)
+    assert "AI infrastructure" in ai_page.text
