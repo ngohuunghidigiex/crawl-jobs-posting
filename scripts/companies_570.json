@@ -1,0 +1,4562 @@
+[
+  {
+    "company_id": "C-0001",
+    "company_name": "1m",
+    "company_name_normalized": "1m",
+    "website": "https://1mplatform.com",
+    "domain": "1mplatform.com",
+    "linkedin_url": "https://www.linkedin.com/company/1m-llc"
+  },
+  {
+    "company_id": "C-0002",
+    "company_name": "2HB",
+    "company_name_normalized": "2hb",
+    "website": "https://2hb.com",
+    "domain": "2hb.com",
+    "linkedin_url": "https://www.linkedin.com/company/2hb-software-designs-inc-"
+  },
+  {
+    "company_id": "C-0003",
+    "company_name": "3GIMBALS",
+    "company_name_normalized": "3gimbals",
+    "website": "https://3gimbals.com",
+    "domain": "3gimbals.com",
+    "linkedin_url": "https://www.linkedin.com/company/3gimbals"
+  },
+  {
+    "company_id": "C-0004",
+    "company_name": "A1M Solutions",
+    "company_name_normalized": "a1m solutions",
+    "website": "https://a1msolutions.com",
+    "domain": "a1msolutions.com",
+    "linkedin_url": "https://www.linkedin.com/company/a1m"
+  },
+  {
+    "company_id": "C-0005",
+    "company_name": "Accroid",
+    "company_name_normalized": "accroid",
+    "website": "https://accroid.com",
+    "domain": "accroid.com",
+    "linkedin_url": "https://www.linkedin.com/company/accroid-inc"
+  },
+  {
+    "company_id": "C-0006",
+    "company_name": "Adaptic",
+    "company_name_normalized": "adaptic",
+    "website": "https://goadaptic.com",
+    "domain": "goadaptic.com",
+    "linkedin_url": "https://www.linkedin.com/company/adaptic-llc"
+  },
+  {
+    "company_id": "C-0007",
+    "company_name": "Added Innovation",
+    "company_name_normalized": "added innovation",
+    "website": "https://addedinnovation.com",
+    "domain": "addedinnovation.com",
+    "linkedin_url": "https://www.linkedin.com/company/addedinnovation"
+  },
+  {
+    "company_id": "C-0008",
+    "company_name": "Adelphi Data",
+    "company_name_normalized": "adelphi data",
+    "website": "https://adelphi.ai",
+    "domain": "adelphi.ai",
+    "linkedin_url": "https://www.linkedin.com/company/adelphi-data"
+  },
+  {
+    "company_id": "C-0009",
+    "company_name": "Advantage Design Group",
+    "company_name_normalized": "advantage design group",
+    "website": "https://advantagedesigngroup.com",
+    "domain": "advantagedesigngroup.com",
+    "linkedin_url": "https://www.linkedin.com/company/advantage-design-group"
+  },
+  {
+    "company_id": "C-0010",
+    "company_name": "Aerovy",
+    "company_name_normalized": "aerovy",
+    "website": "https://aerovy.com",
+    "domain": "aerovy.com",
+    "linkedin_url": "https://www.linkedin.com/company/aerovy-ai"
+  },
+  {
+    "company_id": "C-0011",
+    "company_name": "Akina",
+    "company_name_normalized": "akina",
+    "website": "https://akina-inc.com",
+    "domain": "akina-inc.com",
+    "linkedin_url": "https://www.linkedin.com/company/akina-inc"
+  },
+  {
+    "company_id": "C-0012",
+    "company_name": "Albertine",
+    "company_name_normalized": "albertine",
+    "website": "https://albertineapp.com",
+    "domain": "albertineapp.com",
+    "linkedin_url": "https://www.linkedin.com/company/albertineapp"
+  },
+  {
+    "company_id": "C-0013",
+    "company_name": "Alchemi",
+    "company_name_normalized": "alchemi",
+    "website": "https://alchemi.bio",
+    "domain": "alchemi.bio",
+    "linkedin_url": "https://www.linkedin.com/company/alchemibio"
+  },
+  {
+    "company_id": "C-0014",
+    "company_name": "Alined Consulting Group",
+    "company_name_normalized": "alined consulting group",
+    "website": "https://alinedconsulting.com",
+    "domain": "alinedconsulting.com",
+    "linkedin_url": "https://www.linkedin.com/company/alined-consulting-group-llc"
+  },
+  {
+    "company_id": "C-0015",
+    "company_name": "Alpine Method",
+    "company_name_normalized": "alpine method",
+    "website": "https://alpinemethod.com",
+    "domain": "alpinemethod.com",
+    "linkedin_url": "https://www.linkedin.com/company/alpinemethod"
+  },
+  {
+    "company_id": "C-0016",
+    "company_name": "Altron",
+    "company_name_normalized": "altron",
+    "website": "https://altroninc.com",
+    "domain": "altroninc.com",
+    "linkedin_url": "https://www.linkedin.com/company/altron-inc."
+  },
+  {
+    "company_id": "C-0017",
+    "company_name": "ANDYL",
+    "company_name_normalized": "andyl",
+    "website": "https://andyl.com",
+    "domain": "andyl.com",
+    "linkedin_url": "https://www.linkedin.com/company/andyl"
+  },
+  {
+    "company_id": "C-0018",
+    "company_name": "ANRGI TECH",
+    "company_name_normalized": "anrgi tech",
+    "website": "https://anrgi.com",
+    "domain": "anrgi.com",
+    "linkedin_url": "https://www.linkedin.com/company/anrgi"
+  },
+  {
+    "company_id": "C-0019",
+    "company_name": "Appian Deutschland",
+    "company_name_normalized": "appian deutschland",
+    "website": "",
+    "domain": "",
+    "linkedin_url": "https://www.linkedin.com/company/appian-deutschland-software-gmbh"
+  },
+  {
+    "company_id": "C-0020",
+    "company_name": "aqua IT",
+    "company_name_normalized": "aqua it",
+    "website": "https://aqua-it.us",
+    "domain": "aqua-it.us",
+    "linkedin_url": "https://www.linkedin.com/company/aqua-it-us"
+  },
+  {
+    "company_id": "C-0021",
+    "company_name": "Aquila Technology",
+    "company_name_normalized": "aquila technology",
+    "website": "https://aquila.technology",
+    "domain": "aquila.technology",
+    "linkedin_url": "https://www.linkedin.com/company/aquila-technology-corp-"
+  },
+  {
+    "company_id": "C-0022",
+    "company_name": "Arcarithm",
+    "company_name_normalized": "arcarithm",
+    "website": "https://arcarithm.com",
+    "domain": "arcarithm.com",
+    "linkedin_url": "https://www.linkedin.com/company/arcarithm"
+  },
+  {
+    "company_id": "C-0023",
+    "company_name": "Arcessio",
+    "company_name_normalized": "arcessio",
+    "website": "https://arcessio.ai",
+    "domain": "arcessio.ai",
+    "linkedin_url": "https://www.linkedin.com/company/accio3d"
+  },
+  {
+    "company_id": "C-0024",
+    "company_name": "Archangel Autonomy",
+    "company_name_normalized": "archangel autonomy",
+    "website": "https://archangelautonomy.com",
+    "domain": "archangelautonomy.com",
+    "linkedin_url": "https://www.linkedin.com/company/archangelautonomy"
+  },
+  {
+    "company_id": "C-0025",
+    "company_name": "ArcheSys",
+    "company_name_normalized": "archesys",
+    "website": "https://archesys.io",
+    "domain": "archesys.io",
+    "linkedin_url": "https://www.linkedin.com/company/archesys-inc"
+  },
+  {
+    "company_id": "C-0026",
+    "company_name": "Argo 34",
+    "company_name_normalized": "argo 34",
+    "website": "https://argo34.com",
+    "domain": "argo34.com",
+    "linkedin_url": "https://www.linkedin.com/company/argo-34"
+  },
+  {
+    "company_id": "C-0027",
+    "company_name": "Argon AI",
+    "company_name_normalized": "argon ai",
+    "website": "https://argon-ai.com",
+    "domain": "argon-ai.com",
+    "linkedin_url": "https://www.linkedin.com/company/argon-ai"
+  },
+  {
+    "company_id": "C-0028",
+    "company_name": "Ark",
+    "company_name_normalized": "ark",
+    "website": "https://arkpes.com",
+    "domain": "arkpes.com",
+    "linkedin_url": "https://www.linkedin.com/company/arkpes"
+  },
+  {
+    "company_id": "C-0029",
+    "company_name": "ATR",
+    "company_name_normalized": "atr",
+    "website": "https://atrco.com",
+    "domain": "atrco.com",
+    "linkedin_url": "https://www.linkedin.com/company/atr-inc._2"
+  },
+  {
+    "company_id": "C-0030",
+    "company_name": "Authorium",
+    "company_name_normalized": "authorium",
+    "website": "https://authorium.com",
+    "domain": "authorium.com",
+    "linkedin_url": "https://www.linkedin.com/company/authorium"
+  },
+  {
+    "company_id": "C-0031",
+    "company_name": "Autonomous Production",
+    "company_name_normalized": "autonomous production",
+    "website": "https://autonomousproduction.ai",
+    "domain": "autonomousproduction.ai",
+    "linkedin_url": "https://www.linkedin.com/company/autonomousproduction"
+  },
+  {
+    "company_id": "C-0032",
+    "company_name": "Autoscience Institute",
+    "company_name_normalized": "autoscience institute",
+    "website": "https://autoscience.ai",
+    "domain": "autoscience.ai",
+    "linkedin_url": "https://www.linkedin.com/company/autoscienceai"
+  },
+  {
+    "company_id": "C-0033",
+    "company_name": "B4Corp",
+    "company_name_normalized": "b4corp",
+    "website": "https://b4corp.com",
+    "domain": "b4corp.com",
+    "linkedin_url": "https://www.linkedin.com/company/b4corp"
+  },
+  {
+    "company_id": "C-0034",
+    "company_name": "Backburner Labs",
+    "company_name_normalized": "backburner labs",
+    "website": "https://backburnerlabs.io",
+    "domain": "backburnerlabs.io",
+    "linkedin_url": "https://www.linkedin.com/company/backburner-labs-inc"
+  },
+  {
+    "company_id": "C-0035",
+    "company_name": "Base-2 Solutions",
+    "company_name_normalized": "base-2 solutions",
+    "website": "https://base-2solutions.com",
+    "domain": "base-2solutions.com",
+    "linkedin_url": "https://www.linkedin.com/company/base-2solutions"
+  },
+  {
+    "company_id": "C-0036",
+    "company_name": "Baselayer",
+    "company_name_normalized": "baselayer",
+    "website": "https://baselayer.com",
+    "domain": "baselayer.com",
+    "linkedin_url": "https://www.linkedin.com/company/baselayer"
+  },
+  {
+    "company_id": "C-0037",
+    "company_name": "BasisPath",
+    "company_name_normalized": "basispath",
+    "website": "https://basispath.com",
+    "domain": "basispath.com",
+    "linkedin_url": "https://www.linkedin.com/company/basispath-inc-"
+  },
+  {
+    "company_id": "C-0038",
+    "company_name": "Beacon AI",
+    "company_name_normalized": "beacon ai",
+    "website": "https://beaconai.co",
+    "domain": "beaconai.co",
+    "linkedin_url": "https://www.linkedin.com/company/beacon-ai"
+  },
+  {
+    "company_id": "C-0039",
+    "company_name": "Bearing",
+    "company_name_normalized": "bearing",
+    "website": "https://getyourbearing.com",
+    "domain": "getyourbearing.com",
+    "linkedin_url": "https://www.linkedin.com/company/gybearing"
+  },
+  {
+    "company_id": "C-0040",
+    "company_name": "Belay",
+    "company_name_normalized": "belay",
+    "website": "https://belaytech.com",
+    "domain": "belaytech.com",
+    "linkedin_url": "https://www.linkedin.com/company/belay-technologies"
+  },
+  {
+    "company_id": "C-0041",
+    "company_name": "Bellwood",
+    "company_name_normalized": "bellwood",
+    "website": "https://bellwood.io",
+    "domain": "bellwood.io",
+    "linkedin_url": "https://www.linkedin.com/company/bellwoodconsulting"
+  },
+  {
+    "company_id": "C-0042",
+    "company_name": "Bernard",
+    "company_name_normalized": "bernard",
+    "website": "https://bernardhq.com",
+    "domain": "bernardhq.com",
+    "linkedin_url": "https://www.linkedin.com/company/bernard-labs"
+  },
+  {
+    "company_id": "C-0043",
+    "company_name": "Bespoke",
+    "company_name_normalized": "bespoke",
+    "website": "https://bespoketechinc.com",
+    "domain": "bespoketechinc.com",
+    "linkedin_url": "https://www.linkedin.com/company/bespoketechinc"
+  },
+  {
+    "company_id": "C-0044",
+    "company_name": "BranCore",
+    "company_name_normalized": "brancore",
+    "website": "https://brancore.com",
+    "domain": "brancore.com",
+    "linkedin_url": "https://www.linkedin.com/company/brancore-technologies"
+  },
+  {
+    "company_id": "C-0045",
+    "company_name": "CandorIQ",
+    "company_name_normalized": "candoriq",
+    "website": "https://candoriq.com",
+    "domain": "candoriq.com",
+    "linkedin_url": "https://www.linkedin.com/company/candoriq"
+  },
+  {
+    "company_id": "C-0046",
+    "company_name": "Canvass Labs",
+    "company_name_normalized": "canvass labs",
+    "website": "https://canvasslabs.com",
+    "domain": "canvasslabs.com",
+    "linkedin_url": "https://www.linkedin.com/company/canvass-labs"
+  },
+  {
+    "company_id": "C-0047",
+    "company_name": "Captivation",
+    "company_name_normalized": "captivation",
+    "website": "https://captivation.us",
+    "domain": "captivation.us",
+    "linkedin_url": "https://www.linkedin.com/company/captivation-software"
+  },
+  {
+    "company_id": "C-0048",
+    "company_name": "cFocus",
+    "company_name_normalized": "cfocus",
+    "website": "https://cfocussoftware.com",
+    "domain": "cfocussoftware.com",
+    "linkedin_url": "https://www.linkedin.com/company/cfocus-software-incorporated"
+  },
+  {
+    "company_id": "C-0049",
+    "company_name": "Chai Discovery",
+    "company_name_normalized": "chai discovery",
+    "website": "https://chaidiscovery.com",
+    "domain": "chaidiscovery.com",
+    "linkedin_url": "https://www.linkedin.com/company/chaidiscovery"
+  },
+  {
+    "company_id": "C-0050",
+    "company_name": "Claryo",
+    "company_name_normalized": "claryo",
+    "website": "https://claryo.co",
+    "domain": "claryo.co",
+    "linkedin_url": "https://www.linkedin.com/company/claryo-inc"
+  },
+  {
+    "company_id": "C-0051",
+    "company_name": "Cline",
+    "company_name_normalized": "cline",
+    "website": "https://cline.bot",
+    "domain": "cline.bot",
+    "linkedin_url": "https://www.linkedin.com/company/clinebot"
+  },
+  {
+    "company_id": "C-0052",
+    "company_name": "Cloud Computing Consultants",
+    "company_name_normalized": "cloud computing consultants",
+    "website": "https://cloudcomputingconsultants.com",
+    "domain": "cloudcomputingconsultants.com",
+    "linkedin_url": "https://www.linkedin.com/company/cloud-computing-consultants"
+  },
+  {
+    "company_id": "C-0053",
+    "company_name": "Cloudpso",
+    "company_name_normalized": "cloudpso",
+    "website": "https://cloudpso.com",
+    "domain": "cloudpso.com",
+    "linkedin_url": "https://www.linkedin.com/company/cloudpso"
+  },
+  {
+    "company_id": "C-0054",
+    "company_name": "Clusia",
+    "company_name_normalized": "clusia",
+    "website": "https://clusia.com",
+    "domain": "clusia.com",
+    "linkedin_url": "https://www.linkedin.com/company/weareclusia"
+  },
+  {
+    "company_id": "C-0055",
+    "company_name": "Codefeast",
+    "company_name_normalized": "codefeast",
+    "website": "https://codefeast.in",
+    "domain": "codefeast.in",
+    "linkedin_url": "https://www.linkedin.com/company/codefeast"
+  },
+  {
+    "company_id": "C-0056",
+    "company_name": "Cogniify",
+    "company_name_normalized": "cogniify",
+    "website": "https://cogniify.ai",
+    "domain": "cogniify.ai",
+    "linkedin_url": "https://www.linkedin.com/company/cogniify-ai"
+  },
+  {
+    "company_id": "C-0057",
+    "company_name": "Colossus Technologies Group",
+    "company_name_normalized": "colossus technologies group",
+    "website": "https://colossustg.com",
+    "domain": "colossustg.com",
+    "linkedin_url": "https://www.linkedin.com/company/colossus-technologies-group"
+  },
+  {
+    "company_id": "C-0058",
+    "company_name": "Commons",
+    "company_name_normalized": "commons",
+    "website": "https://joro.tech",
+    "domain": "joro.tech",
+    "linkedin_url": "https://www.linkedin.com/company/commonsearth"
+  },
+  {
+    "company_id": "C-0059",
+    "company_name": "Comprehend Health",
+    "company_name_normalized": "comprehend health",
+    "website": "https://comprehendhealth.ai",
+    "domain": "comprehendhealth.ai",
+    "linkedin_url": "https://www.linkedin.com/company/comprehend-pt"
+  },
+  {
+    "company_id": "C-0060",
+    "company_name": "Conflation Labs",
+    "company_name_normalized": "conflation labs",
+    "website": "https://conflationlabs.com",
+    "domain": "conflationlabs.com",
+    "linkedin_url": "https://www.linkedin.com/company/conflation-labs"
+  },
+  {
+    "company_id": "C-0061",
+    "company_name": "Convex",
+    "company_name_normalized": "convex",
+    "website": "https://convex.dev",
+    "domain": "convex.dev",
+    "linkedin_url": "https://www.linkedin.com/company/convex-dev"
+  },
+  {
+    "company_id": "C-0062",
+    "company_name": "cora.ai",
+    "company_name_normalized": "cora.ai",
+    "website": "https://cora.ai",
+    "domain": "cora.ai",
+    "linkedin_url": "https://www.linkedin.com/company/cora-ai-labs"
+  },
+  {
+    "company_id": "C-0063",
+    "company_name": "CoreReach AI",
+    "company_name_normalized": "corereach ai",
+    "website": "https://corereachai.com",
+    "domain": "corereachai.com",
+    "linkedin_url": "https://www.linkedin.com/company/corereachai"
+  },
+  {
+    "company_id": "C-0064",
+    "company_name": "Corvus",
+    "company_name_normalized": "corvus",
+    "website": "https://corvusapp.com",
+    "domain": "corvusapp.com",
+    "linkedin_url": "https://www.linkedin.com/company/corvus-chemicals"
+  },
+  {
+    "company_id": "C-0065",
+    "company_name": "Credal",
+    "company_name_normalized": "credal",
+    "website": "https://credal.ai",
+    "domain": "credal.ai",
+    "linkedin_url": "https://www.linkedin.com/company/credal-ai"
+  },
+  {
+    "company_id": "C-0066",
+    "company_name": "CVector",
+    "company_name_normalized": "cvector",
+    "website": "https://cvector.com",
+    "domain": "cvector.com",
+    "linkedin_url": "https://www.linkedin.com/company/cvector"
+  },
+  {
+    "company_id": "C-0067",
+    "company_name": "DAn Solutions",
+    "company_name_normalized": "dan solutions",
+    "website": "https://dansolutions.com",
+    "domain": "dansolutions.com",
+    "linkedin_url": "https://www.linkedin.com/company/dan-solutions"
+  },
+  {
+    "company_id": "C-0068",
+    "company_name": "Data Center Youngbloods",
+    "company_name_normalized": "data center youngbloods",
+    "website": "https://dcyb.ai",
+    "domain": "dcyb.ai",
+    "linkedin_url": "https://www.linkedin.com/company/data-center-youngbloods"
+  },
+  {
+    "company_id": "C-0069",
+    "company_name": "Datacurve",
+    "company_name_normalized": "datacurve",
+    "website": "https://datacurve.ai",
+    "domain": "datacurve.ai",
+    "linkedin_url": "https://www.linkedin.com/company/datacurveai"
+  },
+  {
+    "company_id": "C-0070",
+    "company_name": "Dedalus Labs",
+    "company_name_normalized": "dedalus labs",
+    "website": "https://dedaluslabs.ai",
+    "domain": "dedaluslabs.ai",
+    "linkedin_url": "https://www.linkedin.com/company/dedalus-labs"
+  },
+  {
+    "company_id": "C-0071",
+    "company_name": "Destro AI",
+    "company_name_normalized": "destro ai",
+    "website": "https://destroai.com",
+    "domain": "destroai.com",
+    "linkedin_url": "https://www.linkedin.com/company/destroaiautomation"
+  },
+  {
+    "company_id": "C-0072",
+    "company_name": "Develop Health",
+    "company_name_normalized": "develop health",
+    "website": "https://develophealth.ai",
+    "domain": "develophealth.ai",
+    "linkedin_url": "https://www.linkedin.com/company/develop-health"
+  },
+  {
+    "company_id": "C-0073",
+    "company_name": "Dex",
+    "company_name_normalized": "dex",
+    "website": "https://meetdex.ai",
+    "domain": "meetdex.ai",
+    "linkedin_url": "https://www.linkedin.com/company/meetdex"
+  },
+  {
+    "company_id": "C-0074",
+    "company_name": "Dialogue AI",
+    "company_name_normalized": "dialogue ai",
+    "website": "https://dialogueai.com",
+    "domain": "dialogueai.com",
+    "linkedin_url": "https://www.linkedin.com/company/trydialogueai"
+  },
+  {
+    "company_id": "C-0075",
+    "company_name": "Different",
+    "company_name_normalized": "different",
+    "website": "https://different.ai",
+    "domain": "different.ai",
+    "linkedin_url": "https://www.linkedin.com/company/differentai"
+  },
+  {
+    "company_id": "C-0076",
+    "company_name": "Distributed Spectrum",
+    "company_name_normalized": "distributed spectrum",
+    "website": "https://distributedspectrum.com",
+    "domain": "distributedspectrum.com",
+    "linkedin_url": "https://www.linkedin.com/company/distributed-spectrum"
+  },
+  {
+    "company_id": "C-0077",
+    "company_name": "Doowii",
+    "company_name_normalized": "doowii",
+    "website": "https://doowii.io",
+    "domain": "doowii.io",
+    "linkedin_url": "https://www.linkedin.com/company/doowii"
+  },
+  {
+    "company_id": "C-0078",
+    "company_name": "DripShop",
+    "company_name_normalized": "dripshop",
+    "website": "https://dripshop.live",
+    "domain": "dripshop.live",
+    "linkedin_url": "https://www.linkedin.com/company/dripshop"
+  },
+  {
+    "company_id": "C-0079",
+    "company_name": "DRS IT Solutions",
+    "company_name_normalized": "drs it solutions",
+    "website": "https://drsitsolutions.com",
+    "domain": "drsitsolutions.com",
+    "linkedin_url": "https://www.linkedin.com/company/drs-it-solutions-inc"
+  },
+  {
+    "company_id": "C-0080",
+    "company_name": "DuoKey",
+    "company_name_normalized": "duokey",
+    "website": "https://duokey.com",
+    "domain": "duokey.com",
+    "linkedin_url": "https://www.linkedin.com/company/duokey"
+  },
+  {
+    "company_id": "C-0081",
+    "company_name": "Dynapps Espa帽a",
+    "company_name_normalized": "dynapps espa帽a",
+    "website": "https://dynapps.es",
+    "domain": "dynapps.es",
+    "linkedin_url": "https://www.linkedin.com/company/indaws"
+  },
+  {
+    "company_id": "C-0082",
+    "company_name": "Ease Health",
+    "company_name_normalized": "ease health",
+    "website": "https://easehealth.com",
+    "domain": "easehealth.com",
+    "linkedin_url": "https://www.linkedin.com/company/ease-health"
+  },
+  {
+    "company_id": "C-0083",
+    "company_name": "EchoMark",
+    "company_name_normalized": "echomark",
+    "website": "https://echomark.com",
+    "domain": "echomark.com",
+    "linkedin_url": "https://www.linkedin.com/company/echomark"
+  },
+  {
+    "company_id": "C-0084",
+    "company_name": "edkey",
+    "company_name_normalized": "edkey",
+    "website": "https://edkey.org",
+    "domain": "edkey.org",
+    "linkedin_url": "https://www.linkedin.com/company/edkey"
+  },
+  {
+    "company_id": "C-0085",
+    "company_name": "EDLORE",
+    "company_name_normalized": "edlore",
+    "website": "https://edlore.com",
+    "domain": "edlore.com",
+    "linkedin_url": "https://www.linkedin.com/company/edlore"
+  },
+  {
+    "company_id": "C-0086",
+    "company_name": "Elorian AI",
+    "company_name_normalized": "elorian ai",
+    "website": "https://elorian.ai",
+    "domain": "elorian.ai",
+    "linkedin_url": "https://www.linkedin.com/company/elorian-ai"
+  },
+  {
+    "company_id": "C-0087",
+    "company_name": "Embedded Alliance",
+    "company_name_normalized": "embedded alliance",
+    "website": "https://embeddedalliance.com",
+    "domain": "embeddedalliance.com",
+    "linkedin_url": "https://www.linkedin.com/company/embeddedalliance"
+  },
+  {
+    "company_id": "C-0088",
+    "company_name": "Endictus",
+    "company_name_normalized": "endictus",
+    "website": "https://endictus.com",
+    "domain": "endictus.com",
+    "linkedin_url": "https://www.linkedin.com/company/endictus"
+  },
+  {
+    "company_id": "C-0089",
+    "company_name": "Enterprise Solutions and Management",
+    "company_name_normalized": "enterprise solutions and management",
+    "website": "https://esmcorp.net",
+    "domain": "esmcorp.net",
+    "linkedin_url": "https://www.linkedin.com/company/enterprise-solutions-and-management"
+  },
+  {
+    "company_id": "C-0090",
+    "company_name": "Epitone",
+    "company_name_normalized": "epitone",
+    "website": "https://epitone.ai",
+    "domain": "epitone.ai",
+    "linkedin_url": "https://www.linkedin.com/company/epitone-inc"
+  },
+  {
+    "company_id": "C-0091",
+    "company_name": "Erias Ventures",
+    "company_name_normalized": "erias ventures",
+    "website": "https://eriasventures.com",
+    "domain": "eriasventures.com",
+    "linkedin_url": "https://www.linkedin.com/company/eriasventures"
+  },
+  {
+    "company_id": "C-0092",
+    "company_name": "Uare.ai",
+    "company_name_normalized": "uare.ai",
+    "website": "https://eternos.life",
+    "domain": "eternos.life",
+    "linkedin_url": "https://www.linkedin.com/company/eternos"
+  },
+  {
+    "company_id": "C-0093",
+    "company_name": "Exponent",
+    "company_name_normalized": "exponent",
+    "website": "https://exponentfi.com",
+    "domain": "exponentfi.com",
+    "linkedin_url": "https://www.linkedin.com/company/exponentfi"
+  },
+  {
+    "company_id": "C-0094",
+    "company_name": "Exygy",
+    "company_name_normalized": "exygy",
+    "website": "https://exygy.com",
+    "domain": "exygy.com",
+    "linkedin_url": "https://www.linkedin.com/company/benefit-corp"
+  },
+  {
+    "company_id": "C-0095",
+    "company_name": "Flow Engineering",
+    "company_name_normalized": "flow engineering",
+    "website": "https://flowengineering.com",
+    "domain": "flowengineering.com",
+    "linkedin_url": "https://www.linkedin.com/company/flowengineer"
+  },
+  {
+    "company_id": "C-0096",
+    "company_name": "FlowGen Labs",
+    "company_name_normalized": "flowgen labs",
+    "website": "https://flowgenlabs.com",
+    "domain": "flowgenlabs.com",
+    "linkedin_url": "https://www.linkedin.com/company/flowgenlabs"
+  },
+  {
+    "company_id": "C-0097",
+    "company_name": "Fonzi AI",
+    "company_name_normalized": "fonzi ai",
+    "website": "https://fonzi.ai",
+    "domain": "fonzi.ai",
+    "linkedin_url": "https://www.linkedin.com/company/fonziai"
+  },
+  {
+    "company_id": "C-0098",
+    "company_name": "Forge",
+    "company_name_normalized": "forge",
+    "website": "https://forgehq.com",
+    "domain": "forgehq.com",
+    "linkedin_url": "https://www.linkedin.com/company/forgehq"
+  },
+  {
+    "company_id": "C-0099",
+    "company_name": "Foundation EGI",
+    "company_name_normalized": "foundation egi",
+    "website": "https://foundationegi.com",
+    "domain": "foundationegi.com",
+    "linkedin_url": "https://www.linkedin.com/company/foundationegi"
+  },
+  {
+    "company_id": "C-0100",
+    "company_name": "FutureFit AI",
+    "company_name_normalized": "futurefit ai",
+    "website": "https://futurefit.ai",
+    "domain": "futurefit.ai",
+    "linkedin_url": "https://www.linkedin.com/company/futurefit-ai"
+  },
+  {
+    "company_id": "C-0101",
+    "company_name": "Galaxy",
+    "company_name_normalized": "galaxy",
+    "website": "https://getgalaxy.io",
+    "domain": "getgalaxy.io",
+    "linkedin_url": "https://www.linkedin.com/company/getgalaxyio"
+  },
+  {
+    "company_id": "C-0102",
+    "company_name": "Gambit Robotics",
+    "company_name_normalized": "gambit robotics",
+    "website": "https://gambitrobotics.ai",
+    "domain": "gambitrobotics.ai",
+    "linkedin_url": "https://www.linkedin.com/company/gambit-robotics-inc"
+  },
+  {
+    "company_id": "C-0103",
+    "company_name": "General Intuition",
+    "company_name_normalized": "general intuition",
+    "website": "https://generalintuition.com",
+    "domain": "generalintuition.com",
+    "linkedin_url": "https://www.linkedin.com/company/generalintuition"
+  },
+  {
+    "company_id": "C-0104",
+    "company_name": "GenixBit",
+    "company_name_normalized": "genixbit",
+    "website": "https://genixbit.com",
+    "domain": "genixbit.com",
+    "linkedin_url": "https://www.linkedin.com/company/genixbit"
+  },
+  {
+    "company_id": "C-0105",
+    "company_name": "Glasslake",
+    "company_name_normalized": "glasslake",
+    "website": "https://glasslake.ai",
+    "domain": "glasslake.ai",
+    "linkedin_url": "https://www.linkedin.com/company/luzid"
+  },
+  {
+    "company_id": "C-0106",
+    "company_name": "GliaCell",
+    "company_name_normalized": "gliacell",
+    "website": "https://gliacelltechnologies.com",
+    "domain": "gliacelltechnologies.com",
+    "linkedin_url": "https://www.linkedin.com/company/glia-cell-technologies"
+  },
+  {
+    "company_id": "C-0107",
+    "company_name": "Glue",
+    "company_name_normalized": "glue",
+    "website": "https://glue.ai",
+    "domain": "glue.ai",
+    "linkedin_url": "https://www.linkedin.com/company/glueai"
+  },
+  {
+    "company_id": "C-0108",
+    "company_name": "Goodie AI",
+    "company_name_normalized": "goodie ai",
+    "website": "https://higoodie.com",
+    "domain": "higoodie.com",
+    "linkedin_url": "https://www.linkedin.com/company/goodie-ai"
+  },
+  {
+    "company_id": "C-0109",
+    "company_name": "Goodshuffle",
+    "company_name_normalized": "goodshuffle",
+    "website": "https://goodshuffle.com",
+    "domain": "goodshuffle.com",
+    "linkedin_url": "https://www.linkedin.com/company/goodshuffle"
+  },
+  {
+    "company_id": "C-0110",
+    "company_name": "Groupize.ai",
+    "company_name_normalized": "groupize.ai",
+    "website": "https://groupize.ai",
+    "domain": "groupize.ai",
+    "linkedin_url": "https://www.linkedin.com/company/groupize-com"
+  },
+  {
+    "company_id": "C-0111",
+    "company_name": "Haystack",
+    "company_name_normalized": "haystack",
+    "website": "https://haystackapp.io",
+    "domain": "haystackapp.io",
+    "linkedin_url": "https://www.linkedin.com/company/wearehaystack"
+  },
+  {
+    "company_id": "C-0112",
+    "company_name": "Hedra",
+    "company_name_normalized": "hedra",
+    "website": "https://hedra.com",
+    "domain": "hedra.com",
+    "linkedin_url": "https://www.linkedin.com/company/hedra-labs"
+  },
+  {
+    "company_id": "C-0113",
+    "company_name": "Hercules",
+    "company_name_normalized": "hercules",
+    "website": "https://hercules.app",
+    "domain": "hercules.app",
+    "linkedin_url": "https://www.linkedin.com/company/usehercules"
+  },
+  {
+    "company_id": "C-0114",
+    "company_name": "Holly",
+    "company_name_normalized": "holly",
+    "website": "https://hollygov.com",
+    "domain": "hollygov.com",
+    "linkedin_url": "https://www.linkedin.com/company/hollygov"
+  },
+  {
+    "company_id": "C-0115",
+    "company_name": "Hoplite Solutions",
+    "company_name_normalized": "hoplite solutions",
+    "website": "https://hoplitesolutions.com",
+    "domain": "hoplitesolutions.com",
+    "linkedin_url": "https://www.linkedin.com/company/hoplite-solutions-llc"
+  },
+  {
+    "company_id": "C-0116",
+    "company_name": "i3",
+    "company_name_normalized": "i3",
+    "website": "https://i3llc.us",
+    "domain": "i3llc.us",
+    "linkedin_url": "https://www.linkedin.com/company/i3-it-solutions"
+  },
+  {
+    "company_id": "C-0117",
+    "company_name": "Impruve",
+    "company_name_normalized": "impruve",
+    "website": "https://impruve.com",
+    "domain": "impruve.com",
+    "linkedin_url": "https://www.linkedin.com/company/impruveco"
+  },
+  {
+    "company_id": "C-0118",
+    "company_name": "Impyrian",
+    "company_name_normalized": "impyrian",
+    "website": "https://impyrian.com",
+    "domain": "impyrian.com",
+    "linkedin_url": "https://www.linkedin.com/company/impyrian"
+  },
+  {
+    "company_id": "C-0119",
+    "company_name": "Inclined",
+    "company_name_normalized": "inclined",
+    "website": "https://inclined.com",
+    "domain": "inclined.com",
+    "linkedin_url": "https://www.linkedin.com/company/inclined-tech"
+  },
+  {
+    "company_id": "C-0120",
+    "company_name": "InfiniMind",
+    "company_name_normalized": "infinimind",
+    "website": "https://infinimind.io",
+    "domain": "infinimind.io",
+    "linkedin_url": "https://www.linkedin.com/company/infinimind-inc"
+  },
+  {
+    "company_id": "C-0121",
+    "company_name": "inMyJet",
+    "company_name_normalized": "inmyjet",
+    "website": "https://inmyjet.com",
+    "domain": "inmyjet.com",
+    "linkedin_url": "https://www.linkedin.com/company/inmyjet-aviation"
+  },
+  {
+    "company_id": "C-0122",
+    "company_name": "Innolitics",
+    "company_name_normalized": "innolitics",
+    "website": "https://innolitics.com",
+    "domain": "innolitics.com",
+    "linkedin_url": "https://www.linkedin.com/company/innolitics"
+  },
+  {
+    "company_id": "C-0123",
+    "company_name": "Integrate",
+    "company_name_normalized": "integrate",
+    "website": "https://integrate.co",
+    "domain": "integrate.co",
+    "linkedin_url": "https://www.linkedin.com/company/integrate-co"
+  },
+  {
+    "company_id": "C-0124",
+    "company_name": "Introspection",
+    "company_name_normalized": "introspection",
+    "website": "https://introspection.dev",
+    "domain": "introspection.dev",
+    "linkedin_url": "https://www.linkedin.com/company/nuraline"
+  },
+  {
+    "company_id": "C-0125",
+    "company_name": "iROW9",
+    "company_name_normalized": "irow9",
+    "website": "",
+    "domain": "",
+    "linkedin_url": "https://www.linkedin.com/company/irow9-incorp"
+  },
+  {
+    "company_id": "C-0126",
+    "company_name": "Isomer",
+    "company_name_normalized": "isomer",
+    "website": "https://isomer.ai",
+    "domain": "isomer.ai",
+    "linkedin_url": "https://www.linkedin.com/company/isomer-ai-inc"
+  },
+  {
+    "company_id": "C-0127",
+    "company_name": "J-Mack",
+    "company_name_normalized": "j-mack",
+    "website": "https://j-mack.com",
+    "domain": "j-mack.com",
+    "linkedin_url": "https://www.linkedin.com/company/j-mack-technologies"
+  },
+  {
+    "company_id": "C-0128",
+    "company_name": "JDM Solutions",
+    "company_name_normalized": "jdm solutions",
+    "website": "https://jdmsolutions.com",
+    "domain": "jdmsolutions.com",
+    "linkedin_url": "https://www.linkedin.com/company/jdm-solutionshsv"
+  },
+  {
+    "company_id": "C-0129",
+    "company_name": "JotPsych",
+    "company_name_normalized": "jotpsych",
+    "website": "https://jotpsych.com",
+    "domain": "jotpsych.com",
+    "linkedin_url": "https://www.linkedin.com/company/jotpsych"
+  },
+  {
+    "company_id": "C-0130",
+    "company_name": "JTEC Consulting",
+    "company_name_normalized": "jtec consulting",
+    "website": "https://jtec-consulting.com",
+    "domain": "jtec-consulting.com",
+    "linkedin_url": "https://www.linkedin.com/company/jtec-consulting-llc"
+  },
+  {
+    "company_id": "C-0131",
+    "company_name": "Judgment Labs",
+    "company_name_normalized": "judgment labs",
+    "website": "https://judgmentlabs.ai",
+    "domain": "judgmentlabs.ai",
+    "linkedin_url": "https://www.linkedin.com/company/judgmentlabs"
+  },
+  {
+    "company_id": "C-0132",
+    "company_name": "JustAI",
+    "company_name_normalized": "justai",
+    "website": "https://getjust.ai",
+    "domain": "getjust.ai",
+    "linkedin_url": "https://www.linkedin.com/company/getjustai"
+  },
+  {
+    "company_id": "C-0133",
+    "company_name": "Kato",
+    "company_name_normalized": "kato",
+    "website": "https://katohq.com",
+    "domain": "katohq.com",
+    "linkedin_url": "https://www.linkedin.com/company/katohq"
+  },
+  {
+    "company_id": "C-0134",
+    "company_name": "Keepsafe",
+    "company_name_normalized": "keepsafe",
+    "website": "https://getkeepsafe.com",
+    "domain": "getkeepsafe.com",
+    "linkedin_url": "https://www.linkedin.com/company/keepsafe-software"
+  },
+  {
+    "company_id": "C-0135",
+    "company_name": "Kinomatic",
+    "company_name_normalized": "kinomatic",
+    "website": "https://kinomatic.com",
+    "domain": "kinomatic.com",
+    "linkedin_url": "https://www.linkedin.com/company/kinomatic"
+  },
+  {
+    "company_id": "C-0136",
+    "company_name": "KITRO",
+    "company_name_normalized": "kitro",
+    "website": "https://kitro.ch",
+    "domain": "kitro.ch",
+    "linkedin_url": "https://www.linkedin.com/company/kitro"
+  },
+  {
+    "company_id": "C-0137",
+    "company_name": "Knonix",
+    "company_name_normalized": "knonix",
+    "website": "https://knonix.com",
+    "domain": "knonix.com",
+    "linkedin_url": "https://www.linkedin.com/company/knonix"
+  },
+  {
+    "company_id": "C-0138",
+    "company_name": "Known",
+    "company_name_normalized": "known",
+    "website": "https://known.com",
+    "domain": "known.com",
+    "linkedin_url": "https://www.linkedin.com/company/joinknown"
+  },
+  {
+    "company_id": "C-0139",
+    "company_name": "Kollabio",
+    "company_name_normalized": "kollabio",
+    "website": "https://kollabio.com",
+    "domain": "kollabio.com",
+    "linkedin_url": "https://www.linkedin.com/company/kollabio"
+  },
+  {
+    "company_id": "C-0140",
+    "company_name": "Kwaan Bear IT Solutions",
+    "company_name_normalized": "kwaan bear it solutions",
+    "website": "https://kwaan.tech",
+    "domain": "kwaan.tech",
+    "linkedin_url": "https://www.linkedin.com/company/kwaan-tech"
+  },
+  {
+    "company_id": "C-0141",
+    "company_name": "Lantern",
+    "company_name_normalized": "lantern",
+    "website": "https://lanternhq.com",
+    "domain": "lanternhq.com",
+    "linkedin_url": "https://www.linkedin.com/company/lanternhq"
+  },
+  {
+    "company_id": "C-0142",
+    "company_name": "Latitude",
+    "company_name_normalized": "latitude",
+    "website": "https://latitude.so",
+    "domain": "latitude.so",
+    "linkedin_url": "https://www.linkedin.com/company/trylatitude"
+  },
+  {
+    "company_id": "C-0143",
+    "company_name": "LCS Defense",
+    "company_name_normalized": "lcs defense",
+    "website": "https://lcsdefense.com",
+    "domain": "lcsdefense.com",
+    "linkedin_url": "https://www.linkedin.com/company/lcs-defense"
+  },
+  {
+    "company_id": "C-0144",
+    "company_name": "Leidos",
+    "company_name_normalized": "leidos",
+    "website": "https://leidos.com",
+    "domain": "leidos.com",
+    "linkedin_url": "https://www.linkedin.com/company/leidos"
+  },
+  {
+    "company_id": "C-0145",
+    "company_name": "LightFeather",
+    "company_name_normalized": "lightfeather",
+    "website": "https://lightfeather.io",
+    "domain": "lightfeather.io",
+    "linkedin_url": "https://www.linkedin.com/company/lightfeather-io"
+  },
+  {
+    "company_id": "C-0146",
+    "company_name": "Lightsprint",
+    "company_name_normalized": "lightsprint",
+    "website": "https://lightsprint.ai",
+    "domain": "lightsprint.ai",
+    "linkedin_url": "https://www.linkedin.com/company/lightsprint"
+  },
+  {
+    "company_id": "C-0147",
+    "company_name": "Logixboard",
+    "company_name_normalized": "logixboard",
+    "website": "https://logixboard.com",
+    "domain": "logixboard.com",
+    "linkedin_url": "https://www.linkedin.com/company/logixboard"
+  },
+  {
+    "company_id": "C-0148",
+    "company_name": "Looq AI",
+    "company_name_normalized": "looq ai",
+    "website": "https://looq.ai",
+    "domain": "looq.ai",
+    "linkedin_url": "https://www.linkedin.com/company/looqai"
+  },
+  {
+    "company_id": "C-0149",
+    "company_name": "Machina Cognita",
+    "company_name_normalized": "machina cognita",
+    "website": "https://machinacognita.com",
+    "domain": "machinacognita.com",
+    "linkedin_url": "https://www.linkedin.com/company/mc-tek"
+  },
+  {
+    "company_id": "C-0150",
+    "company_name": "Makeswift",
+    "company_name_normalized": "makeswift",
+    "website": "https://makeswift.com",
+    "domain": "makeswift.com",
+    "linkedin_url": "https://www.linkedin.com/company/makeswifthq"
+  },
+  {
+    "company_id": "C-0151",
+    "company_name": "Margin",
+    "company_name_normalized": "margin",
+    "website": "https://usemargin.com",
+    "domain": "usemargin.com",
+    "linkedin_url": "https://www.linkedin.com/company/transformitytech"
+  },
+  {
+    "company_id": "C-0152",
+    "company_name": "Massive",
+    "company_name_normalized": "massive",
+    "website": "https://massive.com",
+    "domain": "massive.com",
+    "linkedin_url": "https://www.linkedin.com/company/massive-inc"
+  },
+  {
+    "company_id": "C-0153",
+    "company_name": "Matter",
+    "company_name_normalized": "matter",
+    "website": "https://matterformula.com",
+    "domain": "matterformula.com",
+    "linkedin_url": "https://www.linkedin.com/company/matterformula"
+  },
+  {
+    "company_id": "C-0154",
+    "company_name": "Merantix AI Campus",
+    "company_name_normalized": "merantix ai campus",
+    "website": "https://merantix-aicampus.com",
+    "domain": "merantix-aicampus.com",
+    "linkedin_url": "https://www.linkedin.com/company/merantix-ai-campus"
+  },
+  {
+    "company_id": "C-0155",
+    "company_name": "Meritore",
+    "company_name_normalized": "meritore",
+    "website": "https://meritore.com",
+    "domain": "meritore.com",
+    "linkedin_url": "https://www.linkedin.com/company/meritore-technologies"
+  },
+  {
+    "company_id": "C-0156",
+    "company_name": "Merlin",
+    "company_name_normalized": "merlin",
+    "website": "https://merlinlabs.com",
+    "domain": "merlinlabs.com",
+    "linkedin_url": "https://www.linkedin.com/company/merlinlabs"
+  },
+  {
+    "company_id": "C-0157",
+    "company_name": "Mesavita Engineering",
+    "company_name_normalized": "mesavita engineering",
+    "website": "https://mesavita.com",
+    "domain": "mesavita.com",
+    "linkedin_url": "https://www.linkedin.com/company/mesavita-engineering-llc"
+  },
+  {
+    "company_id": "C-0158",
+    "company_name": "Metrosion",
+    "company_name_normalized": "metrosion",
+    "website": "https://metrosion.com",
+    "domain": "metrosion.com",
+    "linkedin_url": "https://www.linkedin.com/company/metrosion"
+  },
+  {
+    "company_id": "C-0159",
+    "company_name": "midpage",
+    "company_name_normalized": "midpage",
+    "website": "https://midpage.ai",
+    "domain": "midpage.ai",
+    "linkedin_url": "https://www.linkedin.com/company/midpage"
+  },
+  {
+    "company_id": "C-0160",
+    "company_name": "Mineflow",
+    "company_name_normalized": "mineflow",
+    "website": "https://mineflow.ai",
+    "domain": "mineflow.ai",
+    "linkedin_url": "https://www.linkedin.com/company/mineflowai"
+  },
+  {
+    "company_id": "C-0161",
+    "company_name": "MintMCP",
+    "company_name_normalized": "mintmcp",
+    "website": "https://mintmcp.com",
+    "domain": "mintmcp.com",
+    "linkedin_url": "https://www.linkedin.com/company/mintmcp"
+  },
+  {
+    "company_id": "C-0162",
+    "company_name": "Mission Driven Research",
+    "company_name_normalized": "mission driven research",
+    "website": "https://missiondrivenresearch.com",
+    "domain": "missiondrivenresearch.com",
+    "linkedin_url": "https://www.linkedin.com/company/mission-driven-research-inc"
+  },
+  {
+    "company_id": "C-0163",
+    "company_name": "Moat",
+    "company_name_normalized": "moat",
+    "website": "https://moat.app",
+    "domain": "moat.app",
+    "linkedin_url": "https://www.linkedin.com/company/get-moat"
+  },
+  {
+    "company_id": "C-0164",
+    "company_name": "Mobius Risk Group",
+    "company_name_normalized": "mobius risk group",
+    "website": "https://mobiusriskgroup.com",
+    "domain": "mobiusriskgroup.com",
+    "linkedin_url": "https://www.linkedin.com/company/mobius-risk-group"
+  },
+  {
+    "company_id": "C-0165",
+    "company_name": "Modular MX",
+    "company_name_normalized": "modular mx",
+    "website": "https://modular-mx.com",
+    "domain": "modular-mx.com",
+    "linkedin_url": "https://www.linkedin.com/company/modular-mx"
+  },
+  {
+    "company_id": "C-0166",
+    "company_name": "mogul",
+    "company_name_normalized": "mogul",
+    "website": "https://mogul.club",
+    "domain": "mogul.club",
+    "linkedin_url": "https://www.linkedin.com/company/mogul-club"
+  },
+  {
+    "company_id": "C-0167",
+    "company_name": "Momentum Engineering",
+    "company_name_normalized": "momentum engineering",
+    "website": "https://momentumengineering.io",
+    "domain": "momentumengineering.io",
+    "linkedin_url": "https://www.linkedin.com/company/momentumeng"
+  },
+  {
+    "company_id": "C-0168",
+    "company_name": "Moon",
+    "company_name_normalized": "moon",
+    "website": "https://moon.tech",
+    "domain": "moon.tech",
+    "linkedin_url": "https://www.linkedin.com/company/moon-innovation"
+  },
+  {
+    "company_id": "C-0169",
+    "company_name": "Mriti InfoSystems",
+    "company_name_normalized": "mriti infosystems",
+    "website": "https://mritiinfo.com",
+    "domain": "mritiinfo.com",
+    "linkedin_url": "https://www.linkedin.com/company/mriti-infosystems"
+  },
+  {
+    "company_id": "C-0170",
+    "company_name": "MRSL Real-Time Systems Laboratory",
+    "company_name_normalized": "mrsl real-time systems laboratory",
+    "website": "https://mrsl.com",
+    "domain": "mrsl.com",
+    "linkedin_url": "https://www.linkedin.com/company/mrsl-real-time-systems-laboratory-inc"
+  },
+  {
+    "company_id": "C-0171",
+    "company_name": "nDepth Security",
+    "company_name_normalized": "ndepth security",
+    "website": "https://ndepthsecurity.com",
+    "domain": "ndepthsecurity.com",
+    "linkedin_url": "https://www.linkedin.com/company/ndepthsecurity"
+  },
+  {
+    "company_id": "C-0172",
+    "company_name": "NetSage",
+    "company_name_normalized": "netsage",
+    "website": "https://netsage.com",
+    "domain": "netsage.com",
+    "linkedin_url": "https://www.linkedin.com/company/netsage"
+  },
+  {
+    "company_id": "C-0173",
+    "company_name": "Neural Solutions",
+    "company_name_normalized": "neural solutions",
+    "website": "https://neuralsolutions.ai",
+    "domain": "neuralsolutions.ai",
+    "linkedin_url": "https://www.linkedin.com/company/neural-solutions-llc"
+  },
+  {
+    "company_id": "C-0174",
+    "company_name": "NeuralFrame",
+    "company_name_normalized": "neuralframe",
+    "website": "https://neuralframe.com",
+    "domain": "neuralframe.com",
+    "linkedin_url": "https://www.linkedin.com/company/neuralframe"
+  },
+  {
+    "company_id": "C-0175",
+    "company_name": "NextGen Coding Company",
+    "company_name_normalized": "nextgen coding company",
+    "website": "https://nextgencodingcompany.com",
+    "domain": "nextgencodingcompany.com",
+    "linkedin_url": "https://www.linkedin.com/company/nextgen-coding-company"
+  },
+  {
+    "company_id": "C-0176",
+    "company_name": "Nexxa.ai",
+    "company_name_normalized": "nexxa.ai",
+    "website": "https://nexxa.ai",
+    "domain": "nexxa.ai",
+    "linkedin_url": "https://www.linkedin.com/company/nexxa-ai"
+  },
+  {
+    "company_id": "C-0177",
+    "company_name": "No-IP",
+    "company_name_normalized": "no-ip",
+    "website": "https://noip.com",
+    "domain": "noip.com",
+    "linkedin_url": "https://www.linkedin.com/company/no-ip"
+  },
+  {
+    "company_id": "C-0178",
+    "company_name": "Noctua Technology",
+    "company_name_normalized": "noctua technology",
+    "website": "https://noctuatech.com",
+    "domain": "noctuatech.com",
+    "linkedin_url": "https://www.linkedin.com/company/noctuatech"
+  },
+  {
+    "company_id": "C-0179",
+    "company_name": "Nova Web",
+    "company_name_normalized": "nova web",
+    "website": "https://novasoft.ai",
+    "domain": "novasoft.ai",
+    "linkedin_url": "https://www.linkedin.com/company/nova-web-technologies-llc"
+  },
+  {
+    "company_id": "C-0180",
+    "company_name": "Nyotta AI",
+    "company_name_normalized": "nyotta ai",
+    "website": "https://nyotta.ai",
+    "domain": "nyotta.ai",
+    "linkedin_url": "https://www.linkedin.com/company/rive-ai"
+  },
+  {
+    "company_id": "C-0181",
+    "company_name": "Obsidian",
+    "company_name_normalized": "obsidian",
+    "website": "https://obsidian.systems",
+    "domain": "obsidian.systems",
+    "linkedin_url": "https://www.linkedin.com/company/obsidian-systems-llc"
+  },
+  {
+    "company_id": "C-0182",
+    "company_name": "Obviant",
+    "company_name_normalized": "obviant",
+    "website": "https://obviant.com",
+    "domain": "obviant.com",
+    "linkedin_url": "https://www.linkedin.com/company/obviant"
+  },
+  {
+    "company_id": "C-0183",
+    "company_name": "Occam Solutions",
+    "company_name_normalized": "occam solutions",
+    "website": "https://occamsolutions.com",
+    "domain": "occamsolutions.com",
+    "linkedin_url": "https://www.linkedin.com/company/occamsolutions"
+  },
+  {
+    "company_id": "C-0184",
+    "company_name": "Onos Health",
+    "company_name_normalized": "onos health",
+    "website": "https://onoshealth.com",
+    "domain": "onoshealth.com",
+    "linkedin_url": "https://www.linkedin.com/company/onos-health"
+  },
+  {
+    "company_id": "C-0185",
+    "company_name": "Ontrac Solutions",
+    "company_name_normalized": "ontrac solutions",
+    "website": "https://ontracsolutions.net",
+    "domain": "ontracsolutions.net",
+    "linkedin_url": "https://www.linkedin.com/company/ontrac-solutions"
+  },
+  {
+    "company_id": "C-0186",
+    "company_name": "OPENDataJobs",
+    "company_name_normalized": "opendatajobs",
+    "website": "https://opendatajobs.com",
+    "domain": "opendatajobs.com",
+    "linkedin_url": "https://www.linkedin.com/company/opendatajobs"
+  },
+  {
+    "company_id": "C-0187",
+    "company_name": "OpenSynergy",
+    "company_name_normalized": "opensynergy",
+    "website": "https://opensynergy.com",
+    "domain": "opensynergy.com",
+    "linkedin_url": "https://www.linkedin.com/company/opensynergy-gmbh"
+  },
+  {
+    "company_id": "C-0188",
+    "company_name": "Opplane",
+    "company_name_normalized": "opplane",
+    "website": "https://opplane.com",
+    "domain": "opplane.com",
+    "linkedin_url": "https://www.linkedin.com/company/opplane"
+  },
+  {
+    "company_id": "C-0189",
+    "company_name": "OpportuLand",
+    "company_name_normalized": "opportuland",
+    "website": "https://opportuland.com",
+    "domain": "opportuland.com",
+    "linkedin_url": "https://www.linkedin.com/company/opportuland"
+  },
+  {
+    "company_id": "C-0190",
+    "company_name": "OptiFunder",
+    "company_name_normalized": "optifunder",
+    "website": "https://optifunder.com",
+    "domain": "optifunder.com",
+    "linkedin_url": "https://www.linkedin.com/company/optifunder"
+  },
+  {
+    "company_id": "C-0191",
+    "company_name": "Ordinary Experts",
+    "company_name_normalized": "ordinary experts",
+    "website": "https://ordinaryexperts.com",
+    "domain": "ordinaryexperts.com",
+    "linkedin_url": "https://www.linkedin.com/company/ordinary-experts"
+  },
+  {
+    "company_id": "C-0192",
+    "company_name": "Origami Robotics",
+    "company_name_normalized": "origami robotics",
+    "website": "https://origami-robotics.com",
+    "domain": "origami-robotics.com",
+    "linkedin_url": "https://www.linkedin.com/company/origami-robotics-inc"
+  },
+  {
+    "company_id": "C-0193",
+    "company_name": "Overjoy",
+    "company_name_normalized": "overjoy",
+    "website": "https://overjoy.ai",
+    "domain": "overjoy.ai",
+    "linkedin_url": "https://www.linkedin.com/company/overjoy-ai"
+  },
+  {
+    "company_id": "C-0194",
+    "company_name": "Owl Autonomous Imaging",
+    "company_name_normalized": "owl autonomous imaging",
+    "website": "https://owlai.us",
+    "domain": "owlai.us",
+    "linkedin_url": "https://www.linkedin.com/company/owlai"
+  },
+  {
+    "company_id": "C-0195",
+    "company_name": "Owlue",
+    "company_name_normalized": "owlue",
+    "website": "https://owlue.com",
+    "domain": "owlue.com",
+    "linkedin_url": "https://www.linkedin.com/company/owlue"
+  },
+  {
+    "company_id": "C-0196",
+    "company_name": "Pally",
+    "company_name_normalized": "pally",
+    "website": "https://pally.com",
+    "domain": "pally.com",
+    "linkedin_url": "https://www.linkedin.com/company/pallyai"
+  },
+  {
+    "company_id": "C-0197",
+    "company_name": "Parakeet Health",
+    "company_name_normalized": "parakeet health",
+    "website": "https://parakeethealth.com",
+    "domain": "parakeethealth.com",
+    "linkedin_url": "https://www.linkedin.com/company/parakeet-health"
+  },
+  {
+    "company_id": "C-0198",
+    "company_name": "Partnered Management Group",
+    "company_name_normalized": "partnered management group",
+    "website": "https://partneredmg.com",
+    "domain": "partneredmg.com",
+    "linkedin_url": "https://www.linkedin.com/company/partneredmg"
+  },
+  {
+    "company_id": "C-0199",
+    "company_name": "Pattern Data",
+    "company_name_normalized": "pattern data",
+    "website": "https://patterndata.ai",
+    "domain": "patterndata.ai",
+    "linkedin_url": "https://www.linkedin.com/company/pattern-data"
+  },
+  {
+    "company_id": "C-0200",
+    "company_name": "PayHOA",
+    "company_name_normalized": "payhoa",
+    "website": "https://payhoa.com",
+    "domain": "payhoa.com",
+    "linkedin_url": "https://www.linkedin.com/company/payhoa"
+  },
+  {
+    "company_id": "C-0201",
+    "company_name": "PeoplePilot",
+    "company_name_normalized": "peoplepilot",
+    "website": "https://peoplepilot.io",
+    "domain": "peoplepilot.io",
+    "linkedin_url": "https://www.linkedin.com/company/peoplepilot"
+  },
+  {
+    "company_id": "C-0202",
+    "company_name": "Perfect Venue",
+    "company_name_normalized": "perfect venue",
+    "website": "https://perfectvenue.com",
+    "domain": "perfectvenue.com",
+    "linkedin_url": "https://www.linkedin.com/company/perfect-venue"
+  },
+  {
+    "company_id": "C-0203",
+    "company_name": "Piramidal",
+    "company_name_normalized": "piramidal",
+    "website": "https://piramidal.ai",
+    "domain": "piramidal.ai",
+    "linkedin_url": "https://www.linkedin.com/company/piramidalai"
+  },
+  {
+    "company_id": "C-0204",
+    "company_name": "pmtbox",
+    "company_name_normalized": "pmtbox",
+    "website": "https://pmtbox.com",
+    "domain": "pmtbox.com",
+    "linkedin_url": "https://www.linkedin.com/company/pmtbox"
+  },
+  {
+    "company_id": "C-0205",
+    "company_name": "pofft",
+    "company_name_normalized": "pofft",
+    "website": "https://pofft.com",
+    "domain": "pofft.com",
+    "linkedin_url": "https://www.linkedin.com/company/pofft"
+  },
+  {
+    "company_id": "C-0206",
+    "company_name": "PraxisPro",
+    "company_name_normalized": "praxispro",
+    "website": "https://praxispro.ai",
+    "domain": "praxispro.ai",
+    "linkedin_url": "https://www.linkedin.com/company/praxispro-ai"
+  },
+  {
+    "company_id": "C-0207",
+    "company_name": "Precision Solutions",
+    "company_name_normalized": "precision solutions",
+    "website": "https://precisionsolutions.com.br",
+    "domain": "precisionsolutions.com.br",
+    "linkedin_url": "https://www.linkedin.com/company/precisionsolutionsbr"
+  },
+  {
+    "company_id": "C-0208",
+    "company_name": "Primordial Labs",
+    "company_name_normalized": "primordial labs",
+    "website": "https://primordial-labs.com",
+    "domain": "primordial-labs.com",
+    "linkedin_url": "https://www.linkedin.com/company/primordial-labs-inc"
+  },
+  {
+    "company_id": "C-0209",
+    "company_name": "Prompt.io",
+    "company_name_normalized": "prompt.io",
+    "website": "https://prompt.io",
+    "domain": "prompt.io",
+    "linkedin_url": "https://www.linkedin.com/company/prompt-io"
+  },
+  {
+    "company_id": "C-0210",
+    "company_name": "Protokol",
+    "company_name_normalized": "protokol",
+    "website": "https://protokol-llc.com",
+    "domain": "protokol-llc.com",
+    "linkedin_url": "https://www.linkedin.com/company/protokol-llc-md"
+  },
+  {
+    "company_id": "C-0211",
+    "company_name": "Prudentia Sciences",
+    "company_name_normalized": "prudentia sciences",
+    "website": "https://prudentiasciences.com",
+    "domain": "prudentiasciences.com",
+    "linkedin_url": "https://www.linkedin.com/company/prudentiasciences"
+  },
+  {
+    "company_id": "C-0212",
+    "company_name": "QualityWorks Consulting Group",
+    "company_name_normalized": "qualityworks consulting group",
+    "website": "https://qualityworkscg.com",
+    "domain": "qualityworkscg.com",
+    "linkedin_url": "https://www.linkedin.com/company/qualityworks-consulting-group-llc"
+  },
+  {
+    "company_id": "C-0213",
+    "company_name": "Que Technology Group",
+    "company_name_normalized": "que technology group",
+    "website": "https://qtg-hq.com",
+    "domain": "qtg-hq.com",
+    "linkedin_url": "https://www.linkedin.com/company/que-technology-group"
+  },
+  {
+    "company_id": "C-0214",
+    "company_name": "Quest Oracle Community",
+    "company_name_normalized": "quest oracle community",
+    "website": "https://questoraclecommunity.org",
+    "domain": "questoraclecommunity.org",
+    "linkedin_url": "https://www.linkedin.com/company/quest-oracle-community"
+  },
+  {
+    "company_id": "C-0215",
+    "company_name": "QuickCruit",
+    "company_name_normalized": "quickcruit",
+    "website": "https://quickcruit.ai",
+    "domain": "quickcruit.ai",
+    "linkedin_url": "https://www.linkedin.com/company/quickcruit"
+  },
+  {
+    "company_id": "C-0216",
+    "company_name": "Radical AI",
+    "company_name_normalized": "radical ai",
+    "website": "https://radical-ai.com",
+    "domain": "radical-ai.com",
+    "linkedin_url": "https://www.linkedin.com/company/radicalai"
+  },
+  {
+    "company_id": "C-0217",
+    "company_name": "RapidTee Golf",
+    "company_name_normalized": "rapidtee golf",
+    "website": "https://rapidteegolf.com",
+    "domain": "rapidteegolf.com",
+    "linkedin_url": "https://www.linkedin.com/company/rapidteegolf"
+  },
+  {
+    "company_id": "C-0218",
+    "company_name": "Raval West",
+    "company_name_normalized": "raval west",
+    "website": "https://ravalwest.com",
+    "domain": "ravalwest.com",
+    "linkedin_url": "https://www.linkedin.com/company/raval-west"
+  },
+  {
+    "company_id": "C-0219",
+    "company_name": "Reasint",
+    "company_name_normalized": "reasint",
+    "website": "https://reasint.com",
+    "domain": "reasint.com",
+    "linkedin_url": "https://www.linkedin.com/company/reasint"
+  },
+  {
+    "company_id": "C-0220",
+    "company_name": "Recurring Decimal",
+    "company_name_normalized": "recurring decimal",
+    "website": "https://recurringdecimal.com",
+    "domain": "recurringdecimal.com",
+    "linkedin_url": "https://www.linkedin.com/company/recurring-decimal"
+  },
+  {
+    "company_id": "C-0221",
+    "company_name": "Relling",
+    "company_name_normalized": "relling",
+    "website": "https://rellingsystems.com",
+    "domain": "rellingsystems.com",
+    "linkedin_url": "https://www.linkedin.com/company/rellingsys"
+  },
+  {
+    "company_id": "C-0222",
+    "company_name": "Remitian",
+    "company_name_normalized": "remitian",
+    "website": "https://remitian.com",
+    "domain": "remitian.com",
+    "linkedin_url": "https://www.linkedin.com/company/remitian"
+  },
+  {
+    "company_id": "C-0223",
+    "company_name": "Rentana",
+    "company_name_normalized": "rentana",
+    "website": "https://rentana.io",
+    "domain": "rentana.io",
+    "linkedin_url": "https://www.linkedin.com/company/rentana-revenue-management"
+  },
+  {
+    "company_id": "C-0224",
+    "company_name": "Resolution",
+    "company_name_normalized": "resolution",
+    "website": "https://resolution-tech.com",
+    "domain": "resolution-tech.com",
+    "linkedin_url": "https://www.linkedin.com/company/resolution-technologies-inc-"
+  },
+  {
+    "company_id": "C-0225",
+    "company_name": "Resonate AI",
+    "company_name_normalized": "resonate ai",
+    "website": "https://resonateapp.com",
+    "domain": "resonateapp.com",
+    "linkedin_url": "https://www.linkedin.com/company/ai-resonate"
+  },
+  {
+    "company_id": "C-0226",
+    "company_name": "Rethink Labs",
+    "company_name_normalized": "rethink labs",
+    "website": "https://rethinklabs.co",
+    "domain": "rethinklabs.co",
+    "linkedin_url": "https://www.linkedin.com/company/rethinklabs"
+  },
+  {
+    "company_id": "C-0227",
+    "company_name": "Riley",
+    "company_name_normalized": "riley",
+    "website": "https://askriley.io",
+    "domain": "askriley.io",
+    "linkedin_url": "https://www.linkedin.com/company/askriley"
+  },
+  {
+    "company_id": "C-0228",
+    "company_name": "Riley",
+    "company_name_normalized": "riley",
+    "website": "https://withriley.com",
+    "domain": "withriley.com",
+    "linkedin_url": "https://www.linkedin.com/company/rileysolutions"
+  },
+  {
+    "company_id": "C-0229",
+    "company_name": "RKube",
+    "company_name_normalized": "rkube",
+    "website": "https://rkubeinc.com",
+    "domain": "rkubeinc.com",
+    "linkedin_url": "https://www.linkedin.com/company/rkube"
+  },
+  {
+    "company_id": "C-0230",
+    "company_name": "Rohirrim",
+    "company_name_normalized": "rohirrim",
+    "website": "https://rohirrim.ai",
+    "domain": "rohirrim.ai",
+    "linkedin_url": "https://www.linkedin.com/company/rohirrim"
+  },
+  {
+    "company_id": "C-0231",
+    "company_name": "Root Access",
+    "company_name_normalized": "root access",
+    "website": "https://rootaccess.ai",
+    "domain": "rootaccess.ai",
+    "linkedin_url": "https://www.linkedin.com/company/root-access-ai"
+  },
+  {
+    "company_id": "C-0232",
+    "company_name": "RowsOne",
+    "company_name_normalized": "rowsone",
+    "website": "https://rowsone.com",
+    "domain": "rowsone.com",
+    "linkedin_url": "https://www.linkedin.com/company/rowsone"
+  },
+  {
+    "company_id": "C-0233",
+    "company_name": "Ruby on Rails",
+    "company_name_normalized": "ruby on rails",
+    "website": "https://rubyonrails.org",
+    "domain": "rubyonrails.org",
+    "linkedin_url": "https://www.linkedin.com/company/ruby-on-rails-org"
+  },
+  {
+    "company_id": "C-0234",
+    "company_name": "Rule42",
+    "company_name_normalized": "rule42",
+    "website": "https://rule42.com",
+    "domain": "rule42.com",
+    "linkedin_url": "https://www.linkedin.com/company/rule42"
+  },
+  {
+    "company_id": "C-0235",
+    "company_name": "Rumi",
+    "company_name_normalized": "rumi",
+    "website": "https://rumidocs.com",
+    "domain": "rumidocs.com",
+    "linkedin_url": "https://www.linkedin.com/company/rumi-tech"
+  },
+  {
+    "company_id": "C-0236",
+    "company_name": "S5 Analytics",
+    "company_name_normalized": "s5 analytics",
+    "website": "https://s5analytics.com",
+    "domain": "s5analytics.com",
+    "linkedin_url": "https://www.linkedin.com/company/s5-analytics"
+  },
+  {
+    "company_id": "C-0237",
+    "company_name": "SaaSify Labs",
+    "company_name_normalized": "saasify labs",
+    "website": "https://saasifylabs.com",
+    "domain": "saasifylabs.com",
+    "linkedin_url": "https://www.linkedin.com/company/saasify-lab"
+  },
+  {
+    "company_id": "C-0238",
+    "company_name": "SageCor Solutions",
+    "company_name_normalized": "sagecor solutions",
+    "website": "https://sagecor.com",
+    "domain": "sagecor.com",
+    "linkedin_url": "https://www.linkedin.com/company/sagecor-solutions"
+  },
+  {
+    "company_id": "C-0239",
+    "company_name": "SageOx",
+    "company_name_normalized": "sageox",
+    "website": "https://sageox.ai",
+    "domain": "sageox.ai",
+    "linkedin_url": "https://www.linkedin.com/company/sageox"
+  },
+  {
+    "company_id": "C-0240",
+    "company_name": "Sapience AI",
+    "company_name_normalized": "sapience ai",
+    "website": "https://sapienceai.co",
+    "domain": "sapienceai.co",
+    "linkedin_url": "https://www.linkedin.com/company/sapience-ai-corp"
+  },
+  {
+    "company_id": "C-0241",
+    "company_name": "Savage Innovations",
+    "company_name_normalized": "savage innovations",
+    "website": "https://savageinnovations.com",
+    "domain": "savageinnovations.com",
+    "linkedin_url": "https://www.linkedin.com/company/savage-innovations"
+  },
+  {
+    "company_id": "C-0242",
+    "company_name": "SCI SOLUTIONS GLOBAL",
+    "company_name_normalized": "sci solutions global",
+    "website": "https://scisolutionsglobal.com",
+    "domain": "scisolutionsglobal.com",
+    "linkedin_url": "https://www.linkedin.com/company/sci-solutions-global"
+  },
+  {
+    "company_id": "C-0243",
+    "company_name": "Scope Labs",
+    "company_name_normalized": "scope labs",
+    "website": "https://scopelabs.com",
+    "domain": "scopelabs.com",
+    "linkedin_url": "https://www.linkedin.com/company/scope-labs"
+  },
+  {
+    "company_id": "C-0244",
+    "company_name": "Sea12",
+    "company_name_normalized": "sea12",
+    "website": "https://sea12.co",
+    "domain": "sea12.co",
+    "linkedin_url": "https://www.linkedin.com/company/sea12-tech"
+  },
+  {
+    "company_id": "C-0245",
+    "company_name": "SECUNETICS",
+    "company_name_normalized": "secunetics",
+    "website": "https://secunetics.com",
+    "domain": "secunetics.com",
+    "linkedin_url": "https://www.linkedin.com/company/secunetics-llc"
+  },
+  {
+    "company_id": "C-0246",
+    "company_name": "Sesheng Company",
+    "company_name_normalized": "sesheng company",
+    "website": "https://seshng.com",
+    "domain": "seshng.com",
+    "linkedin_url": "https://www.linkedin.com/company/sesheng"
+  },
+  {
+    "company_id": "C-0247",
+    "company_name": "Set of X",
+    "company_name_normalized": "set of x",
+    "website": "https://set-of-x.com",
+    "domain": "set-of-x.com",
+    "linkedin_url": "https://www.linkedin.com/company/set-of-x"
+  },
+  {
+    "company_id": "C-0248",
+    "company_name": "Shield Consulting Solutions",
+    "company_name_normalized": "shield consulting solutions",
+    "website": "https://shieldconsulting.com",
+    "domain": "shieldconsulting.com",
+    "linkedin_url": "https://www.linkedin.com/company/shield-consulting-solutions"
+  },
+  {
+    "company_id": "C-0249",
+    "company_name": "shortkit",
+    "company_name_normalized": "shortkit",
+    "website": "https://shortkit.dev",
+    "domain": "shortkit.dev",
+    "linkedin_url": "https://www.linkedin.com/company/shortkit"
+  },
+  {
+    "company_id": "C-0250",
+    "company_name": "Silicontek",
+    "company_name_normalized": "silicontek",
+    "website": "https://silicontekinc.com",
+    "domain": "silicontekinc.com",
+    "linkedin_url": "https://www.linkedin.com/company/silicontek"
+  },
+  {
+    "company_id": "C-0251",
+    "company_name": "Skylight Health",
+    "company_name_normalized": "skylight health",
+    "website": "https://skylight.health",
+    "domain": "skylight.health",
+    "linkedin_url": "https://www.linkedin.com/company/skylight-health-co"
+  },
+  {
+    "company_id": "C-0252",
+    "company_name": "SnapMagic",
+    "company_name_normalized": "snapmagic",
+    "website": "https://snapmagic.com",
+    "domain": "snapmagic.com",
+    "linkedin_url": "https://www.linkedin.com/company/snapmagic"
+  },
+  {
+    "company_id": "C-0253",
+    "company_name": "Sniffies",
+    "company_name_normalized": "sniffies",
+    "website": "https://sniffies.com",
+    "domain": "sniffies.com",
+    "linkedin_url": "https://www.linkedin.com/company/sniffies"
+  },
+  {
+    "company_id": "C-0254",
+    "company_name": "Softek International",
+    "company_name_normalized": "softek international",
+    "website": "https://softekintl.com",
+    "domain": "softekintl.com",
+    "linkedin_url": "https://www.linkedin.com/company/softek-international"
+  },
+  {
+    "company_id": "C-0255",
+    "company_name": "Solira",
+    "company_name_normalized": "solira",
+    "website": "https://getsolira.com",
+    "domain": "getsolira.com",
+    "linkedin_url": "https://www.linkedin.com/company/solira-technologies"
+  },
+  {
+    "company_id": "C-0256",
+    "company_name": "SoloPulse",
+    "company_name_normalized": "solopulse",
+    "website": "https://solopulseco.com",
+    "domain": "solopulseco.com",
+    "linkedin_url": "https://www.linkedin.com/company/solopulse-corp"
+  },
+  {
+    "company_id": "C-0257",
+    "company_name": "Sourceree",
+    "company_name_normalized": "sourceree",
+    "website": "https://sourceree.com",
+    "domain": "sourceree.com",
+    "linkedin_url": "https://www.linkedin.com/company/sourceree"
+  },
+  {
+    "company_id": "C-0258",
+    "company_name": "Sovereign",
+    "company_name_normalized": "sovereign",
+    "website": "https://sovereigntec.com",
+    "domain": "sovereigntec.com",
+    "linkedin_url": "https://www.linkedin.com/company/sovereign-technologies"
+  },
+  {
+    "company_id": "C-0259",
+    "company_name": "Spade",
+    "company_name_normalized": "spade",
+    "website": "https://spade.ag",
+    "domain": "spade.ag",
+    "linkedin_url": "https://www.linkedin.com/company/spade-ag"
+  },
+  {
+    "company_id": "C-0260",
+    "company_name": "Spider Design",
+    "company_name_normalized": "spider design",
+    "website": "https://spidr.design",
+    "domain": "spidr.design",
+    "linkedin_url": "https://www.linkedin.com/company/spidr-design"
+  },
+  {
+    "company_id": "C-0261",
+    "company_name": "Stealth Talent Solutions",
+    "company_name_normalized": "stealth talent solutions",
+    "website": "https://stealthtalentsolutions.com",
+    "domain": "stealthtalentsolutions.com",
+    "linkedin_url": "https://www.linkedin.com/company/stealth-talent-solutions"
+  },
+  {
+    "company_id": "C-0262",
+    "company_name": "Stello",
+    "company_name_normalized": "stello",
+    "website": "https://stelloagents.com",
+    "domain": "stelloagents.com",
+    "linkedin_url": "https://www.linkedin.com/company/stello-agents"
+  },
+  {
+    "company_id": "C-0263",
+    "company_name": "Storytime",
+    "company_name_normalized": "storytime",
+    "website": "https://storytime.io",
+    "domain": "storytime.io",
+    "linkedin_url": "https://www.linkedin.com/company/storytimenyc"
+  },
+  {
+    "company_id": "C-0264",
+    "company_name": "Strada",
+    "company_name_normalized": "strada",
+    "website": "https://getstrada.com",
+    "domain": "getstrada.com",
+    "linkedin_url": "https://www.linkedin.com/company/getstrada"
+  },
+  {
+    "company_id": "C-0265",
+    "company_name": "Summit TRC",
+    "company_name_normalized": "summit trc",
+    "website": "https://summittrc.com",
+    "domain": "summittrc.com",
+    "linkedin_url": "https://www.linkedin.com/company/summit-trc"
+  },
+  {
+    "company_id": "C-0266",
+    "company_name": "SYNCRUX",
+    "company_name_normalized": "syncrux",
+    "website": "https://syncrux.com",
+    "domain": "syncrux.com",
+    "linkedin_url": "https://www.linkedin.com/company/syncrux"
+  },
+  {
+    "company_id": "C-0267",
+    "company_name": "talentpluto",
+    "company_name_normalized": "talentpluto",
+    "website": "https://talentpluto.com",
+    "domain": "talentpluto.com",
+    "linkedin_url": "https://www.linkedin.com/company/talentpluto-inc"
+  },
+  {
+    "company_id": "C-0268",
+    "company_name": "TAR",
+    "company_name_normalized": "tar",
+    "website": "https://tar.com",
+    "domain": "tar.com",
+    "linkedin_url": "https://www.linkedin.com/company/tar-energy"
+  },
+  {
+    "company_id": "C-0269",
+    "company_name": "Tenet3庐",
+    "company_name_normalized": "tenet3庐",
+    "website": "https://tenet3.com",
+    "domain": "tenet3.com",
+    "linkedin_url": "https://www.linkedin.com/company/tenet-3"
+  },
+  {
+    "company_id": "C-0270",
+    "company_name": "Tereina",
+    "company_name_normalized": "tereina",
+    "website": "https://tereina.com",
+    "domain": "tereina.com",
+    "linkedin_url": "https://www.linkedin.com/company/tereina"
+  },
+  {
+    "company_id": "C-0271",
+    "company_name": "Thazen",
+    "company_name_normalized": "thazen",
+    "website": "https://thazen.com",
+    "domain": "thazen.com",
+    "linkedin_url": "https://www.linkedin.com/company/thazen"
+  },
+  {
+    "company_id": "C-0272",
+    "company_name": "The Collective Intelligence Project",
+    "company_name_normalized": "the collective intelligence project",
+    "website": "https://cip.org",
+    "domain": "cip.org",
+    "linkedin_url": "https://www.linkedin.com/company/collect-intel"
+  },
+  {
+    "company_id": "C-0273",
+    "company_name": "The Consensus",
+    "company_name_normalized": "the consensus",
+    "website": "https://theconsensus.dev",
+    "domain": "theconsensus.dev",
+    "linkedin_url": "https://www.linkedin.com/company/theconsensus"
+  },
+  {
+    "company_id": "C-0274",
+    "company_name": "Titan",
+    "company_name_normalized": "titan",
+    "website": "https://titanmsp.ai",
+    "domain": "titanmsp.ai",
+    "linkedin_url": "https://www.linkedin.com/company/titanmsp"
+  },
+  {
+    "company_id": "C-0275",
+    "company_name": "Trabus",
+    "company_name_normalized": "trabus",
+    "website": "https://trabus.com",
+    "domain": "trabus.com",
+    "linkedin_url": "https://www.linkedin.com/company/trabus-technologies"
+  },
+  {
+    "company_id": "C-0276",
+    "company_name": "Tracecat",
+    "company_name_normalized": "tracecat",
+    "website": "https://tracecat.com",
+    "domain": "tracecat.com",
+    "linkedin_url": "https://www.linkedin.com/company/tracecat-ai"
+  },
+  {
+    "company_id": "C-0277",
+    "company_name": "TradeEngage",
+    "company_name_normalized": "tradeengage",
+    "website": "https://tradeengage.com",
+    "domain": "tradeengage.com",
+    "linkedin_url": "https://www.linkedin.com/company/tradeengagereferrals"
+  },
+  {
+    "company_id": "C-0278",
+    "company_name": "Tradermath",
+    "company_name_normalized": "tradermath",
+    "website": "https://tradermath.org",
+    "domain": "tradermath.org",
+    "linkedin_url": "https://www.linkedin.com/company/tradermath"
+  },
+  {
+    "company_id": "C-0279",
+    "company_name": "TriTech Enterprise",
+    "company_name_normalized": "tritech enterprise",
+    "website": "https://tritechenterprise.com",
+    "domain": "tritechenterprise.com",
+    "linkedin_url": "https://www.linkedin.com/company/tritech-enterprise-systems-inc-"
+  },
+  {
+    "company_id": "C-0280",
+    "company_name": "TrueMile.AI",
+    "company_name_normalized": "truemile.ai",
+    "website": "https://truemile.ai",
+    "domain": "truemile.ai",
+    "linkedin_url": "https://www.linkedin.com/company/truemile"
+  },
+  {
+    "company_id": "C-0281",
+    "company_name": "Trump Media & Technology Group",
+    "company_name_normalized": "trump media & technology group",
+    "website": "https://tmtgcorp.com",
+    "domain": "tmtgcorp.com",
+    "linkedin_url": "https://www.linkedin.com/company/tmtgcorp"
+  },
+  {
+    "company_id": "C-0282",
+    "company_name": "TTE Staffing",
+    "company_name_normalized": "tte staffing",
+    "website": "https://techtalentexpress.com",
+    "domain": "techtalentexpress.com",
+    "linkedin_url": "https://www.linkedin.com/company/tte-staffing"
+  },
+  {
+    "company_id": "C-0283",
+    "company_name": "TypeSafe AI",
+    "company_name_normalized": "typesafe ai",
+    "website": "https://typesafe.ai",
+    "domain": "typesafe.ai",
+    "linkedin_url": "https://www.linkedin.com/company/typesafe-ai"
+  },
+  {
+    "company_id": "C-0284",
+    "company_name": "Unchain Data",
+    "company_name_normalized": "unchain data",
+    "website": "https://unchaindata.xyz",
+    "domain": "unchaindata.xyz",
+    "linkedin_url": "https://www.linkedin.com/company/unchaindata"
+  },
+  {
+    "company_id": "C-0285",
+    "company_name": "Unit",
+    "company_name_normalized": "unit",
+    "website": "https://unit.inc",
+    "domain": "unit.inc",
+    "linkedin_url": "https://www.linkedin.com/company/unitinc"
+  },
+  {
+    "company_id": "C-0286",
+    "company_name": "Usul",
+    "company_name_normalized": "usul",
+    "website": "https://usul.com",
+    "domain": "usul.com",
+    "linkedin_url": "https://www.linkedin.com/company/usulmafia"
+  },
+  {
+    "company_id": "C-0287",
+    "company_name": "Vast.ai",
+    "company_name_normalized": "vast.ai",
+    "website": "https://vast.ai",
+    "domain": "vast.ai",
+    "linkedin_url": "https://www.linkedin.com/company/vast-ai"
+  },
+  {
+    "company_id": "C-0288",
+    "company_name": "Verra",
+    "company_name_normalized": "verra",
+    "website": "https://verra.com",
+    "domain": "verra.com",
+    "linkedin_url": "https://www.linkedin.com/company/try-meridian"
+  },
+  {
+    "company_id": "C-0289",
+    "company_name": "VisioStack",
+    "company_name_normalized": "visiostack",
+    "website": "https://visiostack.com",
+    "domain": "visiostack.com",
+    "linkedin_url": "https://www.linkedin.com/company/visiostack"
+  },
+  {
+    "company_id": "C-0290",
+    "company_name": "VistalTech",
+    "company_name_normalized": "vistaltech",
+    "website": "https://vistaltech.com",
+    "domain": "vistaltech.com",
+    "linkedin_url": "https://www.linkedin.com/company/vistaltech-inc"
+  },
+  {
+    "company_id": "C-0291",
+    "company_name": "VYNYL",
+    "company_name_normalized": "vynyl",
+    "website": "https://vynyl.com",
+    "domain": "vynyl.com",
+    "linkedin_url": "https://www.linkedin.com/company/vynyl"
+  },
+  {
+    "company_id": "C-0292",
+    "company_name": "webhosting.today",
+    "company_name_normalized": "webhosting.today",
+    "website": "https://webhosting.today",
+    "domain": "webhosting.today",
+    "linkedin_url": "https://www.linkedin.com/company/webhostingtoday"
+  },
+  {
+    "company_id": "C-0293",
+    "company_name": "Weeghman & Briggs",
+    "company_name_normalized": "weeghman & briggs",
+    "website": "https://weeghmanandbriggs.com",
+    "domain": "weeghmanandbriggs.com",
+    "linkedin_url": "https://www.linkedin.com/company/weeghman-briggs-llc"
+  },
+  {
+    "company_id": "C-0294",
+    "company_name": "West Kite",
+    "company_name_normalized": "west kite",
+    "website": "https://westkite.com",
+    "domain": "westkite.com",
+    "linkedin_url": "https://www.linkedin.com/company/westkite"
+  },
+  {
+    "company_id": "C-0295",
+    "company_name": "White Sky",
+    "company_name_normalized": "white sky",
+    "website": "https://whiteskytechnologiesllc.com",
+    "domain": "whiteskytechnologiesllc.com",
+    "linkedin_url": "https://www.linkedin.com/company/white-sky-technologies-llc"
+  },
+  {
+    "company_id": "C-0296",
+    "company_name": "Whitespace",
+    "company_name_normalized": "whitespace",
+    "website": "https://inthewhitespace.com",
+    "domain": "inthewhitespace.com",
+    "linkedin_url": "https://www.linkedin.com/company/whitespacesolutions"
+  },
+  {
+    "company_id": "C-0297",
+    "company_name": "Wisy",
+    "company_name_normalized": "wisy",
+    "website": "https://wisy.ai",
+    "domain": "wisy.ai",
+    "linkedin_url": "https://www.linkedin.com/company/wisyai"
+  },
+  {
+    "company_id": "C-0298",
+    "company_name": "withQ",
+    "company_name_normalized": "withq",
+    "website": "https://withq.ai",
+    "domain": "withq.ai",
+    "linkedin_url": "https://www.linkedin.com/company/qconcierge"
+  },
+  {
+    "company_id": "C-0299",
+    "company_name": "Wizard",
+    "company_name_normalized": "wizard",
+    "website": "https://wizard.inc",
+    "domain": "wizard.inc",
+    "linkedin_url": "https://www.linkedin.com/company/wizardeditor"
+  },
+  {
+    "company_id": "C-0300",
+    "company_name": "ZealHire",
+    "company_name_normalized": "zealhire",
+    "website": "https://zealhire.com",
+    "domain": "zealhire.com",
+    "linkedin_url": "https://www.linkedin.com/company/zealhire"
+  },
+  {
+    "company_id": "C-0301",
+    "company_name": "Zof AI",
+    "company_name_normalized": "zof ai",
+    "website": "https://zof.ai",
+    "domain": "zof.ai",
+    "linkedin_url": "https://www.linkedin.com/company/zofai"
+  },
+  {
+    "company_id": "C-0302",
+    "company_name": "Zuplo",
+    "company_name_normalized": "zuplo",
+    "website": "https://zuplo.com",
+    "domain": "zuplo.com",
+    "linkedin_url": "https://www.linkedin.com/company/zuplo"
+  },
+  {
+    "company_id": "C-0303",
+    "company_name": "211 LA",
+    "company_name_normalized": "211 la",
+    "website": "https://211la.org",
+    "domain": "211la.org",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0304",
+    "company_name": "ABGi USA",
+    "company_name_normalized": "abgi usa",
+    "website": "https://abgi-usa.com",
+    "domain": "abgi-usa.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0305",
+    "company_name": "Activate",
+    "company_name_normalized": "activate",
+    "website": "https://activate.org",
+    "domain": "activate.org",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0306",
+    "company_name": "Adams Community Bank",
+    "company_name_normalized": "adams community bank",
+    "website": "https://adamscommunity.com",
+    "domain": "adamscommunity.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0307",
+    "company_name": "Advanced Aircrew Academy",
+    "company_name_normalized": "advanced aircrew academy",
+    "website": "https://aircrewacademy.com",
+    "domain": "aircrewacademy.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0308",
+    "company_name": "Advanced Technology Systems Company",
+    "company_name_normalized": "advanced technology systems company",
+    "website": "https://atscva.com",
+    "domain": "atscva.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0309",
+    "company_name": "Aegis AI Security",
+    "company_name_normalized": "aegis ai security",
+    "website": "https://aegisai.ai",
+    "domain": "aegisai.ai",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0310",
+    "company_name": "Bold Games",
+    "company_name_normalized": "bold games",
+    "website": "https://bold.games",
+    "domain": "bold.games",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0311",
+    "company_name": "Ag Express Electronics Inc",
+    "company_name_normalized": "ag express electronics inc",
+    "website": "https://agexpress.com",
+    "domain": "agexpress.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0312",
+    "company_name": "Boston While Black",
+    "company_name_normalized": "boston while black",
+    "website": "https://bostonwhileblack.com",
+    "domain": "bostonwhileblack.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0313",
+    "company_name": "AiPrise",
+    "company_name_normalized": "aiprise",
+    "website": "https://aiprise.com",
+    "domain": "aiprise.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0314",
+    "company_name": "Breakthrough Properties",
+    "company_name_normalized": "breakthrough properties",
+    "website": "https://btprop.com",
+    "domain": "btprop.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0315",
+    "company_name": "Alaffia Health",
+    "company_name_normalized": "alaffia health",
+    "website": "https://alaffiahealth.com",
+    "domain": "alaffiahealth.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0316",
+    "company_name": "Brellium",
+    "company_name_normalized": "brellium",
+    "website": "https://brellium.com",
+    "domain": "brellium.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0317",
+    "company_name": "Altair Data",
+    "company_name_normalized": "altair data",
+    "website": "https://altairdata.com",
+    "domain": "altairdata.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0318",
+    "company_name": "Camoin Associates",
+    "company_name_normalized": "camoin associates",
+    "website": "https://camoinassociates.com",
+    "domain": "camoinassociates.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0319",
+    "company_name": "American Dental Education Association (ADEA)",
+    "company_name_normalized": "american dental education association (adea)",
+    "website": "",
+    "domain": "",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0320",
+    "company_name": "Capital Group",
+    "company_name_normalized": "capital group",
+    "website": "https://capitalgroup.com",
+    "domain": "capitalgroup.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0321",
+    "company_name": "Anchor",
+    "company_name_normalized": "anchor",
+    "website": "https://sayanchor.com",
+    "domain": "sayanchor.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0322",
+    "company_name": "Annie International, Inc.",
+    "company_name_normalized": "annie international, inc.",
+    "website": "https://annieinc.com",
+    "domain": "annieinc.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0323",
+    "company_name": "CareMessage",
+    "company_name_normalized": "caremessage",
+    "website": "https://caremessage.org",
+    "domain": "caremessage.org",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0324",
+    "company_name": "Apnimed",
+    "company_name_normalized": "apnimed",
+    "website": "https://apnimed.com",
+    "domain": "apnimed.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0325",
+    "company_name": "Carnahan, Proctor and Cross, Inc.",
+    "company_name_normalized": "carnahan, proctor and cross, inc.",
+    "website": "https://carnahan-proctor.com",
+    "domain": "carnahan-proctor.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0326",
+    "company_name": "Cass Family Clinic",
+    "company_name_normalized": "cass family clinic",
+    "website": "",
+    "domain": "",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0327",
+    "company_name": "Cathedral Arts Project",
+    "company_name_normalized": "cathedral arts project",
+    "website": "https://capkids.org",
+    "domain": "capkids.org",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0328",
+    "company_name": "Arbor Wood Co.",
+    "company_name_normalized": "arbor wood co.",
+    "website": "https://arborwoodco.com",
+    "domain": "arborwoodco.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0329",
+    "company_name": "CDP Community",
+    "company_name_normalized": "cdp community",
+    "website": "https://cdpcommunity.org",
+    "domain": "cdpcommunity.org",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0330",
+    "company_name": "Archaius Inc.",
+    "company_name_normalized": "archaius inc.",
+    "website": "https://archaius.net",
+    "domain": "archaius.net",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0331",
+    "company_name": "Chicory",
+    "company_name_normalized": "chicory",
+    "website": "https://chicory.co",
+    "domain": "chicory.co",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0332",
+    "company_name": "Arnoff Moving & Storage",
+    "company_name_normalized": "arnoff moving & storage",
+    "website": "https://arnoff.com",
+    "domain": "arnoff.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0333",
+    "company_name": "Civ Robotics",
+    "company_name_normalized": "civ robotics",
+    "website": "https://civrobotics.com",
+    "domain": "civrobotics.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0334",
+    "company_name": "Arul Health",
+    "company_name_normalized": "arul health",
+    "website": "https://arulhealth.com",
+    "domain": "arulhealth.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0335",
+    "company_name": "Augment",
+    "company_name_normalized": "augment",
+    "website": "https://augment.market",
+    "domain": "augment.market",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0336",
+    "company_name": "Clarium",
+    "company_name_normalized": "clarium",
+    "website": "https://clariumhealth.com",
+    "domain": "clariumhealth.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0337",
+    "company_name": "Avenir Bold",
+    "company_name_normalized": "avenir bold",
+    "website": "https://aboldagency.com",
+    "domain": "aboldagency.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0338",
+    "company_name": "CMC Hotels",
+    "company_name_normalized": "cmc hotels",
+    "website": "https://cmchotels.com",
+    "domain": "cmchotels.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0339",
+    "company_name": "Avicena Tech",
+    "company_name_normalized": "avicena tech",
+    "website": "https://avicena.tech",
+    "domain": "avicena.tech",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0340",
+    "company_name": "COE Distributing",
+    "company_name_normalized": "coe distributing",
+    "website": "https://coedistributing.com",
+    "domain": "coedistributing.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0341",
+    "company_name": "Barings",
+    "company_name_normalized": "barings",
+    "website": "https://barings.com",
+    "domain": "barings.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0342",
+    "company_name": "Come Near",
+    "company_name_normalized": "come near",
+    "website": "https://comenear.org",
+    "domain": "comenear.org",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0343",
+    "company_name": "Community State Bank",
+    "company_name_normalized": "community state bank",
+    "website": "https://communitystate.bank",
+    "domain": "communitystate.bank",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0344",
+    "company_name": "Benchmark Analytics",
+    "company_name_normalized": "benchmark analytics",
+    "website": "https://benchmarkanalytics.com",
+    "domain": "benchmarkanalytics.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0345",
+    "company_name": "Berkley Entertainment (a Berkley Company)",
+    "company_name_normalized": "berkley entertainment (a berkley company)",
+    "website": "https://berkleyentertainment.com",
+    "domain": "berkleyentertainment.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0346",
+    "company_name": "Berlin Heart Inc.",
+    "company_name_normalized": "berlin heart inc.",
+    "website": "https://berlinheart.com",
+    "domain": "berlinheart.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0347",
+    "company_name": "Compass Water Solutions. inc.",
+    "company_name_normalized": "compass water solutions. inc.",
+    "website": "https://compasswater.com",
+    "domain": "compasswater.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0348",
+    "company_name": "Bob Loquercio Auto Group",
+    "company_name_normalized": "bob loquercio auto group",
+    "website": "https://blautogroup.com",
+    "domain": "blautogroup.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0349",
+    "company_name": "Concrete Transition Capital",
+    "company_name_normalized": "concrete transition capital",
+    "website": "https://concretetransition.com",
+    "domain": "concretetransition.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0350",
+    "company_name": "Consolidated Cooperative",
+    "company_name_normalized": "consolidated cooperative",
+    "website": "https://consolidated.coop",
+    "domain": "consolidated.coop",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0351",
+    "company_name": "Craighill",
+    "company_name_normalized": "craighill",
+    "website": "https://craighill.co",
+    "domain": "craighill.co",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0352",
+    "company_name": "CreativeMornings",
+    "company_name_normalized": "creativemornings",
+    "website": "https://creativemornings.com",
+    "domain": "creativemornings.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0353",
+    "company_name": "Cumberland",
+    "company_name_normalized": "cumberland",
+    "website": "https://cumberland.io",
+    "domain": "cumberland.io",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0354",
+    "company_name": "Daesang America Inc",
+    "company_name_normalized": "daesang america inc",
+    "website": "https://ofoodusa.com",
+    "domain": "ofoodusa.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0355",
+    "company_name": "DataDotOrg",
+    "company_name_normalized": "datadotorg",
+    "website": "https://data.org",
+    "domain": "data.org",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0356",
+    "company_name": "Decima International",
+    "company_name_normalized": "decima international",
+    "website": "https://decimaintl.com",
+    "domain": "decimaintl.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0357",
+    "company_name": "Glass Roots Construction, LLC",
+    "company_name_normalized": "glass roots construction, llc",
+    "website": "https://glassrootsconstruction.com",
+    "domain": "glassrootsconstruction.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0358",
+    "company_name": "Del Mar Vacations",
+    "company_name_normalized": "del mar vacations",
+    "website": "https://thisisdelmar.com",
+    "domain": "thisisdelmar.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0359",
+    "company_name": "Gorilla Commerce",
+    "company_name_normalized": "gorilla commerce",
+    "website": "https://gorillacommerce.co",
+    "domain": "gorillacommerce.co",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0360",
+    "company_name": "Delos Data",
+    "company_name_normalized": "delos data",
+    "website": "https://delosdata.com",
+    "domain": "delosdata.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0361",
+    "company_name": "Developlus Inc",
+    "company_name_normalized": "developlus inc",
+    "website": "https://developlus.com",
+    "domain": "developlus.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0362",
+    "company_name": "Granite Solutions Groupe, Inc.",
+    "company_name_normalized": "granite solutions groupe, inc.",
+    "website": "https://granitesolutionsgroupe.com",
+    "domain": "granitesolutionsgroupe.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0363",
+    "company_name": "Dodo Payments",
+    "company_name_normalized": "dodo payments",
+    "website": "https://dodopayments.com",
+    "domain": "dodopayments.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0364",
+    "company_name": "Gravitate",
+    "company_name_normalized": "gravitate",
+    "website": "https://gravitate.energy",
+    "domain": "gravitate.energy",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0365",
+    "company_name": "Doodle Labs",
+    "company_name_normalized": "doodle labs",
+    "website": "https://doodlelabs.com",
+    "domain": "doodlelabs.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0366",
+    "company_name": "Greater Green Bay Chamber",
+    "company_name_normalized": "greater green bay chamber",
+    "website": "https://greatergbc.org",
+    "domain": "greatergbc.org",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0367",
+    "company_name": "Grid Aero",
+    "company_name_normalized": "grid aero",
+    "website": "https://grid.aero",
+    "domain": "grid.aero",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0368",
+    "company_name": "Dynamic Creatures",
+    "company_name_normalized": "dynamic creatures",
+    "website": "https://dynamiccreatures.com",
+    "domain": "dynamiccreatures.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0369",
+    "company_name": "Grupo SaveFamily",
+    "company_name_normalized": "grupo savefamily",
+    "website": "https://savefamilygps.com",
+    "domain": "savefamilygps.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0370",
+    "company_name": "Echo",
+    "company_name_normalized": "echo",
+    "website": "https://echo.ai",
+    "domain": "echo.ai",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0371",
+    "company_name": "GS Foods Group",
+    "company_name_normalized": "gs foods group",
+    "website": "https://gsfoodsgroup.com",
+    "domain": "gsfoodsgroup.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0372",
+    "company_name": "Gyde",
+    "company_name_normalized": "gyde",
+    "website": "https://gydehealth.ai",
+    "domain": "gydehealth.ai",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0373",
+    "company_name": "Elio",
+    "company_name_normalized": "elio",
+    "website": "https://eliolabs.com",
+    "domain": "eliolabs.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0374",
+    "company_name": "Engineered Corrosion Solutions, LLC",
+    "company_name_normalized": "engineered corrosion solutions, llc",
+    "website": "https://ecscorrosion.com",
+    "domain": "ecscorrosion.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0375",
+    "company_name": "HealthLeap AI",
+    "company_name_normalized": "healthleap ai",
+    "website": "https://healthleap.ai",
+    "domain": "healthleap.ai",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0376",
+    "company_name": "Heritage Vet Partners",
+    "company_name_normalized": "heritage vet partners",
+    "website": "https://heritagevetpartners.com",
+    "domain": "heritagevetpartners.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0377",
+    "company_name": "Ernesta Inc.",
+    "company_name_normalized": "ernesta inc.",
+    "website": "https://ernesta.com",
+    "domain": "ernesta.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0378",
+    "company_name": "Higlobe",
+    "company_name_normalized": "higlobe",
+    "website": "https://higlobe.com",
+    "domain": "higlobe.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0379",
+    "company_name": "Holo AI",
+    "company_name_normalized": "holo ai",
+    "website": "https://tryholo.ai",
+    "domain": "tryholo.ai",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0380",
+    "company_name": "Homebase",
+    "company_name_normalized": "homebase",
+    "website": "https://homebaseccc.org",
+    "domain": "homebaseccc.org",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0381",
+    "company_name": "Every Mother's Advocate",
+    "company_name_normalized": "every mother's advocate",
+    "website": "https://everymothersadvocate.org",
+    "domain": "everymothersadvocate.org",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0382",
+    "company_name": "HYH America",
+    "company_name_normalized": "hyh america",
+    "website": "https://hyh-america.com",
+    "domain": "hyh-america.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0383",
+    "company_name": "Icon Health",
+    "company_name_normalized": "icon health",
+    "website": "https://iconhealthco.com",
+    "domain": "iconhealthco.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0384",
+    "company_name": "Exaktera",
+    "company_name_normalized": "exaktera",
+    "website": "https://exaktera.com",
+    "domain": "exaktera.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0385",
+    "company_name": "Innovation First International, Inc.",
+    "company_name_normalized": "innovation first international, inc.",
+    "website": "https://innovationfirst.com",
+    "domain": "innovationfirst.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0386",
+    "company_name": "FHAS, LLC",
+    "company_name_normalized": "fhas, llc",
+    "website": "https://fhas.com",
+    "domain": "fhas.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0387",
+    "company_name": "Instructional Empowerment",
+    "company_name_normalized": "instructional empowerment",
+    "website": "https://instructionalempowerment.com",
+    "domain": "instructionalempowerment.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0388",
+    "company_name": "InsurePay",
+    "company_name_normalized": "insurepay",
+    "website": "https://insurepay.com",
+    "domain": "insurepay.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0389",
+    "company_name": "Fishing Planet",
+    "company_name_normalized": "fishing planet",
+    "website": "https://fishingplanet.com",
+    "domain": "fishingplanet.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0390",
+    "company_name": "Fizz",
+    "company_name_normalized": "fizz",
+    "website": "https://fizz.social",
+    "domain": "fizz.social",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0391",
+    "company_name": "Integer Technologies",
+    "company_name_normalized": "integer technologies",
+    "website": "https://integer-tech.com",
+    "domain": "integer-tech.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0392",
+    "company_name": "Freedom Real Estate & Capital, LLC",
+    "company_name_normalized": "freedom real estate & capital, llc",
+    "website": "https://freedomrealestate.biz",
+    "domain": "freedomrealestate.biz",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0393",
+    "company_name": "Gather Health",
+    "company_name_normalized": "gather health",
+    "website": "https://gatherhealth.com",
+    "domain": "gatherhealth.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0394",
+    "company_name": "Intempus Realty",
+    "company_name_normalized": "intempus realty",
+    "website": "https://intempusrealty.com",
+    "domain": "intempusrealty.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0395",
+    "company_name": "Gembah",
+    "company_name_normalized": "gembah",
+    "website": "https://gembah.com",
+    "domain": "gembah.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0396",
+    "company_name": "Intramotev",
+    "company_name_normalized": "intramotev",
+    "website": "https://intramotev.com",
+    "domain": "intramotev.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0397",
+    "company_name": "Invesp",
+    "company_name_normalized": "invesp",
+    "website": "https://invespcro.com",
+    "domain": "invespcro.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0398",
+    "company_name": "IronRidge - An Enstall Company",
+    "company_name_normalized": "ironridge - an enstall company",
+    "website": "https://ironridge.com",
+    "domain": "ironridge.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0399",
+    "company_name": "JANSON",
+    "company_name_normalized": "janson",
+    "website": "https://jansoncom.com",
+    "domain": "jansoncom.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0400",
+    "company_name": "Johnston & Associates",
+    "company_name_normalized": "johnston & associates",
+    "website": "https://johnstonandassoc.com",
+    "domain": "johnstonandassoc.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0401",
+    "company_name": "Kai",
+    "company_name_normalized": "kai",
+    "website": "https://kai.security",
+    "domain": "kai.security",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0402",
+    "company_name": "Karoo Health",
+    "company_name_normalized": "karoo health",
+    "website": "https://karoohealth.com",
+    "domain": "karoohealth.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0403",
+    "company_name": "http://MATCHA.COM",
+    "company_name_normalized": "http://matcha.com",
+    "website": "https://matcha.com",
+    "domain": "matcha.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0404",
+    "company_name": "KCW Engineering Technologies",
+    "company_name_normalized": "kcw engineering technologies",
+    "website": "https://kcw-et.com",
+    "domain": "kcw-et.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0405",
+    "company_name": "Maybell Quantum",
+    "company_name_normalized": "maybell quantum",
+    "website": "https://maybellquantum.com",
+    "domain": "maybellquantum.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0406",
+    "company_name": "Molg",
+    "company_name_normalized": "molg",
+    "website": "https://molg.ai",
+    "domain": "molg.ai",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0407",
+    "company_name": "KELTEC Industrial Filtration",
+    "company_name_normalized": "keltec industrial filtration",
+    "website": "https://keltecinc.com",
+    "domain": "keltecinc.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0408",
+    "company_name": "King Engine Bearings",
+    "company_name_normalized": "king engine bearings",
+    "website": "https://kingbearings.com",
+    "domain": "kingbearings.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0409",
+    "company_name": "MotivAction (now Augeo)",
+    "company_name_normalized": "motivaction (now augeo)",
+    "website": "",
+    "domain": "",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0410",
+    "company_name": "MyOme",
+    "company_name_normalized": "myome",
+    "website": "https://myome.com",
+    "domain": "myome.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0411",
+    "company_name": "Knightscope",
+    "company_name_normalized": "knightscope",
+    "website": "https://knightscope.com",
+    "domain": "knightscope.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0412",
+    "company_name": "NAAIA - National African American Insurance Association",
+    "company_name_normalized": "naaia - national african american insurance association",
+    "website": "https://naaia.org",
+    "domain": "naaia.org",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0413",
+    "company_name": "KSA Integration",
+    "company_name_normalized": "ksa integration",
+    "website": "https://ksaintegration.com",
+    "domain": "ksaintegration.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0414",
+    "company_name": "Nebraska Pharmacists Association",
+    "company_name_normalized": "nebraska pharmacists association",
+    "website": "https://npharm.org",
+    "domain": "npharm.org",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0415",
+    "company_name": "Laser Photonics Corporation",
+    "company_name_normalized": "laser photonics corporation",
+    "website": "https://laserphotonics.com",
+    "domain": "laserphotonics.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0416",
+    "company_name": "Ned Davis Research",
+    "company_name_normalized": "ned davis research",
+    "website": "https://ndr.com",
+    "domain": "ndr.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0417",
+    "company_name": "LatchBio",
+    "company_name_normalized": "latchbio",
+    "website": "https://latch.bio",
+    "domain": "latch.bio",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0418",
+    "company_name": "Net Impact",
+    "company_name_normalized": "net impact",
+    "website": "https://netimpact.org",
+    "domain": "netimpact.org",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0419",
+    "company_name": "Laurits R. Christensen Associates, Inc.",
+    "company_name_normalized": "laurits r. christensen associates, inc.",
+    "website": "https://lrca.com",
+    "domain": "lrca.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0420",
+    "company_name": "New Meridian",
+    "company_name_normalized": "new meridian",
+    "website": "https://newmeridiancorp.org",
+    "domain": "newmeridiancorp.org",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0421",
+    "company_name": "Laya",
+    "company_name_normalized": "laya",
+    "website": "https://withlaya.com",
+    "domain": "withlaya.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0422",
+    "company_name": "Novee Security",
+    "company_name_normalized": "novee security",
+    "website": "https://novee.security",
+    "domain": "novee.security",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0423",
+    "company_name": "LEM Products",
+    "company_name_normalized": "lem products",
+    "website": "https://lemproducts.com",
+    "domain": "lemproducts.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0424",
+    "company_name": "Novig",
+    "company_name_normalized": "novig",
+    "website": "https://novig.com",
+    "domain": "novig.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0425",
+    "company_name": "Lema AI",
+    "company_name_normalized": "lema ai",
+    "website": "https://lema.ai",
+    "domain": "lema.ai",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0426",
+    "company_name": "NOX METALS",
+    "company_name_normalized": "nox metals",
+    "website": "https://noxmetals.co",
+    "domain": "noxmetals.co",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0427",
+    "company_name": "LendKoi",
+    "company_name_normalized": "lendkoi",
+    "website": "https://lendkoi.com",
+    "domain": "lendkoi.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0428",
+    "company_name": "Lewer Companies",
+    "company_name_normalized": "lewer companies",
+    "website": "https://lewer.com",
+    "domain": "lewer.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0429",
+    "company_name": "Oak Essentials",
+    "company_name_normalized": "oak essentials",
+    "website": "https://oakessentials.com",
+    "domain": "oakessentials.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0430",
+    "company_name": "Obie",
+    "company_name_normalized": "obie",
+    "website": "https://obieinsurance.com",
+    "domain": "obieinsurance.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0431",
+    "company_name": "Leyla®",
+    "company_name_normalized": "leyla®",
+    "website": "https://joinleyla.com",
+    "domain": "joinleyla.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0432",
+    "company_name": "LifeView Group",
+    "company_name_normalized": "lifeview group",
+    "website": "https://lifeviewgroup.org",
+    "domain": "lifeviewgroup.org",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0433",
+    "company_name": "Ohio Valley Electrical Services, Inc.",
+    "company_name_normalized": "ohio valley electrical services, inc.",
+    "website": "https://ohiovalleyelectric.com",
+    "domain": "ohiovalleyelectric.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0434",
+    "company_name": "Linea Energy",
+    "company_name_normalized": "linea energy",
+    "website": "https://lineaenergy.com",
+    "domain": "lineaenergy.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0435",
+    "company_name": "OhioX",
+    "company_name_normalized": "ohiox",
+    "website": "https://ohiox.org",
+    "domain": "ohiox.org",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0436",
+    "company_name": "LoanBud",
+    "company_name_normalized": "loanbud",
+    "website": "https://loanbud.com",
+    "domain": "loanbud.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0437",
+    "company_name": "Omniscius LLC",
+    "company_name_normalized": "omniscius llc",
+    "website": "https://omnisciusconsulting.com",
+    "domain": "omnisciusconsulting.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0438",
+    "company_name": "Los Angeles Regional Reentry Partnership",
+    "company_name_normalized": "los angeles regional reentry partnership",
+    "website": "https://lareentry.org",
+    "domain": "lareentry.org",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0439",
+    "company_name": "OneChronos",
+    "company_name_normalized": "onechronos",
+    "website": "https://onechronos.com",
+    "domain": "onechronos.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0440",
+    "company_name": "Management Solutions",
+    "company_name_normalized": "management solutions",
+    "website": "https://managementsolutionsllc.com",
+    "domain": "managementsolutionsllc.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0441",
+    "company_name": "Mantel",
+    "company_name_normalized": "mantel",
+    "website": "https://mantelcapture.com",
+    "domain": "mantelcapture.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0442",
+    "company_name": "MARICI Solutions Inc",
+    "company_name_normalized": "marici solutions inc",
+    "website": "",
+    "domain": "",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0443",
+    "company_name": "OneImaging",
+    "company_name_normalized": "oneimaging",
+    "website": "https://oneimaging.com",
+    "domain": "oneimaging.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0444",
+    "company_name": "OpenSciEd",
+    "company_name_normalized": "openscied",
+    "website": "https://openscied.org",
+    "domain": "openscied.org",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0445",
+    "company_name": "OptionMetrics",
+    "company_name_normalized": "optionmetrics",
+    "website": "https://optionmetrics.com",
+    "domain": "optionmetrics.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0446",
+    "company_name": "Outpost Bio",
+    "company_name_normalized": "outpost bio",
+    "website": "https://outpost.bio",
+    "domain": "outpost.bio",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0447",
+    "company_name": "PaneraTech, Inc.",
+    "company_name_normalized": "paneratech, inc.",
+    "website": "https://paneratech.com",
+    "domain": "paneratech.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0448",
+    "company_name": "Panome Bio",
+    "company_name_normalized": "panome bio",
+    "website": "https://panomebio.com",
+    "domain": "panomebio.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0449",
+    "company_name": "Parallel",
+    "company_name_normalized": "parallel",
+    "website": "https://moveparallel.com",
+    "domain": "moveparallel.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0450",
+    "company_name": "ROXBOX Containers",
+    "company_name_normalized": "roxbox containers",
+    "website": "https://roxboxcontainers.com",
+    "domain": "roxboxcontainers.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0451",
+    "company_name": "Pawlicy Advisor | America's #1 Pet Insurance Marketplace",
+    "company_name_normalized": "pawlicy advisor | america's #1 pet insurance marketplace",
+    "website": "https://pawlicy.com",
+    "domain": "pawlicy.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0452",
+    "company_name": "S.C. SWIDERSKI",
+    "company_name_normalized": "s.c. swiderski",
+    "website": "https://scswiderski.com",
+    "domain": "scswiderski.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0453",
+    "company_name": "Paymonade",
+    "company_name_normalized": "paymonade",
+    "website": "https://paymonade.tech",
+    "domain": "paymonade.tech",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0454",
+    "company_name": "Sancorp Consulting, LLC",
+    "company_name_normalized": "sancorp consulting, llc",
+    "website": "https://sancorpconsulting.com",
+    "domain": "sancorpconsulting.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0455",
+    "company_name": "PayRecs",
+    "company_name_normalized": "payrecs",
+    "website": "https://getpayrecs.com",
+    "domain": "getpayrecs.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0456",
+    "company_name": "Satsuma Pharmaceuticals, Inc.",
+    "company_name_normalized": "satsuma pharmaceuticals, inc.",
+    "website": "https://satsumarx.com",
+    "domain": "satsumarx.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0457",
+    "company_name": "PCR Consulting LLC",
+    "company_name_normalized": "pcr consulting llc",
+    "website": "https://pcrconsultingservice.com",
+    "domain": "pcrconsultingservice.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0458",
+    "company_name": "Sciometrix",
+    "company_name_normalized": "sciometrix",
+    "website": "https://sciometrix.com",
+    "domain": "sciometrix.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0459",
+    "company_name": "PeopleJoy",
+    "company_name_normalized": "peoplejoy",
+    "website": "https://peoplejoy.com",
+    "domain": "peoplejoy.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0460",
+    "company_name": "Select",
+    "company_name_normalized": "select",
+    "website": "https://selectdesign.com",
+    "domain": "selectdesign.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0461",
+    "company_name": "Persimmon Technologies Corporation",
+    "company_name_normalized": "persimmon technologies corporation",
+    "website": "https://persimmontech.com",
+    "domain": "persimmontech.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0462",
+    "company_name": "Sensible Biotechnologies",
+    "company_name_normalized": "sensible biotechnologies",
+    "website": "https://sensible.bio",
+    "domain": "sensible.bio",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0463",
+    "company_name": "Sequencing",
+    "company_name_normalized": "sequencing",
+    "website": "https://sequencing.com",
+    "domain": "sequencing.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0464",
+    "company_name": "Persimmons, Inc.",
+    "company_name_normalized": "persimmons, inc.",
+    "website": "https://persimmons.ai",
+    "domain": "persimmons.ai",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0465",
+    "company_name": "Seventh Wave Refreshments",
+    "company_name_normalized": "seventh wave refreshments",
+    "website": "https://seventhwaverefreshments.com",
+    "domain": "seventhwaverefreshments.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0466",
+    "company_name": "Piaggio Fast Forward",
+    "company_name_normalized": "piaggio fast forward",
+    "website": "https://piaggiofastforward.com",
+    "domain": "piaggiofastforward.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0467",
+    "company_name": "ShipIn Systems",
+    "company_name_normalized": "shipin systems",
+    "website": "https://shipin.ai",
+    "domain": "shipin.ai",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0468",
+    "company_name": "Silicium Laboratories",
+    "company_name_normalized": "silicium laboratories",
+    "website": "https://siliciumlaboratories.com",
+    "domain": "siliciumlaboratories.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0469",
+    "company_name": "Pique",
+    "company_name_normalized": "pique",
+    "website": "https://piquelife.com",
+    "domain": "piquelife.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0470",
+    "company_name": "SIREAS",
+    "company_name_normalized": "sireas",
+    "website": "https://sireas.com",
+    "domain": "sireas.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0471",
+    "company_name": "Pivotal",
+    "company_name_normalized": "pivotal",
+    "website": "https://pivotal.aero",
+    "domain": "pivotal.aero",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0472",
+    "company_name": "Smartly",
+    "company_name_normalized": "smartly",
+    "website": "https://trysmartly.com",
+    "domain": "trysmartly.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0473",
+    "company_name": "Plasmidsaurus",
+    "company_name_normalized": "plasmidsaurus",
+    "website": "https://plasmidsaurus.com",
+    "domain": "plasmidsaurus.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0474",
+    "company_name": "Space Systems Integration LLC",
+    "company_name_normalized": "space systems integration llc",
+    "website": "https://ssi.space",
+    "domain": "ssi.space",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0475",
+    "company_name": "Spade",
+    "company_name_normalized": "spade",
+    "website": "https://spade.com",
+    "domain": "spade.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0476",
+    "company_name": "Populus Health Technologies",
+    "company_name_normalized": "populus health technologies",
+    "website": "https://populushealthtech.com",
+    "domain": "populushealthtech.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0477",
+    "company_name": "Sunday",
+    "company_name_normalized": "sunday",
+    "website": "https://sunday.ai",
+    "domain": "sunday.ai",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0478",
+    "company_name": "Post Acute Analytics",
+    "company_name_normalized": "post acute analytics",
+    "website": "https://paanalytics.com",
+    "domain": "paanalytics.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0479",
+    "company_name": "Supersede",
+    "company_name_normalized": "supersede",
+    "website": "https://supersede.build",
+    "domain": "supersede.build",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0480",
+    "company_name": "Surf AI",
+    "company_name_normalized": "surf ai",
+    "website": "https://surf.ai",
+    "domain": "surf.ai",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0481",
+    "company_name": "PRIER Products, Inc.",
+    "company_name_normalized": "prier products, inc.",
+    "website": "https://prier.com",
+    "domain": "prier.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0482",
+    "company_name": "Synply",
+    "company_name_normalized": "synply",
+    "website": "https://synply.io",
+    "domain": "synply.io",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0483",
+    "company_name": "Prizeout",
+    "company_name_normalized": "prizeout",
+    "website": "https://prizeout.com",
+    "domain": "prizeout.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0484",
+    "company_name": "Taara",
+    "company_name_normalized": "taara",
+    "website": "https://taaraconnect.com",
+    "domain": "taaraconnect.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0485",
+    "company_name": "Quadric",
+    "company_name_normalized": "quadric",
+    "website": "https://quadric.ai",
+    "domain": "quadric.ai",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0486",
+    "company_name": "Taxo (YC S24)",
+    "company_name_normalized": "taxo (yc s24)",
+    "website": "https://taxo.ai",
+    "domain": "taxo.ai",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0487",
+    "company_name": "Queue",
+    "company_name_normalized": "queue",
+    "website": "https://queue.inc",
+    "domain": "queue.inc",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0488",
+    "company_name": "Tennessee Valley Public Power Association, Inc.",
+    "company_name_normalized": "tennessee valley public power association, inc.",
+    "website": "https://tvppa.com",
+    "domain": "tvppa.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0489",
+    "company_name": "Range",
+    "company_name_normalized": "range",
+    "website": "https://rangegroup.com",
+    "domain": "rangegroup.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0490",
+    "company_name": "Terrestrial Energy",
+    "company_name_normalized": "terrestrial energy",
+    "website": "https://terrestrialenergy.com",
+    "domain": "terrestrialenergy.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0491",
+    "company_name": "The Authentic Asian",
+    "company_name_normalized": "the authentic asian",
+    "website": "https://theauthenticasian.com",
+    "domain": "theauthenticasian.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0492",
+    "company_name": "Rezilient Health",
+    "company_name_normalized": "rezilient health",
+    "website": "https://rezilienthealth.com",
+    "domain": "rezilienthealth.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0493",
+    "company_name": "The Champion GSE",
+    "company_name_normalized": "the champion gse",
+    "website": "https://champion-gse.com",
+    "domain": "champion-gse.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0494",
+    "company_name": "TickerTrends",
+    "company_name_normalized": "tickertrends",
+    "website": "https://tickertrends.io",
+    "domain": "tickertrends.io",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0495",
+    "company_name": "Xpanner",
+    "company_name_normalized": "xpanner",
+    "website": "https://xpanner.com",
+    "domain": "xpanner.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0496",
+    "company_name": "UBA America",
+    "company_name_normalized": "uba america",
+    "website": "https://ubaamerica.com",
+    "domain": "ubaamerica.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0497",
+    "company_name": "WINSYSTEMS, INC.",
+    "company_name_normalized": "winsystems, inc.",
+    "website": "https://winsystems.com",
+    "domain": "winsystems.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0498",
+    "company_name": "WE United",
+    "company_name_normalized": "we united",
+    "website": "https://weunited.tech",
+    "domain": "weunited.tech",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0499",
+    "company_name": "WriteWise",
+    "company_name_normalized": "writewise",
+    "website": "https://writewise.com",
+    "domain": "writewise.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0500",
+    "company_name": "Westfield Outdoor, Inc.",
+    "company_name_normalized": "westfield outdoor, inc.",
+    "website": "https://westfieldoutdoors.com",
+    "domain": "westfieldoutdoors.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0501",
+    "company_name": "The LANGE Companies",
+    "company_name_normalized": "the lange companies",
+    "website": "https://thelangecompanies.com",
+    "domain": "thelangecompanies.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0502",
+    "company_name": "Tilda Research",
+    "company_name_normalized": "tilda research",
+    "website": "https://tilda.bio",
+    "domain": "tilda.bio",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0503",
+    "company_name": "Tiger BioSciences",
+    "company_name_normalized": "tiger biosciences",
+    "website": "https://tigerbiosciences.com",
+    "domain": "tigerbiosciences.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0504",
+    "company_name": "Triquetra",
+    "company_name_normalized": "triquetra",
+    "website": "https://triquetrahealth.com",
+    "domain": "triquetrahealth.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0505",
+    "company_name": "UBSI",
+    "company_name_normalized": "ubsi",
+    "website": "https://ubsi-inc.com",
+    "domain": "ubsi-inc.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0506",
+    "company_name": "The ROSTR Group",
+    "company_name_normalized": "the rostr group",
+    "website": "",
+    "domain": "",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0507",
+    "company_name": "Tombot",
+    "company_name_normalized": "tombot",
+    "website": "https://tombot.com",
+    "domain": "tombot.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0508",
+    "company_name": "Yakima Health District",
+    "company_name_normalized": "yakima health district",
+    "website": "https://yakimahealthdistrict.org",
+    "domain": "yakimahealthdistrict.org",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0509",
+    "company_name": "Verterra Energy",
+    "company_name_normalized": "verterra energy",
+    "website": "https://verterraenergy.com",
+    "domain": "verterraenergy.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0510",
+    "company_name": "Williams AV",
+    "company_name_normalized": "williams av",
+    "website": "https://williamsav.com",
+    "domain": "williamsav.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0511",
+    "company_name": "Zicasso",
+    "company_name_normalized": "zicasso",
+    "website": "https://zicasso.com",
+    "domain": "zicasso.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0512",
+    "company_name": "X-PHY Inc",
+    "company_name_normalized": "x-phy inc",
+    "website": "https://x-phy.com",
+    "domain": "x-phy.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0513",
+    "company_name": "The Technology Council of Central Pennsylvania",
+    "company_name_normalized": "the technology council of central pennsylvania",
+    "website": "https://tccp.org",
+    "domain": "tccp.org",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0514",
+    "company_name": "Topsail",
+    "company_name_normalized": "topsail",
+    "website": "https://topsail.partners",
+    "domain": "topsail.partners",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0515",
+    "company_name": "The National Board of Surgical Technology and Surgical Assisting",
+    "company_name_normalized": "the national board of surgical technology and surgical assisting",
+    "website": "https://nbstsa.org",
+    "domain": "nbstsa.org",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0516",
+    "company_name": "TruGrid",
+    "company_name_normalized": "trugrid",
+    "website": "https://trugridpower.com",
+    "domain": "trugridpower.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0517",
+    "company_name": "TOSSWARE",
+    "company_name_normalized": "tossware",
+    "website": "https://tossware.com",
+    "domain": "tossware.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0518",
+    "company_name": "Tiposi",
+    "company_name_normalized": "tiposi",
+    "website": "https://tiposi.com",
+    "domain": "tiposi.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0519",
+    "company_name": "Worth AI",
+    "company_name_normalized": "worth ai",
+    "website": "https://worthai.com",
+    "domain": "worthai.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0520",
+    "company_name": "Twenty",
+    "company_name_normalized": "twenty",
+    "website": "https://twenty.io",
+    "domain": "twenty.io",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0521",
+    "company_name": "UMG/DEL MEDICAL",
+    "company_name_normalized": "umg/del medical",
+    "website": "https://delmedical.com",
+    "domain": "delmedical.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0522",
+    "company_name": "The Fesco Group",
+    "company_name_normalized": "the fesco group",
+    "website": "https://thefescogroup.com",
+    "domain": "thefescogroup.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0523",
+    "company_name": "Velvet Caviar",
+    "company_name_normalized": "velvet caviar",
+    "website": "https://velvetcaviar.com",
+    "domain": "velvetcaviar.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0524",
+    "company_name": "Trellis Group",
+    "company_name_normalized": "trellis group",
+    "website": "https://trellis.net",
+    "domain": "trellis.net",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0525",
+    "company_name": "Washington State Hospital Association",
+    "company_name_normalized": "washington state hospital association",
+    "website": "https://wsha.org",
+    "domain": "wsha.org",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0526",
+    "company_name": "Wuffes",
+    "company_name_normalized": "wuffes",
+    "website": "https://wuffes.com",
+    "domain": "wuffes.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0527",
+    "company_name": "VelaFi",
+    "company_name_normalized": "velafi",
+    "website": "https://velafi.com",
+    "domain": "velafi.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0528",
+    "company_name": "Valletta Industries",
+    "company_name_normalized": "valletta industries",
+    "website": "https://vallettaindustries.com",
+    "domain": "vallettaindustries.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0529",
+    "company_name": "VitaKey Inc.",
+    "company_name_normalized": "vitakey inc.",
+    "website": "https://vitakey.com",
+    "domain": "vitakey.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0530",
+    "company_name": "TKR Accountants & Advisors",
+    "company_name_normalized": "tkr accountants & advisors",
+    "website": "https://tkradvisors.com",
+    "domain": "tkradvisors.com",
+    "linkedin_url": ""
+  },
+  {
+    "company_id": "C-0531",
+    "company_name": "Tern",
+    "company_name_normalized": "tern",
+    "website": "https://www.tern.travel",
+    "domain": "tern.travel",
+    "linkedin_url": "https://www.linkedin.com/company/terntravelinc"
+  },
+  {
+    "company_id": "C-0532",
+    "company_name": "Pydantic",
+    "company_name_normalized": "pydantic",
+    "website": "https://www.pydantic.dev",
+    "domain": "pydantic.dev",
+    "linkedin_url": "https://www.linkedin.com/company/pydantic"
+  },
+  {
+    "company_id": "C-0533",
+    "company_name": "Pika",
+    "company_name_normalized": "pika",
+    "website": "https://www.pika.art",
+    "domain": "pika.art",
+    "linkedin_url": "https://www.linkedin.com/company/pika-labs"
+  },
+  {
+    "company_id": "C-0534",
+    "company_name": "Patronus AI",
+    "company_name_normalized": "patronus ai",
+    "website": "https://www.patronus.ai",
+    "domain": "patronus.ai",
+    "linkedin_url": "https://www.linkedin.com/company/patronus-ai-inc"
+  },
+  {
+    "company_id": "C-0535",
+    "company_name": "Comp",
+    "company_name_normalized": "comp",
+    "website": "https://www.comp.vc",
+    "domain": "comp.vc",
+    "linkedin_url": "https://www.linkedin.com/company/comp-ecossystem"
+  },
+  {
+    "company_id": "C-0536",
+    "company_name": "DualEntry",
+    "company_name_normalized": "dualentry",
+    "website": "https://www.dualentry.com",
+    "domain": "dualentry.com",
+    "linkedin_url": "https://www.linkedin.com/company/dualentry"
+  },
+  {
+    "company_id": "C-0537",
+    "company_name": "North",
+    "company_name_normalized": "north",
+    "website": "https://www.north.cloud",
+    "domain": "north.cloud",
+    "linkedin_url": "https://www.linkedin.com/company/northcld"
+  },
+  {
+    "company_id": "C-0538",
+    "company_name": "Atomic",
+    "company_name_normalized": "atomic",
+    "website": "https://www.atomic.supply",
+    "domain": "atomic.supply",
+    "linkedin_url": "https://www.linkedin.com/company/atomicsupply"
+  },
+  {
+    "company_id": "C-0539",
+    "company_name": "Runware",
+    "company_name_normalized": "runware",
+    "website": "https://www.runware.ai",
+    "domain": "runware.ai",
+    "linkedin_url": "https://www.linkedin.com/company/runware"
+  },
+  {
+    "company_id": "C-0540",
+    "company_name": "StackAI",
+    "company_name_normalized": "stackai",
+    "website": "https://www.stackai.com",
+    "domain": "stackai.com",
+    "linkedin_url": "https://www.linkedin.com/company/stackai"
+  },
+  {
+    "company_id": "C-0541",
+    "company_name": "ModernFi",
+    "company_name_normalized": "modernfi",
+    "website": "https://www.modernfi.com",
+    "domain": "modernfi.com",
+    "linkedin_url": "https://www.linkedin.com/company/modernfi"
+  },
+  {
+    "company_id": "C-0542",
+    "company_name": "Infisical",
+    "company_name_normalized": "infisical",
+    "website": "https://www.infisical.com",
+    "domain": "infisical.com",
+    "linkedin_url": "https://www.linkedin.com/company/infisical"
+  },
+  {
+    "company_id": "C-0543",
+    "company_name": "Fundamental",
+    "company_name_normalized": "fundamental",
+    "website": "https://www.fundamental.tech",
+    "domain": "fundamental.tech",
+    "linkedin_url": "https://www.linkedin.com/company/fundamentalhq"
+  },
+  {
+    "company_id": "C-0544",
+    "company_name": "Nous Research",
+    "company_name_normalized": "nous research",
+    "website": "https://www.nousresearch.com",
+    "domain": "nousresearch.com",
+    "linkedin_url": "https://www.linkedin.com/company/nousresearch"
+  },
+  {
+    "company_id": "C-0545",
+    "company_name": "Lumia Security",
+    "company_name_normalized": "lumia security",
+    "website": "https://www.lumia.security",
+    "domain": "lumia.security",
+    "linkedin_url": "https://www.linkedin.com/company/lumia-security"
+  },
+  {
+    "company_id": "C-0546",
+    "company_name": "Chamelio",
+    "company_name_normalized": "chamelio",
+    "website": "https://www.chamelio.ai",
+    "domain": "chamelio.ai",
+    "linkedin_url": "https://www.linkedin.com/company/chamelio"
+  },
+  {
+    "company_id": "C-0547",
+    "company_name": "CLEATUS AI",
+    "company_name_normalized": "cleatus ai",
+    "website": "https://www.cleat.ai",
+    "domain": "cleat.ai",
+    "linkedin_url": "https://www.linkedin.com/company/cleatus-ai"
+  },
+  {
+    "company_id": "C-0548",
+    "company_name": "GridStrong",
+    "company_name_normalized": "gridstrong",
+    "website": "https://www.gridstrong.ai",
+    "domain": "gridstrong.ai",
+    "linkedin_url": "https://www.linkedin.com/company/gridstrongai"
+  },
+  {
+    "company_id": "C-0549",
+    "company_name": "Soulside AI",
+    "company_name_normalized": "soulside ai",
+    "website": "https://www.soulside.ai",
+    "domain": "soulside.ai",
+    "linkedin_url": "https://www.linkedin.com/company/soulsideai"
+  },
+  {
+    "company_id": "C-0550",
+    "company_name": "Presto",
+    "company_name_normalized": "presto",
+    "website": "https://www.prestocharging.com",
+    "domain": "prestocharging.com",
+    "linkedin_url": "https://www.linkedin.com/company/prestocharging"
+  },
+  {
+    "company_id": "C-0551",
+    "company_name": "zymtrace",
+    "company_name_normalized": "zymtrace",
+    "website": "https://www.zymtrace.com",
+    "domain": "zymtrace.com",
+    "linkedin_url": "https://www.linkedin.com/company/zymtraceai"
+  },
+  {
+    "company_id": "C-0552",
+    "company_name": "Opine",
+    "company_name_normalized": "opine",
+    "website": "https://www.tryopine.com",
+    "domain": "tryopine.com",
+    "linkedin_url": "https://www.linkedin.com/company/tryopine"
+  },
+  {
+    "company_id": "C-0553",
+    "company_name": "Alpen Labs",
+    "company_name_normalized": "alpen labs",
+    "website": "https://www.alpen.org",
+    "domain": "alpen.org",
+    "linkedin_url": "https://www.linkedin.com/company/alpen-labs"
+  },
+  {
+    "company_id": "C-0554",
+    "company_name": "Passage Health",
+    "company_name_normalized": "passage health",
+    "website": "https://www.passagehealth.com",
+    "domain": "passagehealth.com",
+    "linkedin_url": "https://www.linkedin.com/company/passage-health"
+  },
+  {
+    "company_id": "C-0555",
+    "company_name": "PrismaX",
+    "company_name_normalized": "prismax",
+    "website": "https://www.prismax.ai",
+    "domain": "prismax.ai",
+    "linkedin_url": "https://www.linkedin.com/company/prismaxai"
+  },
+  {
+    "company_id": "C-0556",
+    "company_name": "Hardshell",
+    "company_name_normalized": "hardshell",
+    "website": "https://www.hardshell.ai",
+    "domain": "hardshell.ai",
+    "linkedin_url": "https://www.linkedin.com/company/hardshell-ai"
+  },
+  {
+    "company_id": "C-0557",
+    "company_name": "Fluency",
+    "company_name_normalized": "fluency",
+    "website": "https://www.usefluency.com",
+    "domain": "usefluency.com",
+    "linkedin_url": "https://www.linkedin.com/company/getfluency"
+  },
+  {
+    "company_id": "C-0558",
+    "company_name": "Sophont",
+    "company_name_normalized": "sophont",
+    "website": "https://www.sophont.med",
+    "domain": "sophont.med",
+    "linkedin_url": "https://www.linkedin.com/company/sophont"
+  },
+  {
+    "company_id": "C-0559",
+    "company_name": "Ultralytics",
+    "company_name_normalized": "ultralytics",
+    "website": "https://www.ultralytics.com",
+    "domain": "ultralytics.com",
+    "linkedin_url": "https://www.linkedin.com/company/ultralytics"
+  },
+  {
+    "company_id": "C-0560",
+    "company_name": "Opti",
+    "company_name_normalized": "opti",
+    "website": "https://www.opti.ai",
+    "domain": "opti.ai",
+    "linkedin_url": "https://www.linkedin.com/company/opti-ai"
+  },
+  {
+    "company_id": "C-0561",
+    "company_name": "Snowfire",
+    "company_name_normalized": "snowfire",
+    "website": "https://www.snowfire.ai",
+    "domain": "snowfire.ai",
+    "linkedin_url": "https://www.linkedin.com/company/snowfire-ai"
+  },
+  {
+    "company_id": "C-0562",
+    "company_name": "AgentMail (YC S25)",
+    "company_name_normalized": "agentmail (yc s25)",
+    "website": "https://www.agentmail.to",
+    "domain": "agentmail.to",
+    "linkedin_url": "https://www.linkedin.com/company/agentmailto"
+  },
+  {
+    "company_id": "C-0563",
+    "company_name": "Bricklayer AI",
+    "company_name_normalized": "bricklayer ai",
+    "website": "https://www.bricklayer.ai",
+    "domain": "bricklayer.ai",
+    "linkedin_url": "https://www.linkedin.com/company/bricklayerai"
+  },
+  {
+    "company_id": "C-0564",
+    "company_name": "Catena",
+    "company_name_normalized": "catena",
+    "website": "https://www.catena.com",
+    "domain": "catena.com",
+    "linkedin_url": "https://www.linkedin.com/company/catenalabs"
+  },
+  {
+    "company_id": "C-0565",
+    "company_name": "Veeda AI",
+    "company_name_normalized": "veeda ai",
+    "website": "https://www.veeda.ai",
+    "domain": "veeda.ai",
+    "linkedin_url": "https://www.linkedin.com/company/veedaai"
+  },
+  {
+    "company_id": "C-0566",
+    "company_name": "Wynd Labs",
+    "company_name_normalized": "wynd labs",
+    "website": "https://www.wyndlabs.ai",
+    "domain": "wyndlabs.ai",
+    "linkedin_url": "https://www.linkedin.com/company/wyndlabs"
+  },
+  {
+    "company_id": "C-0567",
+    "company_name": "Stacklok",
+    "company_name_normalized": "stacklok",
+    "website": "https://www.stacklok.com",
+    "domain": "stacklok.com",
+    "linkedin_url": "https://www.linkedin.com/company/stacklok"
+  },
+  {
+    "company_id": "C-0568",
+    "company_name": "COUNT",
+    "company_name_normalized": "count",
+    "website": "https://www.getcount.com",
+    "domain": "getcount.com",
+    "linkedin_url": "https://www.linkedin.com/company/getcount"
+  },
+  {
+    "company_id": "C-0569",
+    "company_name": "Footprint",
+    "company_name_normalized": "footprint",
+    "website": "https://www.onefootprint.com",
+    "domain": "onefootprint.com",
+    "linkedin_url": "https://www.linkedin.com/company/onefootprint"
+  },
+  {
+    "company_id": "C-0570",
+    "company_name": "Sekai",
+    "company_name_normalized": "sekai",
+    "website": "https://www.sekaiapp.com",
+    "domain": "sekaiapp.com",
+    "linkedin_url": "https://www.linkedin.com/company/sekaiapp"
+  }
+]
